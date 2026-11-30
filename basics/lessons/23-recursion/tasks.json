@@ -16,7 +16,7 @@
     "page": 7,
     "starter": "starter/02_total.py",
     "solution": "solutions/02_total.py",
-    "scope": "一行，n为正整数",
+    "scope": "一行，n为1到100的整数",
     "sample_input": "4\n",
     "sample_output": "10\n",
     "description": "用递归从 1 加到 n。"
@@ -27,7 +27,7 @@
     "page": 9,
     "starter": "starter/03_factorial.py",
     "solution": "solutions/03_factorial.py",
-    "scope": "一行，n为正整数",
+    "scope": "一行，n为1到100的整数",
     "sample_input": "4\n",
     "sample_output": "24\n",
     "description": "把加法改成乘法，算阶乘。",

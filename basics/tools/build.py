@@ -513,16 +513,26 @@ def pen_parts():
     return dict(pen=read('template/tool/pen.html').rstrip('\n'), pen_help=read('template/tool/pen-help.html').rstrip('\n'))
 
 
+def render_slides(lesson):
+    """The deck's pages as built: with the answer pages and the thank-you, numbered from 1."""
+    slides = read(f'lessons/{lesson["id"]}/slides.html').rstrip()
+    if uses_layouts(slides):
+        slides = fit_code(build_code(slides, lesson), lesson)
+    return number_slides(answer_pages(slides, lesson) + '\n' + thanks_slide(lesson))
+
+
+def page_count(deck):
+    return deck.count('<section id="page-')
+
+
 def render(lesson):
     slides = read(f'lessons/{lesson["id"]}/slides.html').rstrip()
     sheets = [read('vendor/viewport.css'), read('template/theme.css'), read('template/tool/pen.css')] + ([read('template/layouts.css'), code_width_css()] if uses_layouts(slides) else [])
     css = '\n'.join([font_face(w) for w in (400, 700, 800)] + sheets)
     page = read('template/page.html')
-    if uses_layouts(slides):
-        slides = fit_code(build_code(slides, lesson), lesson)
     fields = dict(title=html.escape(lesson['title']), lesson=css_string(lesson_label(lesson)), css=css,
                   site=html.escape(site()['title']), **pen_parts(),
-                  slides=algo.embed(attach_code(number_slides(answer_pages(slides, lesson) + '\n' + thanks_slide(lesson)), lesson), site()['language']).rstrip(),
+                  slides=algo.embed(attach_code(render_slides(lesson), lesson), site()['language']).rstrip(),
                   script=read('template/tool/pen.js') + read('template/deck.js').replace('{{ide}}', json.dumps(site()['ide'], ensure_ascii=False)).replace('{{language}}', site()['language']).rstrip())
     for key, value in fields.items():
         page = page.replace('{{' + key + '}}', value)
@@ -538,7 +548,7 @@ def stop(number, item):
     if 'id' not in item:
         return f'<li class="stop{" extra" if extra else ""}" data-n="{f"附{extra}" if extra else number}">{html.escape(item["title"])}</li>'
     target = item['id']
-    return f'''<li class="ready{" extra" if extra else ""}"><div><h4>{html.escape(item["title"])}</h4><p>{item.get("note") or (extra_name(item) if extra else f'第 {number} 课')}，{read(f"lessons/{target}/slides.html").count("<section") + 1} 页，含小测、动手题和挑战</p></div>
+    return f'''<li class="ready{" extra" if extra else ""}"><div><h4>{html.escape(item["title"])}</h4><p>{item.get("note") or (extra_name(item) if extra else f'第 {number} 课')}，{page_count(render_slides(item))} 页，含小测、动手题和挑战</p></div>
 <nav aria-label="{html.escape(item["title"])}"><a href="{target}/index.html">放映课件</a><a href="{target}/slides.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="{target}/starter/index.html">起始程序</a></nav></li>'''
 
 

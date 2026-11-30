@@ -455,7 +455,7 @@ def check_deck(lesson, folder):
             first, last = map(int, lines.split('-'))
             want = '\n'.join(want.split('\n')[first - 1:last]).strip()
         assert code.strip() == want, f'Slide code differs from {file}'
-    pages = text.count('<section id="page-')
+    pages = builder.page_count(text)
     tasks = json.loads((folder / 'tasks.json').read_text(encoding='utf-8'))
     sections = re.findall(r'<section id="page-\d+".*?</section>', text, re.S)
     check_briefs(lesson, folder, tasks, sections)
@@ -517,6 +517,9 @@ def check_dist():
     assert not re.search(r'/Users/|/home/', text), 'Absolute path in index'
     links = local_links(index)
     for lesson in builder.lessons():
+        pages = builder.page_count((builder.DIST / lesson['id'] / 'index.html').read_text(encoding='utf-8'))
+        said = re.search(rf'(\d+) 页，[^\n]*\n<nav [^>]*><a href="{lesson["id"]}/index\.html"', text)
+        assert said and int(said.group(1)) == pages, f'dist/index.html says {said and said.group(1)} pages for {lesson["id"]}, its deck has {pages}'
         page = builder.DIST / lesson['id'] / 'starter' / 'index.html'
         assert page.is_file() and page.read_text(encoding='utf-8') == builder.render_starter(lesson), f'Rebuild dist starter page: {lesson["id"]}'
         stale = builder.stale_starters(lesson)
