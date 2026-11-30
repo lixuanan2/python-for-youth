@@ -108,7 +108,6 @@ class PenAndBoard {
     });
     document.addEventListener('pointerdown', e => { if (!e.target.closest?.('.pen-tools')) this.showColors(-1); });
     document.getElementById('whiteboard').onclick = () => this.toggleBoard();
-    document.getElementById('pen-off').onclick = () => this.togglePen(false);
     document.getElementById('pen-undo').onclick = () => this.undoInk(true);
     document.getElementById('pen-redo').onclick = () => this.undoInk(false);
     document.addEventListener('touchstart', () => this.reveal(), {passive: true});
@@ -602,7 +601,8 @@ class PenAndBoard {
     drag(this.boardEl.querySelector('.board-size'), (b, dx, dy) => ({...b, w: Math.min(W - b.x, b.w + dx), h: Math.min(H - b.y, b.h + dy)}));
   }
   /* The ball can be dragged anywhere; let go and it sits against the nearer side of the stage, at the height it was let go.
-     Moving less than 6px from press to release is a tap that opens or closes the tools. */
+     Moving less than 6px from press to release is a tap: with the pen out it puts the pen away (and shuts the board), as D
+     and Esc do; else it opens or closes the tools. */
   setupBallDrag() {
     const ball = document.getElementById('pen');
     this.ballAt = {side: 'right', y: 0.5};
@@ -629,7 +629,7 @@ class PenAndBoard {
       const {moved} = press;
       press = null;
       this.ball.classList.remove('dragging');
-      if (!moved) { if (e.type === 'pointerup') this.openTools(!this.ball.classList.contains('open')); return; }
+      if (!moved) { if (e.type === 'pointerup') this.tapBall(); return; }
       const s = this.stage.getBoundingClientRect();
       this.ballAt = {side: e.clientX < s.left + s.width / 2 ? 'left' : 'right', y: Math.min(1, Math.max(0, (e.clientY - s.top) / s.height))};
       try { localStorage.setItem('deck-pen-ball', JSON.stringify(this.ballAt)); } catch {}
@@ -637,14 +637,19 @@ class PenAndBoard {
     };
     ball.addEventListener('pointerup', release);
     ball.addEventListener('pointercancel', release);
-    // A keyboard press (Enter or space on a focused ball) still opens it; pointer taps are handled on release.
-    ball.addEventListener('click', e => { if (e.detail === 0) this.openTools(!this.ball.classList.contains('open')); });
+    // A keyboard press (Enter or space on a focused ball) does the same; pointer taps are handled on release. The space
+    // stops here, or deck.js would turn the page with it instead.
+    ball.addEventListener('click', e => { if (e.detail === 0) this.tapBall(); });
+    ball.addEventListener('keydown', e => { if (e.key === ' ' && !(e.ctrlKey || e.metaKey || e.altKey)) e.stopPropagation(); });
   }
   placeBall() {
     if (!this.ball || !this.ballAt || this.ball.classList.contains('dragging')) return;
     // The holder's top is the ball's centre; the tools above it and the ball itself stay on the stage.
-    const s = this.stage.getBoundingClientRect(), r = 32;
-    const y = Math.max(s.top + this.ball.offsetHeight - r, Math.min(s.bottom - r, s.top + this.ballAt.y * s.height));
+    // On a low window the tools shrink to fit between the top of the stage and the ball.
+    const s = this.stage.getBoundingClientRect(), r = 32, tools = document.getElementById('pen-tools').offsetHeight;
+    const rest = this.ball.offsetHeight - tools, fit = tools ? Math.max(0.6, Math.min(1, (s.height - rest) / tools)) : 1;
+    this.ball.style.setProperty('--fit', fit);
+    const y = Math.max(s.top + rest + tools * fit - r, Math.min(s.bottom - r, s.top + this.ballAt.y * s.height));
     const side = this.ballAt.side === 'left' ? {left: s.left + 14 + 'px', right: 'auto'} : {left: 'auto', right: innerWidth - s.right + 14 + 'px'};
     Object.assign(this.ball.style, side, {top: y + 'px'});
   }
@@ -666,7 +671,12 @@ class PenAndBoard {
     if (!this.pen) this.showColors(-1);
     document.getElementById('whiteboard').classList.toggle('on', this.board);
     document.getElementById('pen').setAttribute('aria-expanded', String(this.ball.classList.contains('open') || this.pen));
+    document.getElementById('pen').setAttribute('aria-label', this.pen ? '收笔' : '画笔和白板');
     this.placeBall();
+  }
+  tapBall() {
+    if (this.pen) this.togglePen(false);
+    else this.openTools(!this.ball.classList.contains('open'));
   }
   openTools(open) {
     this.ball.classList.toggle('open', open);

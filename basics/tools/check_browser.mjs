@@ -332,7 +332,8 @@ const INTERACT = `(async () => {
   shell.noLigatures = [document.body, ...stage.querySelectorAll('pre.code')].every(e => getComputedStyle(e).fontVariantLigatures === 'none');
   // Selecting text or dragging does not turn the page. The pen draws in three colours, keeps clicks and drags from turning the
   // page, leaves the arrows working and loses its ink when the page turns or the pen goes away; C clears it and keeps the pen.
-  // The ball opens the colours, the whiteboard and 收笔.
+  // The ball opens the colours and the whiteboard; tapped with the pen out, it
+  // puts the pen away, and Ctrl+Z brings the ink back.
   show(0);
   const at = () => document.getElementById('counter').textContent.split(' ')[0], first = at();
   const active = () => stage.querySelector('.slide.active');
@@ -374,6 +375,14 @@ const INTERACT = `(async () => {
   shell.ballOpens = ball.classList.contains('open') && getComputedStyle(document.getElementById('pen-tools')).display !== 'none' && !body.classList.contains('pen');
   ball.querySelector('.swatch[data-color="0"]').click();
   shell.ballPicksColor = body.classList.contains('pen') && swatch() === '0';
+  const tap = () => { const r = document.getElementById('pen').getBoundingClientRect(), p = [r.left + r.width / 2, r.top + r.height / 2]; fire(document.getElementById('pen'), 'pointerdown', ...p); fire(document.getElementById('pen'), 'pointerup', ...p); };
+  stroke();
+  const penInk = inked(ink);
+  tap();
+  shell.ballTapPutsPenAway = !body.classList.contains('pen') && !ball.classList.contains('open') && getComputedStyle(document.getElementById('pen-tools')).display === 'none' && penInk > 50 && inked(ink) === 0 && at() === first;
+  body.dispatchEvent(new KeyboardEvent('keydown', {key: 'z', ctrlKey: true, bubbles: true, cancelable: true}));
+  shell.undoBringsInkBack = !body.classList.contains('pen') && inked(ink) > 50;
+  press('d'); press('c');
   // The whiteboard floats over the dimmed page: it moves by its bar, grows from its corner (600×400 at least, never past the
   // stage), takes the pen, stays with its ink while pages turn, and loses the ink when it closes. The dimmed page takes clicks
   // and does nothing with them.
@@ -415,6 +424,8 @@ const INTERACT = `(async () => {
   shell.boardXCloses = !body.classList.contains('board-open') && !body.classList.contains('pen');
   press('w'); press('Escape');
   shell.boardEscCloses = !body.classList.contains('board-open') && !body.classList.contains('pen');
+  press('w'); tap();
+  shell.boardBallCloses = !body.classList.contains('board-open') && !body.classList.contains('pen');
   press('1');
   shell.quizKeysBack = !body.classList.contains('pen');
   ball.classList.remove('open');
