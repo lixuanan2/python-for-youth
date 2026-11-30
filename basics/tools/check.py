@@ -528,6 +528,14 @@ def check_dist():
     return len(links)
 
 
+def check_pdf_links(pdf):
+    """A link in a PDF is an address on the web, or opens a file seen from the PDF's own folder."""
+    for raw in builder.PDF_URI.findall(pdf.read_bytes()):
+        parts = urlsplit(re.sub(rb'\\(.)', rb'\1', raw, flags=re.S).decode('ascii'))
+        assert parts.scheme in ('http', 'https') or (not parts.scheme and (pdf.parent / unquote(parts.path)).resolve().is_file()), \
+            f'Link in {pdf.relative_to(builder.DIST).as_posix()} opens nothing: {raw.decode()}'
+
+
 def local_links(page):
     """Every local link must open a file: GitHub Pages lists no folders, so a link to one is a 404 online."""
     text = page.read_text(encoding='utf-8')
@@ -634,6 +642,10 @@ def main():
     links = check_dist()
     stale = [lesson['id'] for lesson in builder.stale_pdfs()]
     assert not stale, f'PDF older than its deck, run python3 tools/build.py --pdf: {", ".join(stale)}'
+    for pdf in sorted(builder.DIST.rglob('*.pdf')):
+        found = builder.local_paths(pdf.read_bytes())
+        assert not found, f'Absolute path in {pdf.relative_to(builder.DIST).as_posix()}: {found[0]}'
+        check_pdf_links(pdf)
     docs = check_docs()
     import promo
     promo.check()  # README.md and home/index.html are what home/content.json makes
