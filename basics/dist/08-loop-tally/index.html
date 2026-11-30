@@ -970,13 +970,13 @@ for i in range(1, 4):
 
 <!-- your turn -->
 <section id="page-8" class="slide lay-try" aria-label="从 1 加到 n">
-  <div class="band r"><b>动手<br>改一改</b><span>读入 n，再改 range，用上 +=。</span></div>
+  <div class="band r"><b>动手<br>改一改</b><span>输入 n，再改 range，用上 +=。</span></div>
   <div class="turn">
     <h2 class="r d1">从 1 加到 n</h2>
-    <p class="say r d1">读入一个整数 n，输出 1 + 2 + … + n 的和。相传数学家高斯小时候很快就算出了 1 加到 100。程序比他还快。</p>
+    <p class="say r d1">输入一个整数 n，输出 1 + 2 + … + n 的和。相传数学家高斯小时候很快就算出了 1 加到 100。程序比他还快。</p>
     <div class="sheet two r d2"><div><small>输入 100，输出</small><pre>5050</pre></div><div><small>输入 0，输出</small><pre>0</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="# 【从 1 加到 n】&#10;# 读入一个整数 n，输出 1 + 2 + … + n 的和。&#10;#   相传数学家高斯小时候很快就算出了 1 加到 100。程序比他还快。&#10;# 例如输入：100&#10;# 应该输出：5050&#10;# 提示：读入 n，再改 range，用上 +=。&#10;# ↓ 在下面这段程序上改&#10;&#10;total = 0&#10;for i in range(1, 4):&#10;    total = total + i&#10;print(total)&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="# 【从 1 加到 n】&#10;# 输入一个整数 n，输出 1 + 2 + … + n 的和。&#10;#   相传数学家高斯小时候很快就算出了 1 加到 100。程序比他还快。&#10;# 例如输入：100&#10;# 应该输出：5050&#10;# 提示：输入 n，再改 range，用上 +=。&#10;# ↓ 在下面这段程序上改&#10;&#10;total = 0&#10;for i in range(1, 4):&#10;    total = total + i&#10;print(total)&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- worked example: total score -->
@@ -985,7 +985,7 @@ for i in range(1, 4):
   <div class="editor" style="--fs:40px"><div class="tab">total.py</div>
 <pre class="code" data-stdin="3&#10;20&#10;30&#10;10&#10;" data-file="solutions/03_total.py"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">total = <span class="m">0</span></span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n):</span><span class="ln l1 l2 l3">    pages = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln l1 l2 l3">    total += pages</span><span class="ln l4"><span class="f">print</span>(total)</span></pre></div>
   <div class="turns">
-    <p class="say only1">第一行读入天数 3。第一天读了 20 页，total 变成 20。</p>
+    <p class="say only1">第一行输入天数 3。第一天读了 20 页，total 变成 20。</p>
     <p class="say only2">第二天读了 30 页，total 变成 50。</p>
     <p class="say only3">第三天读了 10 页，total 变成 60。</p>
     <p class="say only4">这里 i 只管数遍数，不用它的值。一共读了 60 页。</p>
@@ -1004,13 +1004,13 @@ for i in range(1, 4):
   <div class="band r"><b>动手<br>改一改</b><span>只要改最后一行。</span></div>
   <div class="turn">
     <h2 class="r d1">平均每天读几页</h2>
-    <p class="say r d1">第一行读入天数 n，至少 1 天，接下来 n 行，每行是这天读的页数。输出平均每天读几页。</p>
+    <p class="say r d1">第一行输入天数 n，至少 1 天，接下来 n 行，每行是这天读的页数。输出平均每天读几页。</p>
     <div class="sheet two r d2"><div><small>依次输入</small><pre style="line-height:1.2">3
 20
 30
 10</pre></div><div><small>输出</small><pre style="line-height:1.2">20.0</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="# 【平均每天读几页】&#10;# 第一行读入天数 n，至少 1 天，接下来 n 行，每行是这天读的页数。&#10;#   输出平均每天读几页。&#10;# 例如输入（每个一行）：3、20、30、10&#10;# 应该输出：20.0&#10;# 提示：只要改最后一行。&#10;# ↓ 在下面这段程序上改&#10;&#10;n = int(input())&#10;total = 0&#10;for i in range(n):&#10;    pages = int(input())&#10;    total += pages&#10;print(total)&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="# 【平均每天读几页】&#10;# 第一行输入天数 n，至少 1 天，接下来 n 行，每行是这天读的页数。&#10;#   输出平均每天读几页。&#10;# 例如输入（每个一行）：3、20、30、10&#10;# 应该输出：20.0&#10;# 提示：只要改最后一行。&#10;# ↓ 在下面这段程序上改&#10;&#10;n = int(input())&#10;total = 0&#10;for i in range(n):&#10;    pages = int(input())&#10;    total += pages&#10;print(total)&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- counter with trace -->
@@ -1067,10 +1067,10 @@ for i in range(1, 4):
   <div class="band r"><b>动手<br>改一改</b><span>把累加换成计数，再加一个判断。</span></div>
   <div class="turn">
     <h2 class="r d1">几天读够了 20 页</h2>
-    <p class="say r d1">第一行读入天数 n，接下来 n 行，每行是这天读的页数。输出有几天读了 20 页或更多。</p>
+    <p class="say r d1">第一行输入天数 n，接下来 n 行，每行是这天读的页数。输出有几天读了 20 页或更多。</p>
     <div class="sheet two r d2"><div><small>依次输入 5 行</small><pre style="font-size:44px">4、20、15、30、8</pre></div><div><small>输出</small><pre>2</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="# 【几天读够了 20 页】&#10;# 第一行读入天数 n，接下来 n 行，每行是这天读的页数。&#10;#   输出有几天读了 20 页或更多。&#10;# 例如输入（每个一行）：4、20、15、30、8&#10;# 应该输出：2&#10;# 提示：把累加换成计数，再加一个判断。&#10;# ↓ 在下面这段程序上改&#10;&#10;n = int(input())&#10;total = 0&#10;for i in range(n):&#10;    pages = int(input())&#10;    total += pages&#10;print(total)&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="# 【几天读够了 20 页】&#10;# 第一行输入天数 n，接下来 n 行，每行是这天读的页数。&#10;#   输出有几天读了 20 页或更多。&#10;# 例如输入（每个一行）：4、20、15、30、8&#10;# 应该输出：2&#10;# 提示：把累加换成计数，再加一个判断。&#10;# ↓ 在下面这段程序上改&#10;&#10;n = int(input())&#10;total = 0&#10;for i in range(n):&#10;    pages = int(input())&#10;    total += pages&#10;print(total)&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- errors -->
@@ -1114,12 +1114,12 @@ for i in range(1, 4):
 <section id="page-18" class="slide clay lay-notes challenge" aria-label="存钱罐" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">存钱罐</h2>
-  <p class="say r d2">每行读入这次存了多少元，读到 0 就停，<b>0 不算一次</b>。<br>输出一共存了几次，一共多少元。<br>第一行就是 0 的话，输出“存了 0 次，一共 0 元”。</p>
+  <p class="say r d2">每行输入这次存了多少元，读到 0 就停，<b>0 不算一次</b>。<br>输出一共存了几次，一共多少元。<br>第一行就是 0 的话，输出“存了 0 次，一共 0 元”。</p>
   <div class="slip tilt2 r d3 long" style="width:600px"><small>依次输入</small><pre>5
 10
 3
 0</pre><small>输出</small><pre>存了 3 次，一共 18 元</pre></div>
-  <div class="go r d3"><a class="ide" data-code="# 【存钱罐】&#10;# 每行读入这次存了多少元，读到 0 就停，0 不算一次。&#10;# 输出一共存了几次，一共多少元。&#10;# 第一行就是 0 的话，输出“存了 0 次，一共 0 元”。&#10;# 例如输入（每个一行）：5、10、3、0&#10;# 应该输出：存了 3 次，一共 18 元&#10;# ↓ 从这里开始写&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="go r d3"><a class="ide" data-code="# 【存钱罐】&#10;# 每行输入这次存了多少元，读到 0 就停，0 不算一次。&#10;# 输出一共存了几次，一共多少元。&#10;# 第一行就是 0 的话，输出“存了 0 次，一共 0 元”。&#10;# 例如输入（每个一行）：5、10、3、0&#10;# 应该输出：存了 3 次，一共 18 元&#10;# ↓ 从这里开始写&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
   <div class="foot"></div>
 </section>
 

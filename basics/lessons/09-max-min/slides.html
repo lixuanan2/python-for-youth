@@ -57,7 +57,7 @@ for i in range(n - 1):
         best = x</pre><p class="res step s2" style="font-size:90px">输出 -3</p></div>
   </div>
   <div class="turns">
-    <p class="say only1">两边都先读入 3，最后都输出 best。哪边找对了最高气温？</p>
+    <p class="say only1">两边都先输入 3，最后都输出 best。哪边找对了最高气温？</p>
     <p class="say step s2">左边的 0 比三个气温都大，谁也打不过它，输出了一个根本没出现过的数。<br>让第一个数先上台，台上站的就一定是真的数据。</p>
   </div>
   <div class="foot"></div>
@@ -117,7 +117,7 @@ print(best)</pre></div>
   <div class="band r"><b>动手<br>改一改</b><span>改一个符号，再给变量起个好懂的名字。</span></div>
   <div class="turn">
     <h2 class="r d1">改成找最便宜的</h2>
-    <p class="say r d1">第一行读入件数 n，至少 1 件，接下来 n 行，每行一个整数价格。输出最低的价格。</p>
+    <p class="say r d1">第一行输入件数 n，至少 1 件，接下来 n 行，每行一个整数价格。输出最低的价格。</p>
     <div class="sheet two r d2"><div><small>依次输入</small><pre style="line-height:1.2">3
 80
 95
@@ -158,7 +158,7 @@ print(best)</pre></div>
     winner = name</pre><p class="res step s2" style="font-size:90px">台灯 90</p></div>
   </div>
   <div class="turns">
-    <p class="say only1">书包先读入，台灯后读入，两样都是 90 元。两边只差一个等号。</p>
+    <p class="say only1">书包先输入，台灯后输入，两样都是 90 元。两边只差一个等号。</p>
     <p class="say step s2">&gt; 要比台上大才换，一样大不换，先上台的留下。<br>&gt;= 一样大也换，后来的留下。规则怎么定，写程序前先想清楚。</p>
   </div>
   <div class="foot"></div>
@@ -166,10 +166,10 @@ print(best)</pre></div>
 
 <!-- your turn: position -->
 <section class="slide lay-try" aria-label="记住是第几个">
-  <div class="band r"><b>动手<br>改一改</b><span>再请一个变量帮忙，记住擂主是第几个读入的。</span></div>
+  <div class="band r"><b>动手<br>改一改</b><span>再请一个变量帮忙，记住擂主是第几个输入的。</span></div>
   <div class="turn">
     <h2 class="r d1">最贵的是第几样？</h2>
-    <p class="say r d1">第一行读入件数 n，至少 1 件，接下来 n 行，每行一个整数价格。输出两个数：最贵的是第几样，价格是多少。<b>一样贵时算先读入的</b>。</p>
+    <p class="say r d1">第一行输入件数 n，至少 1 件，接下来 n 行，每行一个整数价格。输出两个数：最贵的是第几样，价格是多少。<b>一样贵时算先输入的</b>。</p>
     <div class="sheet two r d2"><div><small>依次输入</small><pre style="line-height:1.2">3
 80
 95
@@ -234,8 +234,8 @@ print(count)</pre></div>
 <section class="slide dark lay-ask" aria-label="找错：一样贵算错了">
   <h2 class="t r">找错：一样贵，怎么算成了台灯？</h2>
   <div class="editor r d1"><div class="tab">bug.py（只阅读）</div>
-<pre class="code pick" data-bug="7" data-yes="找到了！&gt;= 一样大也换，后读入的台灯留在台上。写成 &gt;，一样贵就不换，先读入的书包留下。" data-no="这一行没问题。想一想：一样贵的时候，哪一行让台上换了？"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">winner = <span class="f">input</span>()</span><span class="ln">best = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n - <span class="m">1</span>):</span><span class="ln">    name = <span class="f">input</span>()</span><span class="ln">    price = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">    <span class="k">if</span> price &gt;= best:</span><span class="ln">        best = price</span><span class="ln">        winner = name</span><span class="ln"><span class="f">print</span>(winner, best)</span></pre></div>
-  <p class="say r d2">规定一样贵时算先读入的。依次输入 3、书包、95、台灯、95、水杯、70，<br>程序却输出台灯 95。点你认为有问题的那一行。</p>
+<pre class="code pick" data-bug="7" data-yes="找到了！&gt;= 一样大也换，后输入的台灯留在台上。写成 &gt;，一样贵就不换，先输入的书包留下。" data-no="这一行没问题。想一想：一样贵的时候，哪一行让台上换了？"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">winner = <span class="f">input</span>()</span><span class="ln">best = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n - <span class="m">1</span>):</span><span class="ln">    name = <span class="f">input</span>()</span><span class="ln">    price = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">    <span class="k">if</span> price &gt;= best:</span><span class="ln">        best = price</span><span class="ln">        winner = name</span><span class="ln"><span class="f">print</span>(winner, best)</span></pre></div>
+  <p class="say r d2">规定一样贵时算先输入的。依次输入 3、书包、95、台灯、95、水杯、70，<br>程序却输出台灯 95。点你认为有问题的那一行。</p>
   <p class="fb" data-empty="点代码里的一行"></p>
   <div class="foot"></div>
 </section>
@@ -244,7 +244,7 @@ print(count)</pre></div>
 <section class="slide clay lay-notes challenge" aria-label="温差" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">温差</h2>
-  <p class="say r d2">第一行读入天数 n，至少 1 天，接下来 n 行，每行一个整数气温。<br>输出这几天里最热和最冷差了几度。</p>
+  <p class="say r d2">第一行输入天数 n，至少 1 天，接下来 n 行，每行一个整数气温。<br>输出这几天里最热和最冷差了几度。</p>
   <div class="slip tilt2 r d3 short" style="width:520px"><small>依次输入</small><pre>4
 3
 -2

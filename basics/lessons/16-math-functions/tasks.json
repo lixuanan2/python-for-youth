@@ -27,7 +27,7 @@
     "page": 9,
     "starter": "starter/03_boxes.py",
     "solution": "solutions/03_boxes.py",
-    "scope": "分两行读入：东西个数n为整数，每箱装k个，k至少为1",
+    "scope": "分两行输入：东西个数n为整数，每箱装k个，k至少为1",
     "sample_input": "23\n5\n",
     "sample_output": "5\n",
     "description": "至少要几个箱子，向上取整。"
@@ -38,14 +38,14 @@
     "page": 11,
     "starter": "starter/04_full_boxes.py",
     "solution": "solutions/04_full_boxes.py",
-    "scope": "分两行读入：东西个数n为整数，每箱装k个，k至少为1",
+    "scope": "分两行输入：东西个数n为整数，每箱装k个，k至少为1",
     "sample_input": "23\n5\n",
     "sample_output": "4\n",
     "description": "只数装满的箱子，向下取整。",
     "brief": {
       "title": "只数装满的箱子",
       "goal": [
-        "分两行读入东西的个数 n 和每箱装几个 k，k 至少是 1。输出能装满几箱，剩下装不满的不算。"
+        "分两行输入东西的个数 n 和每箱装几个 k，k 至少是 1。输出能装满几箱，剩下装不满的不算。"
       ],
       "hint": "换一个取整的方向。"
     }
@@ -74,7 +74,7 @@
     "brief": {
       "title": "拼正方形",
       "goal": [
-        "读入方块数 n，n 不是负数。用这些方块拼一个实心正方形，每行每列一样多，可以有剩下的。",
+        "输入方块数 n，n 不是负数。用这些方块拼一个实心正方形，每行每列一样多，可以有剩下的。",
         "输出最大的正方形每边有几块。"
       ]
     }

@@ -975,7 +975,7 @@ dialog p{color:var(--muted);font-size:15px}
 <pre class="code" data-file="solutions/03_row_totals.py"><span class="ln l1">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln l1">table = []</span><span class="ln l1 l2"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n):</span><span class="ln l2">    row = []</span><span class="ln l2">    <span class="k">for</span> w <span class="k">in</span> <span class="f">input</span>().<span class="f">split</span>():</span><span class="ln l2">        row.<span class="f">append</span>(<span class="f">int</span>(w))</span><span class="ln l2">    table.<span class="f">append</span>(row)</span><span class="ln l3"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n):</span><span class="ln l3">    <span class="f">print</span>(i + <span class="m">1</span>, <span class="f">sum</span>(table[i]))</span></pre></div>
   <div class="right">
     <div class="turns">
-      <p class="say only1 small">第一行读入天数 2，准备一张空表。</p>
+      <p class="say only1 small">第一行输入天数 2，准备一张空表。</p>
       <p class="say only2 small">每读一行，比如 90 80 70，用 split 切开，一个一个变成整数，装进 row，再把这一行放进表里。</p>
       <p class="say only3 small">表存好了。每一行是一天，用 sum 算这一行的和。</p>
     </div>
@@ -1072,7 +1072,7 @@ dialog p{color:var(--muted);font-size:15px}
 <section id="page-15" class="slide clay lay-notes challenge" aria-label="找宝藏" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">找宝藏</h2>
-  <p class="say r d2">第一行读入行数 n，接下来 n 行是地图：每行一样长，只有 . 和 #，# 是宝藏。<br>从上到下、从左到右，输出每个宝藏在第几行第几列，一行一个；最后输出一共几个。<b>一个宝藏也没有，就只输出 0</b>。</p>
+  <p class="say r d2">第一行输入行数 n，接下来 n 行是地图：每行一样长，只有 . 和 #，# 是宝藏。<br>从上到下、从左到右，输出每个宝藏在第几行第几列，一行一个；最后输出一共几个。<b>一个宝藏也没有，就只输出 0</b>。</p>
   <div class="slip tilt2 r d3" style="width:460px"><small>依次输入</small><pre style="line-height:1.25">3
 .#..
 ....
@@ -1080,7 +1080,7 @@ dialog p{color:var(--muted);font-size:15px}
 3 1
 3 4
 3</pre></div>
-  <div class="go r d3"><a class="ide" data-code="# 【找宝藏】&#10;# 第一行读入行数 n，接下来 n 行是地图：每行一样长，只有 . 和 #，&#10;#   # 是宝藏。&#10;# 从上到下、从左到右，输出每个宝藏在第几行第几列，一行一个；&#10;#   最后输出一共几个。一个宝藏也没有，就只输出 0。&#10;# 例如输入（每个一行）：3、.#..、....、#..#&#10;# 应该输出（每个一行）：1 2、3 1、3 4、3&#10;# ↓ 从这里开始写&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="go r d3"><a class="ide" data-code="# 【找宝藏】&#10;# 第一行输入行数 n，接下来 n 行是地图：每行一样长，只有 . 和 #，&#10;#   # 是宝藏。&#10;# 从上到下、从左到右，输出每个宝藏在第几行第几列，一行一个；&#10;#   最后输出一共几个。一个宝藏也没有，就只输出 0。&#10;# 例如输入（每个一行）：3、.#..、....、#..#&#10;# 应该输出（每个一行）：1 2、3 1、3 4、3&#10;# ↓ 从这里开始写&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
   <div class="foot"></div>
 </section>
 

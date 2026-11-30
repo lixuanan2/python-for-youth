@@ -993,7 +993,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="editor" style="--fs:52px"><div class="tab">boxes.py</div>
 <pre class="code" data-file="solutions/03_boxes.py"><span class="ln"><span class="k">import</span> math</span><span class="ln l1">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln l1">k = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln l2 l3"><span class="f">print</span>(math.<span class="f">ceil</span>(n / k))</span></pre></div>
   <div class="turns">
-      <p class="say only1">分两行读入：苹果 23 个，每箱装 5 个。</p>
+      <p class="say only1">分两行输入：苹果 23 个，每箱装 5 个。</p>
       <p class="say only2">23 / 5 是 4.6，ceil 往上取，得 5。有剩下的就多拿一个箱子。</p>
       <p class="say only3">换成 20 个呢？20 / 5 是 4.0，刚好装满，ceil 还是 4，不会多拿。</p>
     </div>
@@ -1026,10 +1026,10 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="band r"><b>动手<br>改一改</b><span>换一个取整的方向。</span></div>
   <div class="turn">
     <h2 class="r d1">只数装满的箱子</h2>
-    <p class="say r d1">分两行读入东西的个数 n 和每箱装几个 k，k 至少是 1。输出能装满几箱，<b>剩下装不满的不算</b>。</p>
+    <p class="say r d1">分两行输入东西的个数 n 和每箱装几个 k，k 至少是 1。输出能装满几箱，<b>剩下装不满的不算</b>。</p>
     <div class="sheet three r d2"><div><small>输入 23 和 5</small><pre>4</pre></div><div><small>输入 20 和 5</small><pre>4</pre></div><div><small>输入 4 和 5</small><pre>0</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="# 【只数装满的箱子】&#10;# 分两行读入东西的个数 n 和每箱装几个 k，k 至少是 1。&#10;#   输出能装满几箱，剩下装不满的不算。&#10;# 例如输入（每个一行）：23、5&#10;# 应该输出：4&#10;# 提示：换一个取整的方向。&#10;# ↓ 在下面这段程序上改&#10;&#10;import math&#10;n = int(input())&#10;k = int(input())&#10;print(math.ceil(n / k))&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="# 【只数装满的箱子】&#10;# 分两行输入东西的个数 n 和每箱装几个 k，k 至少是 1。&#10;#   输出能装满几箱，剩下装不满的不算。&#10;# 例如输入（每个一行）：23、5&#10;# 应该输出：4&#10;# 提示：换一个取整的方向。&#10;# ↓ 在下面这段程序上改&#10;&#10;import math&#10;n = int(input())&#10;k = int(input())&#10;print(math.ceil(n / k))&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- quiz: abs -->
@@ -1104,9 +1104,9 @@ dialog p{color:var(--muted);font-size:15px}
 <section id="page-17" class="slide clay lay-notes challenge" aria-label="最大的正方形" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">拼正方形</h2>
-  <p class="say r d2">读入方块数 n，n 不是负数。用这些方块拼一个实心正方形，每行每列一样多，可以有剩下的。<br>输出最大的正方形每边有几块。</p>
+  <p class="say r d2">输入方块数 n，n 不是负数。用这些方块拼一个实心正方形，每行每列一样多，可以有剩下的。<br>输出最大的正方形每边有几块。</p>
   <div class="slip tilt2 r d3 short" style="width:520px"><small>输入 17</small><pre>4</pre><small>输入 16</small><pre>4</pre><small>输入 15</small><pre>3</pre></div>
-  <div class="go r d3"><a class="ide" data-code="# 【拼正方形】&#10;# 读入方块数 n，n 不是负数。用这些方块拼一个实心正方形，&#10;#   每行每列一样多，可以有剩下的。&#10;# 输出最大的正方形每边有几块。&#10;# 例如输入：17&#10;# 应该输出：4&#10;# ↓ 从这里开始写&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="go r d3"><a class="ide" data-code="# 【拼正方形】&#10;# 输入方块数 n，n 不是负数。用这些方块拼一个实心正方形，&#10;#   每行每列一样多，可以有剩下的。&#10;# 输出最大的正方形每边有几块。&#10;# 例如输入：17&#10;# 应该输出：4&#10;# ↓ 从这里开始写&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
   <div class="foot"></div>
 </section>
 
