@@ -11,7 +11,7 @@
 | 文件 | 内容 |
 | --- | --- |
 | [pen.js](pen.js) | 画笔和白板的全部脚本：`class PenAndBoard` 里的方法 |
-| [pen.css](pen.css) | 画笔、荧光笔、白板、小球的样式；工具栏的木调色板是 `.pen-tools::before` 上的一张内联 SVG，图标要留在板子里面 |
+| [pen.css](pen.css) | 画笔、荧光笔、白板、小球的样式；工具栏是黑漆金线的胶囊，底板在 `.pen-tools::before`，金线在 `.pen-rule::before`，图标要留在胶囊里面、不碰到金线 |
 | [pen.html](pen.html) | 小球和它打开的工具栏（签字笔、荧光笔、橡皮、文字，换颜色的一排，撤销和重做，白板）的 HTML；没有收笔按钮，拿着笔时再点小球就收笔 |
 | [pen-help.html](pen-help.html) | 快捷键帮助（按 ? 打开）里画笔那几行：D、1 2 3 4、文字、Shift、C、Ctrl+Z、W、[ ]、Esc |
 
