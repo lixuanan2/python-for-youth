@@ -870,7 +870,7 @@ dialog p{color:var(--muted);font-size:15px}
 <section id="page-1" class="slide active visible lay-cover" aria-label="输入输出" data-chapter="开始">
   <p class="kicker r"># LESSON 01</p>
   <div class="cover-row"><b class="r">输入</b><div class="wire r d1"><i></i><span>程序</span></div><b class="r d2">输出</b></div>
-  <p class="headline r d3">读入数据，输出结果</p>
+  <p class="headline r d3">输入数据，输出结果</p>
   <p class="say r d3">不需要编程基础，从第一行代码开始。</p>
   <div class="foot"></div>
 </section>
@@ -879,12 +879,12 @@ dialog p{color:var(--muted);font-size:15px}
 <section id="page-2" class="slide clay lay-columns" aria-label="程序常见的三步">
   <h2 class="t r">很多程序都是这三步</h2>
   <div class="verbs">
-    <div class="r d1"><b>读入</b><code>input()</code></div><em class="r d1">→</em>
+    <div class="r d1"><b>输入</b><code>input()</code></div><em class="r d1">→</em>
     <div class="r d2"><b>处理</b><code>int()&nbsp;&nbsp;+</code></div><em class="r d2">→</em>
     <div class="r d3"><b>输出</b><code>print()</code></div>
   </div>
-  <p class="say r d3">计算器就是这样：你按下数字，它算一算，再把结果显示出来。<br>今天我们先学会<b>读入</b>和<b>输出</b>。</p>
-  <p class="say tip r d3">先想一想：读入 3 和 4，怎样让程序输出 7，而不是 34？学完这节课就知道。</p>
+  <p class="say r d3">计算器就是这样：你按下数字，它算一算，再把结果显示出来。<br>今天我们先学会<b>输入</b>和<b>输出</b>。</p>
+  <p class="say tip r d3">先想一想：输入 3 和 4，怎样让程序输出 7，而不是 34？学完这节课就知道。</p>
   <div class="foot"></div>
 </section>
 
@@ -1089,10 +1089,10 @@ dialog p{color:var(--muted);font-size:15px}
 
 <!-- your turn -->
 <section id="page-17" class="slide lay-try" aria-label="改成三个数求和">
-  <div class="band r"><b>动手<br>改一改</b><span>照着前两行，再读入一个数。</span></div>
+  <div class="band r"><b>动手<br>改一改</b><span>照着前两行，再输入一个数。</span></div>
   <div class="turn">
     <h2 class="r d1">改成三个数求和</h2>
-    <p class="say r d1">再读入一个整数 c，输出三个数的和。三个数都是整数，各占一行。</p>
+    <p class="say r d1">再输入一个整数 c，输出三个数的和。三个数都是整数，各占一行。</p>
     <div class="sheet two r d2"><div><small>输入 1、2、3，输出</small><pre style="font-size:100px;line-height:1.2">6</pre></div><div><small>再试 -5、2、0，输出</small><pre style="font-size:100px;line-height:1.2">-3</pre></div></div>
   </div>
   <a class="ide r d3" data-code='a = int(input())&#10;b = int(input())&#10;print(a + b)'>▶ 在 IDE 开始改</a>
@@ -1125,10 +1125,10 @@ dialog p{color:var(--muted);font-size:15px}
 <section id="page-20" class="slide clay lay-notes challenge" aria-label="明年几岁" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1" style="font-size:180px">明年<br>几岁？</h2>
-  <p class="say r d2">写一个程序：第一行读入名字，第二行读入今年的年龄，输出这个人明年几岁。</p>
+  <p class="say r d2">写一个程序：第一行输入名字，第二行输入今年的年龄，输出这个人明年几岁。</p>
   <div class="slip tilt2 r d3 short" style="width:720px"><small>输入两行</small><pre>Ming
 10</pre><small>输出一句话</small><pre>Ming 明年 11 岁</pre></div>
-  <div class="go r d3"><a class="ide" data-code='# 第一行读入名字，第二行读入今年的年龄&#10;# 输出：Ming 明年 11 岁&#10;'>▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="go r d3"><a class="ide" data-code='# 第一行输入名字，第二行输入今年的年龄&#10;# 输出：Ming 明年 11 岁&#10;'>▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
   <div class="foot"></div>
 </section>
 
@@ -1157,9 +1157,9 @@ dialog p{color:var(--muted);font-size:15px}
 <section id="page-23" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
-    <p><i>Q1</i><span>为什么读入 3 和 4，a + b 会输出 34？<em class="step s2">　input() 读进来的是文字，文字相加就是拼在一起。</em></span></p>
+    <p><i>Q1</i><span>为什么输入 3 和 4，a + b 会输出 34？<em class="step s2">　input() 读进来的是文字，文字相加就是拼在一起。</em></span></p>
     <p><i>Q2</i><span>print("name") 和 print(name)，输出有什么不同？<em class="step s3">　有引号原样显示 name；没引号显示盒子 name 里的东西。</em></span></p>
-    <p><i>Q3</i><span>读入一个名字，想输出“我叫 小明”，print 怎么写？<em class="step s4">　print("我叫", name)，逗号会变成一个空格。</em></span></p>
+    <p><i>Q3</i><span>输入一个名字，想输出“我叫 小明”，print 怎么写？<em class="step s4">　print("我叫", name)，逗号会变成一个空格。</em></span></p>
   </div>
   <p class="say only1">先自己说一说，再翻下一步看答案。</p>
   <div class="foot"></div>

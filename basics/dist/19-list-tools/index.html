@@ -1018,12 +1018,12 @@ print(a, x)</pre><p class="res step s2" style="font-size:60px">[1, 2, 3] None</p
   <div class="band r"><b>动手<br>改一改</b><span>先从大到小排好，再用下标编名次。</span></div>
   <div class="turn">
     <h2 class="r d1">排一张名次表</h2>
-    <p class="say r d1">第一行读入人数 n，接下来 n 行，每行一个整数，是跳远的厘米数。从远到近输出名次和厘米数，一行一个，<b>一样远也各占一个名次</b>。</p>
+    <p class="say r d1">第一行输入人数 n，接下来 n 行，每行一个整数，是跳远的厘米数。从远到近输出名次和厘米数，一行一个，<b>一样远也各占一个名次</b>。</p>
     <div class="sheet two r d2"><div><small>依次输入</small><pre style="font-size:44px">3、180、215、150</pre></div><div><small>输出</small><pre style="line-height:1.2">1 215
 2 180
 3 150</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="# 【排一张名次表】&#10;# 第一行读入人数 n，接下来 n 行，每行一个整数，是跳远的厘米数。&#10;#   从远到近输出名次和厘米数，一行一个，一样远也各占一个名次。&#10;# 例如输入（每个一行）：3、180、215、150&#10;# 应该输出（每个一行）：1 215、2 180、3 150&#10;# 提示：先从大到小排好，再用下标编名次。&#10;# ↓ 在下面这段程序上改&#10;&#10;n = int(input())&#10;dist = []&#10;for i in range(n):&#10;    dist.append(int(input()))&#10;print(&quot;一共&quot;, sum(dist))&#10;print(&quot;最远&quot;, max(dist))&#10;print(&quot;最近&quot;, min(dist))&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="# 【排一张名次表】&#10;# 第一行输入人数 n，接下来 n 行，每行一个整数，是跳远的厘米数。&#10;#   从远到近输出名次和厘米数，一行一个，一样远也各占一个名次。&#10;# 例如输入（每个一行）：3、180、215、150&#10;# 应该输出（每个一行）：1 215、2 180、3 150&#10;# 提示：先从大到小排好，再用下标编名次。&#10;# ↓ 在下面这段程序上改&#10;&#10;n = int(input())&#10;dist = []&#10;for i in range(n):&#10;    dist.append(int(input()))&#10;print(&quot;一共&quot;, sum(dist))&#10;print(&quot;最远&quot;, max(dist))&#10;print(&quot;最近&quot;, min(dist))&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- quiz: in -->
@@ -1098,14 +1098,14 @@ print(a, x)</pre><p class="res step s2" style="font-size:60px">[1, 2, 3] None</p
 <section id="page-16" class="slide clay lay-notes challenge" aria-label="比赛评分" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">比赛评分</h2>
-  <p class="say r d2">第一行读入评委人数 n，至少 3 人，接下来 n 行，每行一个整数分数。<br>去掉一个最高分、一个最低分，输出剩下分数的平均分。<br>最高分或最低分有好几个，<b>也只去掉一个</b>。直接输出算出来的平均分，比如 8.0、2.5。</p>
+  <p class="say r d2">第一行输入评委人数 n，至少 3 人，接下来 n 行，每行一个整数分数。<br>去掉一个最高分、一个最低分，输出剩下分数的平均分。<br>最高分或最低分有好几个，<b>也只去掉一个</b>。直接输出算出来的平均分，比如 8.0、2.5。</p>
   <div class="slip tilt2 r d3" style="width:440px"><small>依次输入</small><pre>5
 9
 7
 8
 10
 6</pre><small>输出</small><pre>8.0</pre></div>
-  <div class="go r d3"><a class="ide" data-code="# 【比赛评分】&#10;# 第一行读入评委人数 n，至少 3 人，接下来 n 行，每行一个整数分数。&#10;# 去掉一个最高分、一个最低分，输出剩下分数的平均分。&#10;# 最高分或最低分有好几个，也只去掉一个。直接输出算出来的平均分，&#10;#   比如 8.0、2.5。&#10;# 例如输入（每个一行）：5、9、7、8、10、6&#10;# 应该输出：8.0&#10;# ↓ 从这里开始写&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="go r d3"><a class="ide" data-code="# 【比赛评分】&#10;# 第一行输入评委人数 n，至少 3 人，接下来 n 行，每行一个整数分数。&#10;# 去掉一个最高分、一个最低分，输出剩下分数的平均分。&#10;# 最高分或最低分有好几个，也只去掉一个。直接输出算出来的平均分，&#10;#   比如 8.0、2.5。&#10;# 例如输入（每个一行）：5、9、7、8、10、6&#10;# 应该输出：8.0&#10;# ↓ 从这里开始写&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
   <div class="foot"></div>
 </section>
 

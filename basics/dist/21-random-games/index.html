@@ -964,7 +964,7 @@ dialog p{color:var(--muted);font-size:15px}
 <pre class="code" data-file="solutions/02_guess.py"><span class="ln l1"><span class="k">import</span> random</span><span class="ln l1">random.<span class="f">seed</span>(<span class="f">int</span>(<span class="f">input</span>()))</span><span class="ln l1">secret = random.<span class="f">randint</span>(<span class="m">1</span>, <span class="m">100</span>)</span><span class="ln l2">guess = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln l2"><span class="k">while</span> guess != secret:</span><span class="ln l2">    <span class="k">if</span> guess &gt; secret:</span><span class="ln l2">        <span class="f">print</span>(<span class="s">"大了"</span>)</span><span class="ln l2">    <span class="k">else</span>:</span><span class="ln l2">        <span class="f">print</span>(<span class="s">"小了"</span>)</span><span class="ln l2">    guess = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln l3"><span class="f">print</span>(<span class="s">"猜中了！"</span>)</span></pre></div>
   <div class="right">
     <div class="turns">
-      <p class="say only1 small">第一行读入种子 7，秘密数就是 42。换个种子，秘密数就变了。</p>
+      <p class="say only1 small">第一行输入种子 7，秘密数就是 42。换个种子，秘密数就变了。</p>
       <p class="say only2 small">后面和第 7 课一样：猜 50 说大了，猜 25 说小了。</p>
       <p class="say only3 small">猜到 42 就停下。课后自己玩，把第 2 行删掉，每次都不一样。</p>
     </div>
@@ -978,11 +978,11 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="band r"><b>动手<br>改一改</b><span>不猜了，用循环掷很多次，数一数。</span></div>
   <div class="turn">
     <h2 class="r d1">掷 n 次，有几个 6</h2>
-    <p class="say r d1">第一行读入种子，第二行读入次数 n。用这个种子掷 n 次骰子，输出一共掷出了几次 6。</p>
+    <p class="say r d1">第一行输入种子，第二行输入次数 n。用这个种子掷 n 次骰子，输出一共掷出了几次 6。</p>
     <div class="sheet three r d2"><div><small>种子 1，掷 10 次</small><pre>1</pre></div><div><small>种子 3，掷 600 次</small><pre>95</pre></div><div><small>掷 0 次</small><pre>0</pre></div></div>
     <p class="say tip r d3">掷 600 次，6 大约出现 100 次。</p>
   </div>
-  <a class="ide r d3" data-code="# 【掷 n 次，有几个 6】&#10;# 第一行读入种子，第二行读入次数 n。用这个种子掷 n 次骰子，&#10;#   输出一共掷出了几次 6。&#10;# 例如输入（每个一行）：1、10&#10;# 应该输出：1&#10;# 提示：不猜了，用循环掷很多次，数一数。&#10;# ↓ 在下面这段程序上改&#10;&#10;import random&#10;random.seed(int(input()))&#10;secret = random.randint(1, 100)&#10;guess = int(input())&#10;while guess != secret:&#10;    if guess &gt; secret:&#10;        print(&quot;大了&quot;)&#10;    else:&#10;        print(&quot;小了&quot;)&#10;    guess = int(input())&#10;print(&quot;猜中了！&quot;)&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="# 【掷 n 次，有几个 6】&#10;# 第一行输入种子，第二行输入次数 n。用这个种子掷 n 次骰子，&#10;#   输出一共掷出了几次 6。&#10;# 例如输入（每个一行）：1、10&#10;# 应该输出：1&#10;# 提示：不猜了，用循环掷很多次，数一数。&#10;# ↓ 在下面这段程序上改&#10;&#10;import random&#10;random.seed(int(input()))&#10;secret = random.randint(1, 100)&#10;guess = int(input())&#10;while guess != secret:&#10;    if guess &gt; secret:&#10;        print(&quot;大了&quot;)&#10;    else:&#10;        print(&quot;小了&quot;)&#10;    guess = int(input())&#10;print(&quot;猜中了！&quot;)&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- quiz: same seed -->
@@ -1041,11 +1041,11 @@ dialog p{color:var(--muted);font-size:15px}
 <section id="page-14" class="slide clay lay-notes challenge" aria-label="石头剪刀布" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1" style="font-size:160px">石头剪刀布</h2>
-  <p class="say r d2">第一行读入种子，第二行读入你出的：石头、剪刀或布。电脑用 random.choice(["石头", "剪刀", "布"]) 出一个，<b>列表照这个顺序写</b>，结果才和样例一样。<br>先输出“电脑出 ……”，再输出你的结果：赢、输或平。石头赢剪刀，剪刀赢布，布赢石头。</p>
+  <p class="say r d2">第一行输入种子，第二行输入你出的：石头、剪刀或布。电脑用 random.choice(["石头", "剪刀", "布"]) 出一个，<b>列表照这个顺序写</b>，结果才和样例一样。<br>先输出“电脑出 ……”，再输出你的结果：赢、输或平。石头赢剪刀，剪刀赢布，布赢石头。</p>
   <div class="slip tilt2 r d3 short" style="width:540px"><small>依次输入</small><pre>7
 石头</pre><small>输出</small><pre style="white-space:pre">电脑出 剪刀
 赢</pre></div>
-  <div class="go r d3"><a class="ide" data-code="# 【石头剪刀布】&#10;# 第一行读入种子，第二行读入你出的：石头、剪刀或布。&#10;#   电脑用 random.choice([&quot;石头&quot;, &quot;剪刀&quot;, &quot;布&quot;]) 出一个，&#10;#   列表照这个顺序写，结果才和样例一样。&#10;# 先输出电脑出的是什么，再输出你的结果：赢、输或平。石头赢剪刀，&#10;#   剪刀赢布，布赢石头。&#10;# 例如输入（每个一行）：7、石头&#10;# 应该输出（每个一行）：电脑出 剪刀、赢&#10;# ↓ 从这里开始写&#10;&#10;import random&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="go r d3"><a class="ide" data-code="# 【石头剪刀布】&#10;# 第一行输入种子，第二行输入你出的：石头、剪刀或布。&#10;#   电脑用 random.choice([&quot;石头&quot;, &quot;剪刀&quot;, &quot;布&quot;]) 出一个，&#10;#   列表照这个顺序写，结果才和样例一样。&#10;# 先输出电脑出的是什么，再输出你的结果：赢、输或平。石头赢剪刀，&#10;#   剪刀赢布，布赢石头。&#10;# 例如输入（每个一行）：7、石头&#10;# 应该输出（每个一行）：电脑出 剪刀、赢&#10;# ↓ 从这里开始写&#10;&#10;import random&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
   <div class="foot"></div>
 </section>
 

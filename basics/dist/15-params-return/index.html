@@ -1001,7 +1001,7 @@ print(y)</pre><p class="res step s2" style="font-size:80px">6</p></div>
 <pre class="code" data-file="solutions/03_shopping.py"><span class="ln"><span class="k">def</span> <span class="f">cost</span>(price, count):</span><span class="ln">    <span class="k">return</span> price * count</span><span class="ln l1">p1 = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln l1">c1 = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln l1">p2 = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln l1">c2 = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln l2">s1 = <span class="f">cost</span>(p1, c1)</span><span class="ln l2">s2 = <span class="f">cost</span>(p2, c2)</span><span class="ln l3"><span class="f">print</span>(s1 + s2)</span></pre></div>
   <div class="right">
     <div class="turns">
-      <p class="say only1 small">分四行读入两样东西的单价和数量：4、3、5、2。</p>
+      <p class="say only1 small">分四行输入两样东西的单价和数量：4、3、5、2。</p>
       <p class="say only2 small">算价钱的方法只写一次，调用两次。返回的 12 和 10 分别存进 s1 和 s2。</p>
       <p class="say only3 small">两个返回值相加，输出一共 22 元。</p>
     </div>
@@ -1017,11 +1017,11 @@ print(y)</pre><p class="res step s2" style="font-size:80px">6</p></div>
   <div class="band r"><b>动手<br>改一改</b><span>换个名字，换个算法，别的不用动。</span></div>
   <div class="turn">
     <h2 class="r d1">写一个找零函数</h2>
-    <p class="say r d1">起始程序里有 cost 函数。把它改成 change(paid, price)，返回该找回多少钱（付的钱减去价钱）。分两行读入付了多少、要付多少，都是整数，输出找零。</p>
+    <p class="say r d1">起始程序里有 cost 函数。把它改成 change(paid, price)，返回该找回多少钱（付的钱减去价钱）。分两行输入付了多少、要付多少，都是整数，输出找零。</p>
     <div class="sheet two r d2"><div><small>依次输入</small><pre style="line-height:1.2">20
 14</pre></div><div><small>输出</small><pre style="line-height:1.2">6</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="# 【写一个找零函数】&#10;# 起始程序里有 cost 函数。把它改成 change(paid, price)，&#10;#   返回该找回多少钱（付的钱减去价钱）。分两行读入付了多少、&#10;#   要付多少，都是整数，输出找零。&#10;# 例如输入（每个一行）：20、14&#10;# 应该输出：6&#10;# 提示：换个名字，换个算法，别的不用动。&#10;# ↓ 在下面这段程序上改&#10;&#10;def cost(price, count):&#10;    return price * count&#10;price = int(input())&#10;count = int(input())&#10;print(cost(price, count))&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="# 【写一个找零函数】&#10;# 起始程序里有 cost 函数。把它改成 change(paid, price)，&#10;#   返回该找回多少钱（付的钱减去价钱）。分两行输入付了多少、&#10;#   要付多少，都是整数，输出找零。&#10;# 例如输入（每个一行）：20、14&#10;# 应该输出：6&#10;# 提示：换个名字，换个算法，别的不用动。&#10;# ↓ 在下面这段程序上改&#10;&#10;def cost(price, count):&#10;    return price * count&#10;price = int(input())&#10;count = int(input())&#10;print(cost(price, count))&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- quiz: missing argument -->
@@ -1060,10 +1060,10 @@ print(y)</pre><p class="res step s2" style="font-size:80px">6</p></div>
   <div class="band r"><b>动手<br>改一改</b><span>一个参数，三种结果，碰到 return 就结束。</span></div>
   <div class="turn">
     <h2 class="r d1">写一个穿衣提示函数</h2>
-    <p class="say r d1">写 tip(t)：30 度及以上返回“很热”，15 度及以上返回“舒服”，其余返回“冷”。读入一个整数气温，输出提示。</p>
+    <p class="say r d1">写 tip(t)：30 度及以上返回“很热”，15 度及以上返回“舒服”，其余返回“冷”。输入一个整数气温，输出提示。</p>
     <div class="sheet three r d2"><div><small>输入 32</small><pre>很热</pre></div><div><small>输入 15</small><pre>舒服</pre></div><div><small>输入 14</small><pre>冷</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="# 【写一个穿衣提示函数】&#10;# 写 tip(t)：30 度及以上返回“很热”，15 度及以上返回“舒服”，&#10;#   其余返回“冷”。读入一个整数气温，输出提示。&#10;# 例如输入：32&#10;# 应该输出：很热&#10;# 提示：一个参数，三种结果，碰到 return 就结束。&#10;# ↓ 在下面这段程序上改&#10;&#10;def bigger(a, b):&#10;    if a &gt; b:&#10;        return a&#10;    return b&#10;print(bigger(3, 8))&#10;print(bigger(9, 2))&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="# 【写一个穿衣提示函数】&#10;# 写 tip(t)：30 度及以上返回“很热”，15 度及以上返回“舒服”，&#10;#   其余返回“冷”。输入一个整数气温，输出提示。&#10;# 例如输入：32&#10;# 应该输出：很热&#10;# 提示：一个参数，三种结果，碰到 return 就结束。&#10;# ↓ 在下面这段程序上改&#10;&#10;def bigger(a, b):&#10;    if a &gt; b:&#10;        return a&#10;    return b&#10;print(bigger(3, 8))&#10;print(bigger(9, 2))&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- errors -->
@@ -1107,11 +1107,11 @@ print(y)</pre><p class="res step s2" style="font-size:80px">6</p></div>
 <section id="page-17" class="slide clay lay-notes challenge" aria-label="三个数里最大" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">三个数比大小</h2>
-  <p class="say r d2">分三行读入三个整数，输出最大的那个。<br>先写 bigger(a, b)，返回两个数里大的那个，再只用它比出三个数里最大的，<b>不再写别的 if</b>。</p>
+  <p class="say r d2">分三行输入三个整数，输出最大的那个。<br>先写 bigger(a, b)，返回两个数里大的那个，再只用它比出三个数里最大的，<b>不再写别的 if</b>。</p>
   <div class="slip tilt2 r d3 short" style="width:440px"><small>依次输入</small><pre>3
 9
 5</pre><small>输出</small><pre>9</pre></div>
-  <div class="go r d3"><a class="ide" data-code="# 【三个数比大小】&#10;# 分三行读入三个整数，输出最大的那个。&#10;# 先写 bigger(a, b)，返回两个数里大的那个，&#10;#   再只用它比出三个数里最大的，不再写别的 if。&#10;# 例如输入（每个一行）：3、9、5&#10;# 应该输出：9&#10;# ↓ 从这里开始写&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="go r d3"><a class="ide" data-code="# 【三个数比大小】&#10;# 分三行输入三个整数，输出最大的那个。&#10;# 先写 bigger(a, b)，返回两个数里大的那个，&#10;#   再只用它比出三个数里最大的，不再写别的 if。&#10;# 例如输入（每个一行）：3、9、5&#10;# 应该输出：9&#10;# ↓ 从这里开始写&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
   <div class="foot"></div>
 </section>
 
