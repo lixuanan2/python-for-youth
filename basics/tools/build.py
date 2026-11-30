@@ -10,10 +10,12 @@ import hashlib
 import html
 import json
 from pathlib import Path
+import posixpath
 import re
 import shutil
 import subprocess
-from urllib.parse import quote
+from urllib.parse import quote, unquote, urlsplit
+import zlib
 
 import algo
 import promo
@@ -671,11 +673,69 @@ def stale_pdfs():
     return [lesson for lesson in lessons() if record.get(lesson['id']) != pdf_stamp(lesson)]
 
 
+# A literal string in a PDF: brackets in it are escaped. What a path on somebody's computer looks like: no PDF may hold one.
+PDF_URI = re.compile(rb'/URI ?\(((?:\\.|[^\\()])*)\)', re.S)
+LOCAL_PATH = re.compile(rb'file:|/Users/|/home/|/private/', re.I)
+PDF_STREAM = re.compile(rb'>>\s*stream\r?\n')
+DRIVE_PATH = re.compile(rb'(?<![A-Za-z])[A-Za-z]:[\\/]')
+
+
+def pdf_parts(data):
+    """The PDF without its streams, then each stream unpacked; one that cannot be read stops the build or the check."""
+    plain, streams, at = [], [], 0
+    while start := PDF_STREAM.search(data, at):
+        head = data[data.rfind(b' obj', at, start.start()):start.end()]
+        length = re.search(rb'/Length (\d+)(?! \d+ R)', head)
+        assert length, f'PDF stream without a length near byte {start.start()}'
+        body = data[start.end():start.end() + int(length.group(1))]
+        plain.append(data[at:start.end()])
+        at = start.end() + len(body)
+        streams.append(zlib.decompress(body) if b'/FlateDecode' in head else body)
+    return b''.join(plain + [data[at:]]), streams
+
+
+def local_paths(data):
+    """Every path on somebody's computer in a PDF: in its links and other strings, and inside its packed streams. Packed
+    bytes are unpacked before looking, and a drive letter counts only in text, so pictures and fonts raise no false alarm."""
+    plain, streams = pdf_parts(data)
+    hexes = [bytes.fromhex(h.decode()) for h in re.findall(rb'<((?:[0-9A-Fa-f]{2}){4,})>', plain)]
+    strings = [h.decode('utf-16', 'ignore').encode() if h[:2] in (b'\xfe\xff', b'\xff\xfe') else h for h in hexes]
+    found = [(part, m) for part in [plain, *strings, *streams] for m in LOCAL_PATH.finditer(part)]
+    found += [(part, m) for part in [plain, *strings, *(s for s in streams if s.isascii())] for m in DRIVE_PATH.finditer(part)]
+    return [part[m.start():m.start() + 60].decode('latin-1') for part, m in found]
+
+
+def relative_links(data, folder):
+    """Chrome prints a relative link as file:///... on this computer. Put back the address as seen from folder, the URI of the
+    folder the PDF is in. A link keeps its length (spaces after the bracket), so nothing else in the file moves."""
+    folder = unquote(urlsplit(folder).path)
+    dist = posixpath.dirname(folder)
+
+    def swap(match):
+        link = urlsplit(re.sub(rb'\\(.)', rb'\1', match.group(1), flags=re.S).decode('ascii'))
+        target = unquote(link.path)
+        if link.scheme != 'file' or not target.startswith(dist + '/'):
+            return match.group()
+        relative = posixpath.relpath(target, folder)
+        relative = quote(relative if relative.startswith('../') else './' + relative)
+        rest = ''.join(mark + part for mark, part in (('?', link.query), ('#', link.fragment)) if part)
+        new = b'/URI (' + re.sub(rb'([\\()])', rb'\\\1', (relative + rest).encode('ascii')) + b')'
+        assert len(new) <= len(match.group()), f'The relative link is longer: {new}'
+        return new.ljust(len(match.group()))
+
+    return PDF_URI.sub(swap, data)
+
+
 def print_pdf(lesson, chrome):
     target = DIST / lesson['id']
     subprocess.run([chrome, '--headless=new', '--no-pdf-header-footer', '--virtual-time-budget=4000',
                     f'--print-to-pdf={target / "slides.pdf"}', (target / 'index.html').as_uri()],
                    check=True, capture_output=True, timeout=120)
+    pdf = target / 'slides.pdf'
+    data = relative_links(pdf.read_bytes(), target.as_uri())
+    if left := local_paths(data):
+        raise SystemExit(f'dist/{lesson["id"]}/slides.pdf still holds a path on this computer: {left[0]}')
+    pdf.write_bytes(data)
     print(f'Printed dist/{lesson["id"]}/slides.pdf')
 
 
