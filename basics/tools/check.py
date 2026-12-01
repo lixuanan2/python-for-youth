@@ -99,6 +99,16 @@ def run(source, stdin, folder=None):
     return subprocess.run(command, input=stdin.encode(), capture_output=True, timeout=5, cwd=folder)
 
 
+def put_files(folder, files, lesson, where):
+    """"files": {"words.txt": "tests/words.txt"}: what is already in the folder when the program starts, copied from the lesson."""
+    for name, source in files.items():
+        assert re.fullmatch(r'[^/\\\\:]+', name) and name not in ('.', '..'), f'{where}: a file goes into the folder itself, not {name}'
+        path = lesson / source
+        assert path.is_file() and path.resolve().is_relative_to(lesson.resolve()) and '..' not in Path(source).parts, \
+            f'{where}: no such file in the lesson: {source}'
+        (Path(folder) / name).write_text(path.read_text(encoding='utf-8'), encoding='utf-8', newline='\n')
+
+
 def compiles(source):
     if LANGUAGE == 'python':
         try:
@@ -251,7 +261,9 @@ def check_briefs(lesson, folder, tasks, sections):
         solution = (folder / task['solution']).read_text(encoding='utf-8')
         if brief.get('sample', True):
             given, want = brief.get('input', task['sample_input']), brief.get('output', task['sample_output'])
-            result = run(solution, given)
+            with tempfile.TemporaryDirectory(prefix='lesson-run-') as own:
+                put_files(own, task.get('files', {}), folder, where)
+                result = run(solution, given, own)
             assert result.stdout.decode().replace('\r\n', '\n') == want, f'{where}: the brief sample is not what {task["solution"]} prints'
         # No answer: no line of the solution that the starter does not already have.
         starter = (folder / task['starter']).read_text(encoding='utf-8')
@@ -356,11 +368,21 @@ def check_programs(folder):
     cases = json.loads((folder / 'tests/contracts.json').read_text(encoding='utf-8'))
     covered = set()
     for case in cases:
-        code = (folder / case['source']).read_text(encoding='utf-8')
-        result = run(code, (folder / case['input']).read_text(encoding='utf-8'))
-        assert result.returncode == 0, (case, result.stderr)
-        assert result.stdout.decode().replace('\r\n', '\n') == (folder / case['expected']).read_text(encoding='utf-8'), f'Output mismatch: {case}'
-        covered.add(case['source'])
+        # "files" puts files in place first; "then" runs on in the same folder, the same program unless a step names a source.
+        assert {'source', 'input', 'expected'} <= set(case) <= {'source', 'input', 'expected', 'files', 'then'}, f'Wrong keys in contracts.json: {case}'
+        later = case.get('then', [])
+        assert later or 'then' not in case, f'Contract with an empty "then": {case}'
+        for step in later:
+            assert {'input', 'expected'} <= set(step) <= {'source', 'input', 'expected'}, f'A step in "then" has input and expected, and may have a source: {step}\n{case}'
+        with tempfile.TemporaryDirectory(prefix='lesson-run-') as own:
+            put_files(own, case.get('files', {}), folder, f'{folder.name} contracts.json')
+            for number, step in enumerate([case] + later, 1):
+                at = f'run {number} of {case}' if later else f'{case}'
+                result = run((folder / step.get('source', case['source'])).read_text(encoding='utf-8'),
+                             (folder / step['input']).read_text(encoding='utf-8'), own)
+                assert result.returncode == 0, (at, result.stderr)
+                assert result.stdout.decode().replace('\r\n', '\n') == (folder / step['expected']).read_text(encoding='utf-8'), f'Output mismatch: {at}'
+                covered.add(step.get('source', case['source']))
     solutions = {p.relative_to(folder).as_posix() for p in folder.glob(f'solutions/*{SUFFIX}')}
     assert covered == solutions, f'Solutions without tests: {solutions - covered}'
     return len(scripts), len(cases)
@@ -376,6 +398,10 @@ def check_claims(folder):
     claims = json.loads((folder / 'tests/claims.json').read_text(encoding='utf-8'))
     compiler = local_compiler() if LANGUAGE == 'cpp' else None
     for claim in claims:
+        unknown = set(claim) - {'page', 'code', 'stdin', 'stdout', 'error', 'warning', 'ide', 'files', 'then'}
+        assert not unknown, f'Unknown key in claims.json: {", ".join(sorted(unknown))}: {claim}'
+        assert not ('then' in claim or 'files' in claim) or 'stdout' in claim or 'error' in claim, \
+            f'A claim with "then" or "files" needs stdout or error, or it is never run: {claim}'
         if 'warning' in claim:
             # A warning does not stop the program: it must compile, and the compiler must say it.
             if LANGUAGE == 'cpp':
@@ -402,6 +428,7 @@ def check_claims(folder):
             assert set(step) <= {'code', 'stdin', 'stdout', 'error'} and ('stdout' in step) != ('error' in step), \
                 f'A step in "then" has stdout or error, and may have code and stdin: {step}\n{claim}'
         with tempfile.TemporaryDirectory(prefix='lesson-run-') as own:
+            put_files(own, claim.get('files', {}), folder, f'{folder.name} claims.json')
             for number, step in enumerate([claim] + later, 1):
                 at = f'run {number} of {claim}' if later else f'{claim}'
                 result = run(step.get('code', claim['code']), step.get('stdin', ''), own)
