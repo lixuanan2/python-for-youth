@@ -989,7 +989,7 @@ print(y)</pre><p class="res step s2" style="font-size:80px">6</p></div>
   <div class="editor r d1" style="--fs:48px"><div class="tab">swap.py</div>
 <pre class="code"><span class="ln"><span class="k">def</span> <span class="f">f</span>():</span><span class="ln mod">    <span class="f">print</span>(<span class="s">"hi"</span>)<span class="orig">原来在下一行</span></span><span class="ln">    <span class="k">return</span> <span class="m">1</span></span><span class="ln"><span class="f">f</span>()</span></pre></div>
   <div class="quiz r d2" data-right="0">
-    <button type="button" data-fb="答对了！print 挪到 return 前面就轮得到了。return 交回的 1 没人输出，不会显示。"><i>1</i>hi</button>
+    <button type="button" data-fb="答对了！print 先运行。return 交回的 1 没人输出，不会显示。"><i>1</i>hi</button>
     <button type="button" data-fb="对调以后 print 在前面，先运行。"><i>2</i>什么也不输出</button>
     <button type="button" data-fb="return 交回 1，但没有 print 它，不会显示。"><i>3</i>1</button>
     <button type="button" data-fb="交回的 1 没有放进 print，不会显示。"><i>4</i>hi 和 1</button>
@@ -1173,10 +1173,9 @@ print(y)</pre><p class="res step s2" style="font-size:80px">6</p></div>
 <!-- later -->
 <section id="page-22" class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
-  <div class="later">
+  <div class="later" style="grid-template-columns:repeat(2,1fr)">
     <div class="r d1"><code>max() abs()</code><span>Python 自带的函数，也有参数和返回值</span></div>
     <div class="r d2"><code>import math</code><span>下节课：借来一整盒数学函数</span></div>
-    <div class="r d3"><code>默认参数</code><span>不给数据时，参数自己用一个默认值</span></div>
   </div>
   <p class="say r d3">今天自己写了会算数的函数。下节课看看 Python 早就准备好的数学函数。</p>
   <div class="foot"></div>

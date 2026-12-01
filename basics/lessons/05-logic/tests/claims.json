@@ -25,17 +25,17 @@
     "stdout": "False\nTrue\n"
   },
   {
-    "page": 20,
+    "page": 21,
     "code": "n = 5\nif n == 1 or 2:\n    print(\"中奖了\")\nelse:\n    print(\"没中\")",
     "stdout": "中奖了\n"
   },
   {
-    "page": 20,
+    "page": 21,
     "code": "n = 5\nif n == 1 or n == 2:\n    print(\"中奖了\")\nelse:\n    print(\"没中\")",
     "stdout": "没中\n"
   },
   {
-    "page": 26,
+    "page": 27,
     "code": "score = 89\nprint(60 <= score < 90)\nscore = 90\nprint(60 <= score < 90)",
     "stdout": "True\nFalse\n"
   },
@@ -60,27 +60,27 @@
     "stdout": "True False True False False\nFalse False False True True\n"
   },
   {
-    "page": 18,
+    "page": 19,
     "code": "score = 75\nif score >= 60:\n    print(\"及格\")\nif score >= 70:\n    print(\"良好\")",
     "stdout": "及格\n良好\n"
   },
   {
-    "page": 19,
+    "page": 20,
     "code": "x = 100\nprint(x >= 1 or x <= 10)\nprint(x >= 1 and x <= 10)",
     "stdout": "True\nFalse\n"
   },
   {
-    "page": 19,
+    "page": 20,
     "code": "x = 3\nprint(x > 1 And x < 5)",
     "error": "SyntaxError"
   },
   {
-    "page": 19,
+    "page": 20,
     "code": "x = 3\nprint(x > 1 && x < 5)",
     "error": "SyntaxError"
   },
   {
-    "page": 24,
+    "page": 25,
     "code": "day = 3\nprint(day != 6 and day != 7)",
     "stdout": "True\n"
   },
@@ -89,5 +89,23 @@
     "ide": true,
     "code": "x = 10\nprint(x >= 1 and x < 10)",
     "stdout": "False\n"
+  },
+  {
+    "page": 18,
+    "code": "height = int(input())\nage = int(input())\nif height >= 120:\n    if age >= 8:\n        print(\"可以玩\")\n    else:\n        print(\"年龄不够\")\nelse:\n    print(\"身高不够\")",
+    "stdin": "130\n6\n",
+    "stdout": "年龄不够\n"
+  },
+  {
+    "page": 18,
+    "code": "height = int(input())\nage = int(input())\nif height >= 120:\n    if age >= 8:\n        print(\"可以玩\")\n    else:\n        print(\"年龄不够\")\nelse:\n    print(\"身高不够\")",
+    "stdin": "130\n10\n",
+    "stdout": "可以玩\n"
+  },
+  {
+    "page": 18,
+    "code": "height = int(input())\nage = int(input())\nif height >= 120:\n    if age >= 8:\n        print(\"可以玩\")\n    else:\n        print(\"年龄不够\")\nelse:\n    print(\"身高不够\")",
+    "stdin": "110\n10\n",
+    "stdout": "身高不够\n"
   }
 ]

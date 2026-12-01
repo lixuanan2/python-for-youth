@@ -208,6 +208,28 @@ const OVERLAP = `(() => {
   return out;
 })()`;
 
+// Feedback shows only after a click, so the screens never hold it. On a page with a quiz or a bug hunt, click every choice
+// and every line and see that the sentence ends above the footer; then leave the page as it was. Sizes are in slide pixels.
+const FEEDBACK = `(() => {
+  const slide = document.querySelector('#deckStage .slide.active'), fb = slide.querySelector('.fb');
+  if (!fb) return [];
+  const box = slide.getBoundingClientRect(), k = box.width / 1920, at = y => Math.round((y - box.top) / k);
+  const limit = at((slide.querySelector('.foot') || slide).getBoundingClientRect()[slide.querySelector('.foot') ? 'top' : 'bottom']);
+  const targets = [...slide.querySelectorAll('.quiz button')].map((e, i) => [e, 'choice ' + (i + 1)])
+    .concat([...slide.querySelectorAll('.pick .ln')].map((e, i) => [e, 'line ' + (i + 1)]));
+  const out = [];
+  for (const [target, name] of targets) {
+    target.click();
+    const text = document.createRange();
+    text.selectNodeContents(fb);
+    const bottom = at(text.getBoundingClientRect().bottom);
+    if (bottom > limit + 1) out.push(name + ': feedback ends at ' + bottom + ', footer starts at ' + limit + ': ' + fb.textContent);
+  }
+  targets.forEach(([target]) => target.classList.remove('yes', 'no'));
+  fb.textContent = '';
+  return out;
+})()`;
+
 const INTERACT = `(async () => {
   await document.fonts.ready;
   const stage = document.getElementById('deckStage');
@@ -689,7 +711,7 @@ async function checkChange(change, dir) {
   assert.deepEqual((await run(CHANGE_STATE)).shown, change.before, `${where}: after printing the page is not back where it was`);
 }
 
-const sum = {pages: 0, screens: 0, quizzes: 0, picks: 0, gates: 0, changes: 0, algos: 0, links: 0}, changedShots = [];
+const sum = {pages: 0, screens: 0, quizzes: 0, picks: 0, gates: 0, changes: 0, algos: 0, links: 0}, changedShots = [], lowFeedback = [];
 try {
   await send('Page.enable');
   // Locally, scrollbars fade in and out with timing and would mark screens as changed; on macOS they take no room anyway.
@@ -704,7 +726,7 @@ try {
     assert.equal(await run('location.protocol'), 'file:');
     await measureRail();
     const total = await run(`document.querySelectorAll('#deckStage .slide').length`);
-    const problems = [];
+    const problems = [], low = new Set();
     let shots = 0;
     for (;;) {
       shots++;
@@ -715,6 +737,7 @@ try {
       if (found.length) problems.push(`${label}: ${found.join(' | ')}`);
       const shot = await send('Page.captureScreenshot', {format: 'png'});
       fs.writeFileSync(path.join(dir, `${String(shots).padStart(2, '0')}.png`), Buffer.from(shot.data, 'base64'));
+      for (const line of await run(FEEDBACK)) low.add(`${lesson.id} page ${label.split(' ')[0]} ${line}`);
       if (new RegExp(`^${total} / ${total}`).test(label) || shots > 200) break;
       await next();
     }
@@ -749,7 +772,9 @@ try {
     const deckShot = await send('Page.captureScreenshot', {format: 'png'});
     fs.writeFileSync(path.join('.preview', 'deck-phone.png'), Buffer.from(deckShot.data, 'base64'));
     await send('Emulation.setDeviceMetricsOverride', {width: 1920, height: 1080, deviceScaleFactor: 0.6, mobile: false});
-    pass(lesson.id);
+    // Low feedback does not stop the run: the list at the end names every one, and the lesson does not count as passed.
+    lowFeedback.push(...low);
+    if (!low.size) pass(lesson.id);
     changedShots.push(...compareShots(lesson.id, () => railWidth));
     for (const [k, n] of Object.entries({pages: total, screens: shots, quizzes: result.quizzes.length, picks: result.picks.length,
       gates: result.gates.length, changes: changes.length, algos: algos.length, links: result.links})) sum[k] += n;
@@ -759,6 +784,7 @@ try {
     throw error;
    }
   }
+  assert(!lowFeedback.length, `${lowFeedback.length} feedback sentence(s) run into the footer; shorten them:\n` + lowFeedback.map(l => '  ' + l).join('\n'));
   passShared();
   // One line when everything passed; the screens to look at are listed in a file, not here.
   if (!process.env.CI) fs.writeFileSync(path.join('.preview', 'changed.txt'), changedShots.join('\n') + (changedShots.length ? '\n' : ''));

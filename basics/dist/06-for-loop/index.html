@@ -942,10 +942,10 @@ print(100)</pre></div>
   <div class="editor r d1" style="--fs:48px"><div class="tab">cheer.py</div>
 <pre class="code"><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">3</span>):</span><span class="ln">    <span class="f">print</span>(<span class="s">"加油"</span>)</span></pre></div>
   <div class="quiz r d2" data-right="0">
-    <button type="button" data-fb="答对了！range(5) 给出 0 到 4 五个数，缩进的那一行运行 5 遍。"><i>1</i>range(3) 改成 range(5)</button>
-    <button type="button" data-fb="range(4) 是 0、1、2、3，只有 4 个数，喊 4 次。"><i>2</i>range(3) 改成 range(4)</button>
-    <button type="button" data-fb="这样也是 5 次，可是 for 就是为了不再一行一行地写。题目问的是改哪里。"><i>3</i>下面再写两行 print("加油")</button>
-    <button type="button" data-fb="这会把 5 个加油拼成一行，再喊 3 遍，一共 15 个。"><i>4</i>print 改成 print("加油" * 5)</button>
+    <button type="button" data-fb="答对了！range(5) 给出 0 到 4 五个数，缩进的那一行运行 5 遍。"><i>1</i>改成 range(5)</button>
+    <button type="button" data-fb="range(4) 是 0、1、2、3，只有 4 个数，喊 4 次。"><i>2</i>改成 range(4)</button>
+    <button type="button" data-fb="这样也是 5 次，可是 for 就是为了不再一行一行地写。"><i>3</i>再写两行 print</button>
+    <button type="button" data-fb="这会把 5 个加油拼成一行，再喊 3 遍，一共 15 个。"><i>4</i>print("加油" * 5)</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>
@@ -1069,7 +1069,7 @@ print(100)</pre></div>
   <div class="editor r d1" style="--fs:48px"><div class="tab">两种终点</div>
 <pre class="code"><span class="ln"><span class="f">range</span>(<span class="m">10</span>, <span class="m">0</span>, -<span class="m">2</span>)</span><span class="ln"><span class="f">range</span>(<span class="m">10</span>, <span class="m">1</span>, -<span class="m">2</span>)</span></pre></div>
   <div class="quiz r d2" data-right="0">
-    <button type="button" data-fb="答对了！倒着跳到 2 以后，下一个是 0，两个都不取：一个因为终点是 0 不算，一个因为 0 已经过了 1。"><i>1</i>一样，都是 10 8 6 4 2</button>
+    <button type="button" data-fb="答对了！2 的下一个是 0，一个不算终点 0，一个已经过了终点 1，都停在 2。"><i>1</i>一样，都是 10 8 6 4 2</button>
     <button type="button" data-fb="每次跳 2，从 10 往下只会碰到双数，碰不到 1。"><i>2</i>不一样，后一个多了 1</button>
     <button type="button" data-fb="2 比终点 1 大，还没到终点，照样取得到。"><i>3</i>不一样，后一个少了 2</button>
     <button type="button" data-fb="起点 10 比终点 1 大，步长是负的，能倒着数。"><i>4</i>后一个什么也没有</button>

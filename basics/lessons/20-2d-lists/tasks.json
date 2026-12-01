@@ -24,7 +24,7 @@
   {
     "id": "C",
     "role": "基础例题",
-    "page": 8,
+    "page": 9,
     "starter": "starter/03_row_totals.py",
     "solution": "solutions/03_row_totals.py",
     "scope": "第一行天数n；接下来n行，每行三个整数，用空格隔开",
@@ -35,7 +35,7 @@
   {
     "id": "01",
     "role": "学生小改写",
-    "page": 9,
+    "page": 10,
     "starter": "starter/04_subject_totals.py",
     "solution": "solutions/04_subject_totals.py",
     "scope": "第一行天数n；接下来n行，每行三个整数，用空格隔开",
@@ -53,7 +53,7 @@
   {
     "id": "D",
     "role": "语法小演示",
-    "page": 10,
+    "page": 11,
     "starter": "starter/05_change_cell.py",
     "solution": "solutions/05_change_cell.py",
     "scope": "无输入",
@@ -64,7 +64,7 @@
   {
     "id": "02",
     "role": "独立迁移",
-    "page": 15,
+    "page": 16,
     "starter": "starter/06_treasure.py",
     "solution": "solutions/06_treasure.py",
     "scope": "第一行行数n；接下来n行等长的地图，只有.和#",

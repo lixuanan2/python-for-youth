@@ -25,17 +25,17 @@
     "expected": "tests/case-05.out"
   },
   {
-    "source": "solutions/03_guess_count.py",
+    "source": "solutions/03_look_up.py",
     "input": "tests/case-06.in",
     "expected": "tests/case-06.out"
   },
   {
-    "source": "solutions/03_guess_count.py",
+    "source": "solutions/03_look_up.py",
     "input": "tests/case-07.in",
     "expected": "tests/case-07.out"
   },
   {
-    "source": "solutions/03_guess_count.py",
+    "source": "solutions/03_look_up.py",
     "input": "tests/case-08.in",
     "expected": "tests/case-08.out"
   },

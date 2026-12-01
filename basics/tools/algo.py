@@ -73,8 +73,9 @@ def run(code, stdin, lines=False):
     """Every line the program reaches, in order: [line, values, printed so far]; the last entry is the end (line None).
     With lines, calls count as their def line and a program that stops on an error or loops forever still gives
     the lines it reached."""
-    result = subprocess.run([sys.executable, '-I', '-X', 'utf8', '-c', TRACER], input=json.dumps([code, stdin, lines]).encode(),
-                            capture_output=True, timeout=20)
+    with tempfile.TemporaryDirectory(prefix='lesson-run-') as folder:  # a file the program writes goes away with it
+        result = subprocess.run([sys.executable, '-I', '-X', 'utf8', '-c', TRACER], input=json.dumps([code, stdin, lines]).encode(),
+                                capture_output=True, timeout=20, cwd=folder)
     assert result.returncode == 0, result.stderr.decode(errors='replace')
     return json.loads(result.stdout)
 
@@ -301,7 +302,7 @@ def line_runs(code, stdin, language):
                                capture_output=True, timeout=60)
         assert built.returncode == 0, 'the traced C++ program does not compile:\n' + built.stderr.decode(errors='replace')
         try:
-            result = subprocess.run([str(exe)], input=stdin.encode(), capture_output=True, timeout=10)
+            result = subprocess.run([str(exe)], input=stdin.encode(), capture_output=True, timeout=10, cwd=folder)
             text = result.stdout.decode('utf-8', errors='replace')
         except subprocess.TimeoutExpired as late:
             text = (late.stdout or b'').decode('utf-8', errors='replace')
@@ -325,7 +326,7 @@ def run_cpp(code, stdin):
         built = subprocess.run([compiler(), '-std=c++11', '-Wno-error=parentheses', '-x', 'c++', '-', '-o', str(exe)], input=instrument(code).encode(),
                                capture_output=True, timeout=60)
         assert built.returncode == 0, 'the traced C++ program does not compile:\n' + built.stderr.decode(errors='replace')
-        result = subprocess.run([str(exe)], input=stdin.encode(), capture_output=True, timeout=10)
+        result = subprocess.run([str(exe)], input=stdin.encode(), capture_output=True, timeout=10, cwd=folder)
     assert result.returncode == 0, 'the C++ program of the demo did not finish normally'
     text = result.stdout.decode('utf-8', errors='replace').replace('\r\n', '\n')
     events, out = [], ''

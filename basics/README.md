@@ -42,30 +42,30 @@ IDE 里的 Python 是在浏览器里跑的。Edge 开着“增强的安全性”
 | 课 | 主题 | 页数 |
 | --- | --- | --- |
 | [01](dist/01-input-output/index.html) | 输入输出 | 26 |
-| [02](dist/02-variables/index.html) | 变量与数据类型 | 27 |
-| [03](dist/03-arithmetic/index.html) | 算术运算 | 29 |
+| [02](dist/02-variables/index.html) | 变量与数据类型 | 26 |
+| [03](dist/03-arithmetic/index.html) | 算术运算 | 26 |
 | [04](dist/04-conditions/index.html) | 条件判断 | 24 |
-| [05](dist/05-logic/index.html) | 逻辑运算 | 27 |
-| [06](dist/06-for-loop/index.html) | for 循环 | 31 |
+| [05](dist/05-logic/index.html) | 逻辑运算 | 28 |
+| [06](dist/06-for-loop/index.html) | for 循环 | 28 |
 | [07](dist/07-while-loop/index.html) | while 循环 | 24 |
 | [08](dist/08-loop-tally/index.html) | 累加和计数 | 24 |
-| [09](dist/09-max-min/index.html) | 最大值和最小值 | 22 |
-| [10](dist/10-list-basics/index.html) | 列表基础 | 25 |
-| [11](dist/11-list-loop/index.html) | 列表遍历 | 22 |
-| [12](dist/12-string-basics/index.html) | 字符串基础 | 25 |
+| [09](dist/09-max-min/index.html) | 最大值和最小值 | 21 |
+| [10](dist/10-list-basics/index.html) | 列表基础 | 24 |
+| [11](dist/11-list-loop/index.html) | 列表遍历 | 21 |
+| [12](dist/12-string-basics/index.html) | 字符串基础 | 24 |
 | [13](dist/13-string-methods/index.html) | 字符串常用方法 | 23 |
 | [14](dist/14-functions/index.html) | 函数定义与调用 | 22 |
 | [15](dist/15-params-return/index.html) | 参数与返回值 | 23 |
-| [16](dist/16-math-functions/index.html) | 常用数学函数 | 23 |
+| [16](dist/16-math-functions/index.html) | 常用数学函数 | 21 |
 | [17](dist/17-dict-basics/index.html) | 字典基础 | 22 |
-| [18](dist/18-nested-loops/index.html) | 嵌套循环与图形 | 23 |
-| [19](dist/19-list-tools/index.html) | 列表常用操作 | 22 |
-| [20](dist/20-2d-lists/index.html) | 二维列表 | 21 |
+| [18](dist/18-nested-loops/index.html) | 嵌套循环与图形 | 22 |
+| [19](dist/19-list-tools/index.html) | 列表常用操作 | 23 |
+| [20](dist/20-2d-lists/index.html) | 二维列表 | 22 |
 | [21](dist/21-random-games/index.html) | 随机数与小游戏 | 20 |
 | [22](dist/22-try-except/index.html) | 接住报错：try 和 except | 22 |
 | [23](dist/23-recursion/index.html) | 递归入门 | 19 |
 | [24](dist/24-bubble-sort/index.html) | 冒泡排序 | 19 |
-| [25](dist/25-enumeration/index.html) | 枚举：把可能都试一遍 | 20 |
+| [25](dist/25-enumeration/index.html) | 枚举：把可能都试一遍 | 19 |
 | [26](dist/26-binary-search/index.html) | 二分查找 | 19 |
 | [27](dist/27-break-continue/index.html) | break 和 continue | 19 |
 | [28](dist/28-f-strings/index.html) | f-string 格式化输出 | 19 |

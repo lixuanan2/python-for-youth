@@ -183,13 +183,34 @@ print(a[:2])
 print(a[1:-1])</pre></div>
   <div class="turns">
       <p class="say only1">第 12 课的切片，列表也能用：[:2] 是前两个。</p>
-      <p class="say only2">[1:-1] 从第二个开始，截到最后一个的前面：去掉了头和尾。</p>
+      <p class="say only2">[1:-1] 从第二个开始，截到最后一个的前面：去掉了头和尾。两头都不写，a[:] 就是从头到尾一整份。</p>
     </div>
   <a class="ide step s2">▶ 在 IDE 打开</a>
   <div class="right">
     <div class="box step longer"><i>[:2]</i><b>[10, 20]</b></div>
     <div class="box out step s2 longer"><i>[1:-1]</i><b>[20, 30, 40]</b></div>
   </div>
+</section>
+
+<!-- predict: the same row, or a copy -->
+<section class="slide lay-columns" aria-label="猜一猜：b 排好了，a 变了吗" data-steps="3" data-at="3">
+  <h2 class="t">猜一猜：b 排好了，a 变了吗？</h2>
+  <div class="vs">
+    <div><h3>没有 [:]</h3><pre style="font-size:46px">a = [180, 215, 150]
+b = a
+b.sort()
+print(a)</pre><p class="res step s2" style="font-size:60px">[150, 180, 215]</p></div>
+    <div><h3>加上 [:]</h3><pre style="font-size:46px">a = [180, 215, 150]
+b = a[:]
+b.sort()
+print(a)</pre><p class="res step s2" style="font-size:60px">[180, 215, 150]</p></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">两边都只排 b，只差一个 [:]。</p>
+    <p class="say only2">第 2 课说过，b = a 是把 a 里的东西放进 b。数和文字，放进去的就是那个值。<br>列表的一整排太长，盒子里放的是“这一排在哪儿”，放进 b 的也是同一个“哪儿”。</p>
+    <p class="say step s3">b = a：两个名字找到的是同一排，排 b 就是排 a。a[:] 从头到尾截出一整份，是另一排。<br>写 b = [1, 2]，才是让 b 换一排。</p>
+  </div>
+  <div class="foot"></div>
 </section>
 
 <!-- errors -->

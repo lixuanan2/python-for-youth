@@ -960,10 +960,10 @@ dialog p{color:var(--muted);font-size:15px}
 <!-- every cell -->
 <section id="page-7" class="slide lay-walk" aria-label="走遍每一格" data-steps="2" data-at="2" data-chapter="遍历">
   <h2 class="t">两层循环，走遍每一格</h2>
-  <div class="editor" style="--fs:46px"><div class="tab">each_cell.py</div>
+  <div class="editor" style="--fs:40px"><div class="tab">each_cell.py</div>
 <pre class="code" data-file="solutions/02_each_cell.py"><span class="ln">grid = [[<span class="m">1</span>, <span class="m">2</span>, <span class="m">3</span>], [<span class="m">4</span>, <span class="m">5</span>, <span class="m">6</span>]]</span><span class="ln l1 l2"><span class="k">for</span> row <span class="k">in</span> grid:</span><span class="ln l1 l2">    <span class="k">for</span> x <span class="k">in</span> row:</span><span class="ln l1 l2">        <span class="f">print</span>(x, end=<span class="s">" "</span>)</span><span class="ln l1 l2">    <span class="f">print</span>()</span></pre></div>
   <div class="turns">
-      <p class="say only1">外层一次拿一整行，内层再把这一行一个一个拿出来，用空格隔开。</p>
+      <p class="say only1">外层一次拿一整行，内层再把这一行一个一个拿出来，用空格隔开。row 就是表里的那一行，改 row[0] 会改到表。</p>
       <p class="say only2">一行看完换行。和上上节课画星星一样：外层管行，内层管每行里的格子。</p>
     </div>
   <a class="ide step s2">▶ 在 IDE 打开</a>
@@ -972,8 +972,26 @@ dialog p{color:var(--muted);font-size:15px}
   </div>
 </section>
 
+<!-- half a step: read one line into a row -->
+<section id="page-8" class="slide lay-walk" aria-label="先读一行" data-steps="3" data-at="3" data-chapter="销量表">
+  <h2 class="t">先读一行，装进 row</h2>
+  <div class="editor" style="--fs:52px"><div class="tab">one_row.py</div>
+<pre class="code" data-stdin="90 80 70&#10;"><span class="ln l1">row = []</span><span class="ln l1"><span class="k">for</span> w <span class="k">in</span> <span class="f">input</span>().<span class="f">split</span>():</span><span class="ln l2">    row.<span class="f">append</span>(<span class="f">int</span>(w))</span><span class="ln l3"><span class="f">print</span>(row)</span></pre></div>
+  <div class="turns">
+      <p class="say only1">输入一行 90 80 70。先准备空的 row，split 按空格切成三段文字。</p>
+      <p class="say only2">一段一段拿出来，int() 变成整数，接到 row 后面。</p>
+      <p class="say only3">一行读完，row 就是一个列表。下一页在外面再套一层，读好几行。</p>
+    </div>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="box step longest" style="display:block"><i style="display:block">切开</i><b style="display:block">'90' '80' '70'</b></div>
+    <div class="box step s2 longest" style="display:block"><i style="display:block">row</i><b style="display:block">[90]</b></div>
+    <div class="box out step s3 longest" style="display:block"><i style="display:block">输出</i><b style="display:block">[90, 80, 70]</b></div>
+  </div>
+</section>
+
 <!-- worked example: row totals -->
-<section id="page-8" class="slide lay-walk" aria-label="例题：每天卖了几件" data-steps="3" data-at="3" data-chapter="销量表">
+<section id="page-9" class="slide lay-walk" aria-label="例题：每天卖了几件" data-steps="3" data-at="3">
   <h2 class="t">例题：每天一共卖了几件</h2>
   <div class="editor" style="--fs:43px"><div class="tab">row_totals.py</div>
 <pre class="code" data-file="solutions/03_row_totals.py"><span class="ln l1">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln l1">table = []</span><span class="ln l1 l2"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n):</span><span class="ln l2">    row = []</span><span class="ln l2">    <span class="k">for</span> w <span class="k">in</span> <span class="f">input</span>().<span class="f">split</span>():</span><span class="ln l2">        row.<span class="f">append</span>(<span class="f">int</span>(w))</span><span class="ln l2">    table.<span class="f">append</span>(row)</span><span class="ln l3"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n):</span><span class="ln l3">    <span class="f">print</span>(i + <span class="m">1</span>, <span class="f">sum</span>(table[i]))</span></pre></div>
@@ -990,7 +1008,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- your turn: subject totals -->
-<section id="page-9" class="slide lay-try" aria-label="每样一共几件">
+<section id="page-10" class="slide lay-try" aria-label="每样一共几件">
   <div class="band r"><b>动手<br>改一改</b><span>一行是一天，一列是一样东西。这次要竖着加。</span></div>
   <div class="turn">
     <h2 class="r d1">每样东西一共卖了几件</h2>
@@ -1005,7 +1023,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- change a cell -->
-<section id="page-10" class="slide lay-walk" aria-label="改一个格子" data-steps="2" data-at="2">
+<section id="page-11" class="slide lay-walk" aria-label="改一个格子" data-steps="2" data-at="2">
   <h2 class="t">改一个格子</h2>
   <div class="editor" style="--fs:46px"><div class="tab">change_cell.py</div>
 <pre class="code" data-file="solutions/05_change_cell.py"><span class="ln">grid = [[<span class="m">1</span>, <span class="m">2</span>, <span class="m">3</span>], [<span class="m">4</span>, <span class="m">5</span>, <span class="m">6</span>]]</span><span class="ln l1">grid[<span class="m">1</span>][<span class="m">1</span>] = <span class="m">0</span></span><span class="ln l2"><span class="f">print</span>(grid)</span></pre></div>
@@ -1021,22 +1039,22 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- quiz: lengths -->
-<section id="page-11" class="slide lay-ask top" aria-label="小测：第一行接一个">
-  <h2 class="t r">小测：最后输出什么？</h2>
-  <div class="editor r d1" style="--fs:36px"><div class="tab">append.py</div>
-<pre class="code"><span class="ln">grid = [[<span class="m">1</span>, <span class="m">2</span>, <span class="m">3</span>], [<span class="m">4</span>, <span class="m">5</span>, <span class="m">6</span>]]</span><span class="ln">grid[<span class="m">0</span>].<span class="f">append</span>(<span class="m">4</span>)</span><span class="ln"><span class="f">print</span>(<span class="f">len</span>(grid), <span class="f">len</span>(grid[<span class="m">0</span>]))</span></pre></div>
+<section id="page-12" class="slide lay-ask" aria-label="小测：同一排装两次">
+  <h2 class="t r">小测：只改第 0 行，输出什么？</h2>
+  <div class="editor r d1" style="--fs:48px"><div class="tab">share.py</div>
+<pre class="code"><span class="ln">row = [<span class="m">0</span>, <span class="m">0</span>]</span><span class="ln">grid = [row, row]</span><span class="ln">grid[<span class="m">0</span>][<span class="m">1</span>] = <span class="m">5</span></span><span class="ln"><span class="f">print</span>(grid)</span></pre></div>
   <div class="quiz r d2" data-right="0">
-    <button type="button" data-fb="答对了！4 接在第一行后面，行数还是 2，第一行变成 4 个。"><i>1</i>2 4</button>
-    <button type="button" data-fb="append 在 grid[0] 上，是给第一行加一格，不是加一行。"><i>2</i>3 3</button>
-    <button type="button" data-fb="第一行多了一个 4。"><i>3</i>2 3</button>
-    <button type="button" data-fb="行数没变，还是两个小列表。"><i>4</i>3 4</button>
+    <button type="button" data-fb="答对了！装了两次 row，两行是同一排，改一处，两行都变。"><i>1</i>[[0, 5], [0, 5]]</button>
+    <button type="button" data-fb="两行装的都是 row，是同一排，第 1 行也跟着变。"><i>2</i>[[0, 5], [0, 0]]</button>
+    <button type="button" data-fb="[0][1] 是第 0 行、第 1 列，改的是每行的第二个。"><i>3</i>[[5, 0], [5, 0]]</button>
+    <button type="button" data-fb="同一个 row 可以装进去两次，不会报错。"><i>4</i>报错</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>
 </section>
 
 <!-- errors -->
-<section id="page-12" class="slide lay-ask" aria-label="回顾：排一份新的">
+<section id="page-13" class="slide lay-ask" aria-label="回顾：排一份新的">
   <h2 class="t r">回顾第 19 课：输出什么？</h2>
   <div class="editor r d1" style="--fs:48px"><div class="tab">review.py</div>
 <pre class="code"><span class="ln">a = [<span class="m">5</span>, <span class="m">2</span>, <span class="m">8</span>]</span><span class="ln">b = <span class="f">sorted</span>(a)</span><span class="ln"><span class="f">print</span>(a[<span class="m">0</span>], b[<span class="m">0</span>])</span></pre></div>
@@ -1050,7 +1068,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<section id="page-13" class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
+<section id="page-14" class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
   <h2 class="t r">这节课常见的三种错误</h2>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:560px;--mid:520px">
@@ -1063,7 +1081,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- bug hunt -->
-<section id="page-14" class="slide dark lay-ask" aria-label="找错：哪张表会出错">
+<section id="page-15" class="slide dark lay-ask" aria-label="找错：哪张表会出错">
   <h2 class="t r">找错：算整张表的和，哪张表会出错？</h2>
   <div class="editor r d1" style="width:860px;--fs:35px"><div class="tab">bug.py（只阅读）：第 1 行换成右边的表</div>
 <pre class="code pick" data-bug="5" data-yes="找到了！先行后列，该写 grid[i][j]。写反了，方的表碰巧对，长方形就露馅。" data-no="这一行没问题。想一想：i 管的是行，j 管的是列。"><span class="ln">grid = [[<span class="m">1</span>, <span class="m">2</span>], [<span class="m">3</span>, <span class="m">4</span>]]</span><span class="ln">total = <span class="m">0</span></span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="f">len</span>(grid)):</span><span class="ln">    <span class="k">for</span> j <span class="k">in</span> <span class="f">range</span>(<span class="f">len</span>(grid[<span class="m">0</span>])):</span><span class="ln">        total += grid[j][i]</span><span class="ln"><span class="f">print</span>(total)</span></pre></div>
@@ -1078,7 +1096,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- challenge -->
-<section id="page-15" class="slide clay lay-notes challenge" aria-label="找宝藏" data-chapter="挑战">
+<section id="page-16" class="slide clay lay-notes challenge" aria-label="找宝藏" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">找宝藏</h2>
   <p class="say r d2">第一行输入行数 n，接下来 n 行是地图：每行一样长，只有 . 和 #，# 是宝藏。<br>从上到下、从左到右，输出每个宝藏在第几行第几列，一行一个；最后输出一共几个。<b>一个宝藏也没有，就只输出 0</b>。</p>
@@ -1094,7 +1112,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- hints -->
-<section id="page-16" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+<section id="page-17" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
   <h2 class="t">卡住了？一次看一条提示</h2>
   <div class="hints">
     <p class="step"><i>提示 1</i><span>每一行地图是一个字符串，把它们存进列表。rows[i][j] 就是第 i 行第 j 个字。</span></p>
@@ -1104,7 +1122,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<section id="page-17" class="slide dark" aria-label="参考答案：找宝藏" data-answer="02" data-steps="2" data-at="2">
+<section id="page-18" class="slide dark" aria-label="参考答案：找宝藏" data-answer="02" data-steps="2" data-at="2">
   <h2 class="t">参考答案：找宝藏</h2>
   <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
   <div class="editor step s2" style="left:96px;top:200px;width:1180px;--fs:38px"><div class="tab">treasure.py</div>
@@ -1115,10 +1133,10 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- review -->
-<section id="page-18" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+<section id="page-19" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
-    <p><i>Q1</i><span>例题为什么每读一行，都要先准备一个新的 row = []？<em class="step s2">　每天一行。放在循环外面，所有数会挤进同一行。</em></span></p>
+    <p><i>Q1</i><span>例题为什么每读一行，都要先准备一个新的 row = []？<em class="step s2">　放在外面，装进表里的每一行都是同一排，数全挤在一起，两天的总数都成了 480。</em></span></p>
     <p><i>Q2</i><span>竖着加时把两层对调，外层管行、内层管列，结果有什么不同？<em class="step s3">　加出来的是每天的总数，不是每样东西的。</em></span></p>
     <p><i>Q3</i><span>想找哪一天卖得最多，怎么写？<em class="step s4">　先算出每行的 sum 存进列表，再用 max 找最大，或者打擂台记下第几天。</em></span></p>
   </div>
@@ -1127,7 +1145,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- cheat sheet -->
-<section id="page-19" class="slide lay-columns" aria-label="速查卡">
+<section id="page-20" class="slide lay-columns" aria-label="速查卡">
   <h2 class="t r">速查卡</h2>
   <div class="sheet3" style="--key:780px">
     <div class="r d1"><code>g = [[1, 2], [3, 4]]</code><span>列表里装列表</span></div>
@@ -1140,7 +1158,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- later -->
-<section id="page-20" class="slide lay-columns" aria-label="后面再学">
+<section id="page-21" class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
   <div class="later">
     <div class="r d1"><code>random</code><span>下节课：让程序掷骰子、出随机题</span></div>
@@ -1152,7 +1170,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- generated for every lesson by tools/build.py -->
-<section id="page-21" class="slide dark thanks" aria-label="谢谢">
+<section id="page-22" class="slide dark thanks" aria-label="谢谢">
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/python-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>python-for-youth</a></div>

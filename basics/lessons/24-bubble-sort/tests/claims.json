@@ -92,7 +92,7 @@
   },
   {
     "page": 12,
-    "code": "a = [1, 4, 3, 2]\nn = len(a)\nfor r in range(n - 2):\n    for j in range(n - 1 - r):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint(a)",
+    "code": "a = [1, 3, 4, 2]\nn = len(a)\nfor r in range(n - 2):\n    for j in range(n - 1 - r):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint(a)",
     "stdout": "[1, 2, 3, 4]\n"
   },
   {
@@ -102,12 +102,12 @@
   },
   {
     "page": 12,
-    "code": "a = [2, 3, 4, 1]\nn = len(a)\nfor r in range(n - 2):\n    for j in range(n - 1 - r):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint(a)",
+    "code": "a = [3, 2, 4, 1]\nn = len(a)\nfor r in range(n - 2):\n    for j in range(n - 1 - r):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint(a)",
     "stdout": "[2, 1, 3, 4]\n"
   },
   {
     "page": 12,
-    "code": "a = [2, 3, 4, 1]\nn = len(a)\nfor r in range(n - 1):\n    for j in range(n - 1 - r):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint(a)",
+    "code": "a = [3, 2, 4, 1]\nn = len(a)\nfor r in range(n - 1):\n    for j in range(n - 1 - r):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint(a)",
     "stdout": "[1, 2, 3, 4]\n"
   }
 ]

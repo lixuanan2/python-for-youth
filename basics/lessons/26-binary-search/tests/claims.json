@@ -26,24 +26,6 @@
     "stdout": "50\n25\n37\n43\n40\n41\n42\n"
   },
   {
-    "page": 9,
-    "code": "secret = int(input())\nlo = 1\nhi = 100\nguess = 0\ntimes = 0\nwhile guess != secret:\n    guess = (lo + hi) // 2\n    times += 1\n    print(guess)\n    if guess < secret:\n        lo = guess + 1\n    elif guess > secret:\n        hi = guess - 1\nprint(\"猜了\", times, \"次\")\n",
-    "stdin": "42\n",
-    "stdout": "50\n25\n37\n43\n40\n41\n42\n猜了 7 次\n"
-  },
-  {
-    "page": 9,
-    "code": "secret = int(input())\nlo = 1\nhi = 100\nguess = 0\ntimes = 0\nwhile guess != secret:\n    guess = (lo + hi) // 2\n    times += 1\n    print(guess)\n    if guess < secret:\n        lo = guess + 1\n    elif guess > secret:\n        hi = guess - 1\nprint(\"猜了\", times, \"次\")\n",
-    "stdin": "50\n",
-    "stdout": "50\n猜了 1 次\n"
-  },
-  {
-    "page": 9,
-    "code": "secret = int(input())\nlo = 1\nhi = 100\nguess = 0\ntimes = 0\nwhile guess != secret:\n    guess = (lo + hi) // 2\n    times += 1\n    print(guess)\n    if guess < secret:\n        lo = guess + 1\n    elif guess > secret:\n        hi = guess - 1\nprint(\"猜了\", times, \"次\")\n",
-    "stdin": "100\n",
-    "stdout": "50\n75\n88\n94\n97\n99\n100\n猜了 7 次\n"
-  },
-  {
     "page": 12,
     "code": "secret = 100\nlo = 1\nhi = 100\nguess = 0\nk = 0\nwhile guess != secret and k < 9:\n    guess = (lo + hi) // 2\n    print(guess)\n    k += 1\n    if guess < secret:\n        lo = guess\n    elif guess > secret:\n        hi = guess - 1\n",
     "stdout": "50\n75\n87\n93\n96\n98\n99\n99\n99\n"
@@ -79,5 +61,23 @@
     "page": 16,
     "code": "print((1 + 300) // 2)",
     "stdout": "150\n"
+  },
+  {
+    "page": 9,
+    "code": "a = [2, 5, 9, 14, 20, 27, 33, 41]\ntarget = int(input())\nlo = 0\nhi = len(a) - 1\nmid = (lo + hi) // 2\nprint(a[mid])\nwhile a[mid] != target:\n    if a[mid] < target:\n        lo = mid + 1\n    else:\n        hi = mid - 1\n    mid = (lo + hi) // 2\n    print(a[mid])\nprint(\"下标\", mid)\n",
+    "stdin": "27\n",
+    "stdout": "14\n27\n下标 5\n"
+  },
+  {
+    "page": 9,
+    "code": "a = [2, 5, 9, 14, 20, 27, 33, 41]\ntarget = int(input())\nlo = 0\nhi = len(a) - 1\nmid = (lo + hi) // 2\nprint(a[mid])\nwhile a[mid] != target:\n    if a[mid] < target:\n        lo = mid + 1\n    else:\n        hi = mid - 1\n    mid = (lo + hi) // 2\n    print(a[mid])\nprint(\"下标\", mid)\n",
+    "stdin": "14\n",
+    "stdout": "14\n下标 3\n"
+  },
+  {
+    "page": 9,
+    "code": "a = [2, 5, 9, 14, 20, 27, 33, 41]\ntarget = int(input())\nlo = 0\nhi = len(a) - 1\nmid = (lo + hi) // 2\nprint(a[mid])\nwhile a[mid] != target:\n    if a[mid] < target:\n        lo = mid + 1\n    else:\n        hi = mid - 1\n    mid = (lo + hi) // 2\n    print(a[mid])\nprint(\"下标\", mid)\n",
+    "stdin": "2\n",
+    "stdout": "14\n5\n2\n下标 0\n"
   }
 ]

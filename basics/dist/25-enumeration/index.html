@@ -964,7 +964,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="editor r d1" style="width:1000px;--fs:40px"><div class="tab">输入 35 和 94</div>
 <pre class="code"><span class="ln">heads = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">feet = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln"><span class="k">for</span> c <span class="k">in</span> <span class="f">range</span>(heads, -<span class="m">1</span>, -<span class="m">1</span>):</span><span class="ln">    r = heads - c</span><span class="ln">    <span class="k">if</span> c * <span class="m">2</span> + r * <span class="m">4</span> == feet:</span><span class="ln">        <span class="f">print</span>(<span class="s">"鸡"</span>, c, <span class="s">"兔"</span>, r)</span></pre></div>
   <div class="quiz r d2" data-right="0">
-    <button type="button" data-fb="答对了！还是把 0 到 35 都试一遍，只是顺序反了，对得上的还是那一种。"><i>1</i>鸡 23 兔 12</button>
+    <button type="button" data-fb="答对了！还是 0 到 35 都试，只是顺序反了，对得上的不变。"><i>1</i>鸡 23 兔 12</button>
     <button type="button" data-fb="判断的式子没变，鸡还是 23 只。"><i>2</i>鸡 12 兔 23</button>
     <button type="button" data-fb="range(35, -1, -1) 是 35 到 0，23 也在里面。"><i>3</i>什么也不输出</button>
     <button type="button" data-fb="只有一种分法能凑出 94 只脚。"><i>4</i>输出两行</button>
