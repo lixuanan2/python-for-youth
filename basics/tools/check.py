@@ -588,6 +588,21 @@ def check_docs():
     return count
 
 
+def check_readme():
+    """The course table in basics/README.md gives each lesson the page count the home page (dist/index.html) gives it.
+    A row is | [课](dist/<lesson>/index.html) | 主题 | 页数 |, for main and extra lessons alike."""
+    home = (builder.DIST / 'index.html').read_text(encoding='utf-8')
+    built = {lesson: int(n) for n, lesson in re.findall(r'，(\d+) 页，[^<]*</p></div>\s*<nav [^>]*><a href="([^"/]+)/index\.html">', home)}
+    rows = re.findall(r'^\|[^|]*\(dist/([^)/]+)/index\.html\)[^|]*\|[^|]*\|\s*(\d+)\s*\|', (ROOT / 'README.md').read_text(encoding='utf-8'), re.M)
+    lessons = [lesson['id'] for lesson in builder.lessons()]
+    assert sorted(built) == sorted(lessons), 'The home page does not give a page count for every lesson'
+    wrong = [f'{lesson}: no row' for lesson in lessons if lesson not in dict(rows)]
+    wrong += [f'{lesson}: {"two rows" if lesson in built else "a row, but no such lesson"}' for lesson, _ in rows
+              if lesson not in built or [l for l, _ in rows].count(lesson) > 1]
+    wrong += [f'{lesson}: says {n}, the home page says {built[lesson]}' for lesson, n in rows if lesson in built and int(n) != built[lesson]]
+    assert not wrong, 'Course table in README.md is out of date:\n' + '\n'.join(f'  {w}' for w in dict.fromkeys(wrong))
+
+
 LAYOUTS = ['cover', 'notes', 'walk', 'predict', 'columns', 'try', 'ask', 'hints']
 
 
@@ -696,6 +711,7 @@ def main():
         assert not found, f'Absolute path in {pdf.relative_to(builder.DIST).as_posix()}: {found[0]}'
         check_pdf_links(pdf)
     docs = check_docs()
+    check_readme()
     import promo
     promo.check()  # README.md and home/index.html are what home/content.json makes
     traced = sum(t for _, t, _ in TRACES)
