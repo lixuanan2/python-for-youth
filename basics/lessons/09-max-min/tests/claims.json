@@ -100,13 +100,31 @@
   {
     "page": 15,
     "code": "n = int(input())\nwinner = input()\nbest = int(input())\nfor i in range(n - 1):\n    name = input()\n    price = int(input())\n    if price >= best:\n        best = price\n        winner = name\nprint(winner, best)\n",
-    "stdin": "3\n书包\n95\n台灯\n95\n水杯\n70\n",
+    "stdin": "3\n书包\n80\n台灯\n95\n水杯\n70\n",
     "stdout": "台灯 95\n"
   },
   {
     "page": 15,
+    "code": "n = int(input())\nwinner = input()\nbest = int(input())\nfor i in range(n - 1):\n    name = input()\n    price = int(input())\n    if price >= best:\n        best = price\n        winner = name\nprint(winner, best)\n",
+    "stdin": "3\n书包\n70\n台灯\n70\n水杯\n95\n",
+    "stdout": "水杯 95\n"
+  },
+  {
+    "page": 15,
+    "code": "n = int(input())\nwinner = input()\nbest = int(input())\nfor i in range(n - 1):\n    name = input()\n    price = int(input())\n    if price >= best:\n        best = price\n        winner = name\nprint(winner, best)\n",
+    "stdin": "3\n书包\n95\n台灯\n70\n水杯\n95\n",
+    "stdout": "水杯 95\n"
+  },
+  {
+    "page": 15,
+    "code": "n = int(input())\nwinner = input()\nbest = int(input())\nfor i in range(n - 1):\n    name = input()\n    price = int(input())\n    if price >= best:\n        best = price\n        winner = name\nprint(winner, best)\n",
+    "stdin": "3\n书包\n95\n台灯\n80\n水杯\n80\n",
+    "stdout": "书包 95\n"
+  },
+  {
+    "page": 15,
     "code": "n = int(input())\nwinner = input()\nbest = int(input())\nfor i in range(n - 1):\n    name = input()\n    price = int(input())\n    if price > best:\n        best = price\n        winner = name\nprint(winner, best)\n",
-    "stdin": "3\n书包\n95\n台灯\n95\n水杯\n70\n",
+    "stdin": "3\n书包\n95\n台灯\n70\n水杯\n95\n",
     "stdout": "书包 95\n"
   },
   {

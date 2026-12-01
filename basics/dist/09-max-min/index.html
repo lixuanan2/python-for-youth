@@ -1087,12 +1087,17 @@ for i in range(n - 1):
 </section>
 
 <!-- bug hunt -->
-<section id="page-15" class="slide dark lay-ask" aria-label="找错：一样贵算错了">
-  <h2 class="t r">找错：一样贵，怎么算成了台灯？</h2>
-  <div class="editor r d1" style="--fs:32px"><div class="tab">bug.py（只阅读）</div>
-<pre class="code pick" data-bug="7" data-yes="找到了！&gt;= 一样大也换，后输入的台灯留在台上。写成 &gt;，一样贵就不换，先输入的书包留下。" data-no="这一行没问题。想一想：一样贵的时候，哪一行让台上换了？"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">winner = <span class="f">input</span>()</span><span class="ln">best = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n - <span class="m">1</span>):</span><span class="ln">    name = <span class="f">input</span>()</span><span class="ln">    price = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">    <span class="k">if</span> price &gt;= best:</span><span class="ln">        best = price</span><span class="ln">        winner = name</span><span class="ln"><span class="f">print</span>(winner, best)</span></pre></div>
-  <p class="say r d2">规定一样贵时算先输入的。依次输入 3、书包、95、台灯、95、水杯、70，<br>程序却输出台灯 95。点你认为有问题的那一行。</p>
-  <p class="fb" data-empty="点代码里的一行"></p>
+<section id="page-15" class="slide dark lay-ask" aria-label="找错：哪一组会算错">
+  <h2 class="t r">找错：一样贵算先输入的，哪一组会算错？</h2>
+  <div class="editor r d1" style="width:860px;--fs:32px"><div class="tab">bug.py（只阅读）：书包、台灯、水杯，价格在右边</div>
+<pre class="code pick" data-bug="7" data-yes="找到了！&gt;= 一样大也换，后输入的水杯留在台上。写成 &gt;，书包就不会被换下。" data-no="这一行没问题。想一想：一样贵的时候，哪一行让台上换了？"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">winner = <span class="f">input</span>()</span><span class="ln">best = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n - <span class="m">1</span>):</span><span class="ln">    name = <span class="f">input</span>()</span><span class="ln">    price = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">    <span class="k">if</span> price &gt;= best:</span><span class="ln">        best = price</span><span class="ln">        winner = name</span><span class="ln"><span class="f">print</span>(winner, best)</span></pre></div>
+  <div class="quiz r d2" data-right="2">
+    <button type="button" data-fb="没有一样贵的。最贵的是台灯，输出台灯 95，没算错。"><i>1</i>80、95、70</button>
+    <button type="button" data-fb="书包和台灯一样贵，可最贵的是水杯，输出水杯 95，没算错。"><i>2</i>70、70、95</button>
+    <button type="button" data-fb="答对了！书包和水杯都最贵，程序却输出后输入的水杯。再点出要改的那一行。"><i>3</i>95、70、95</button>
+    <button type="button" data-fb="台灯和水杯一样贵，可都没有书包贵，输出书包 95，没算错。"><i>4</i>95、80、80</button>
+  </div>
+  <p class="fb" data-empty="先选会算错的一组，再点要改的那一行"></p>
   <div class="foot"></div>
 </section>
 
