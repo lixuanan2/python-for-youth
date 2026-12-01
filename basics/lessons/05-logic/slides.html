@@ -257,6 +257,32 @@ print(age &gt;= 8 and height &gt;= 120)</pre></div>
   <div class="foot"></div>
 </section>
 
+<!-- predict: an if inside an if -->
+<section class="slide dark lay-predict" aria-label="猜一猜：if 里面的 if" data-steps="3" data-at="3" data-chapter="套一层">
+  <h2 class="t">猜一猜：if 里面再放一个 if</h2>
+  <div class="editor"><div class="tab">输入 130 和 6</div>
+<pre class="code" data-stdin="130&#10;6&#10;" data-light="3-4:2 7:2-3">height = int(input())
+age = int(input())
+if height &gt;= 120:
+    if age &gt;= 8:
+        print("可以玩")
+    else:
+        print("年龄不够")
+else:
+    print("身高不够")</pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short"><small>屏幕上</small><pre>年龄不够</pre></div>
+  </div>
+  <div class="turns">
+    <p class="say only1 small">身高 130，年龄 6。会输出哪一句？</p>
+    <p class="say only2 small">130 &gt;= 120 成立，走进去再问里面的：6 &gt;= 8 不成立，走里面的 else。</p>
+    <p class="say step s3 small">else 和哪个 if 对齐，就归哪个 if 管。用 and 只能说“下次再来”，一层套一层，能说清是哪一条不够。</p>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
 <!-- errors -->
 <section class="slide lay-ask" aria-label="回顾：两个 if">
   <h2 class="t r">回顾第 4 课：这段程序输出几行？</h2>
@@ -350,9 +376,8 @@ if score &gt;= 70:
 <!-- later -->
 <section class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
-  <div class="later">
+  <div class="later" style="grid-template-columns:repeat(2,1fr)">
     <div class="r d1"><code>60 &lt;= x &lt; 90</code><span>Python 里范围还有更短的写法</span></div>
-    <div class="r d2"><code>if 里面的 if</code><span>一条路里再分几条路</span></div>
     <div class="r d3"><code>for</code><span>让程序重复做事</span></div>
   </div>
   <p class="say r d3">今天程序学会了同时看好几个条件。下节课让它学会重复。</p>

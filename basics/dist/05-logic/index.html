@@ -1127,8 +1127,26 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
+<!-- predict: an if inside an if -->
+<section id="page-18" class="slide dark lay-predict" aria-label="猜一猜：if 里面的 if" data-steps="3" data-at="3" data-chapter="套一层">
+  <h2 class="t">猜一猜：if 里面再放一个 if</h2>
+  <div class="editor" style="--fs:30px"><div class="tab">输入 130 和 6</div>
+<pre class="code" data-stdin="130&#10;6&#10;"><span class="ln">height = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">age = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln l2"><span class="k">if</span> height &gt;= <span class="m">120</span>:</span><span class="ln l2">    <span class="k">if</span> age &gt;= <span class="m">8</span>:</span><span class="ln">        <span class="f">print</span>(<span class="s">"可以玩"</span>)</span><span class="ln">    <span class="k">else</span>:</span><span class="ln l2 l3">        <span class="f">print</span>(<span class="s">"年龄不够"</span>)</span><span class="ln"><span class="k">else</span>:</span><span class="ln">    <span class="f">print</span>(<span class="s">"身高不够"</span>)</span></pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short"><small>屏幕上</small><pre>年龄不够</pre></div>
+  </div>
+  <div class="turns">
+    <p class="say only1 small">身高 130，年龄 6。会输出哪一句？</p>
+    <p class="say only2 small">130 &gt;= 120 成立，走进去再问里面的：6 &gt;= 8 不成立，走里面的 else。</p>
+    <p class="say step s3 small">else 和哪个 if 对齐，就归哪个 if 管。用 and 只能说“下次再来”，一层套一层，能说清是哪一条不够。</p>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
 <!-- errors -->
-<section id="page-18" class="slide lay-ask" aria-label="回顾：两个 if">
+<section id="page-19" class="slide lay-ask" aria-label="回顾：两个 if">
   <h2 class="t r">回顾第 4 课：这段程序输出几行？</h2>
   <div class="editor r d1" style="--fs:48px"><div class="tab">two_ifs.py</div>
 <pre class="code"><span class="ln">score = <span class="m">75</span></span><span class="ln"><span class="k">if</span> score &gt;= <span class="m">60</span>:</span><span class="ln">    <span class="f">print</span>(<span class="s">"及格"</span>)</span><span class="ln"><span class="k">if</span> score &gt;= <span class="m">70</span>:</span><span class="ln">    <span class="f">print</span>(<span class="s">"良好"</span>)</span></pre></div>
@@ -1142,7 +1160,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<section id="page-19" class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
+<section id="page-20" class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
   <h2 class="t r">这节课常见的三种错误</h2>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:600px;--mid:640px">
@@ -1155,7 +1173,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- bug hunt -->
-<section id="page-20" class="slide dark lay-ask" aria-label="找错：怎么都中奖">
+<section id="page-21" class="slide dark lay-ask" aria-label="找错：怎么都中奖">
   <h2 class="t r">找错：怎么都中奖？</h2>
   <div class="editor r d1" style="--fs:50px"><div class="tab">bug.py（只阅读）</div>
 <pre class="code pick" data-bug="2" data-yes="找到了！or 的两边都要写完整：n == 1 or n == 2。只写一个 2，Python 不会拿它和 n 比，而是把它当成成立。" data-no="这一行没问题。想一想：n 是 5，为什么条件成立了？"><span class="ln">n = <span class="m">5</span></span><span class="ln"><span class="k">if</span> n == <span class="m">1</span> <span class="k">or</span> <span class="m">2</span>:</span><span class="ln">    <span class="f">print</span>(<span class="s">"中奖了"</span>)</span><span class="ln"><span class="k">else</span>:</span><span class="ln">    <span class="f">print</span>(<span class="s">"没中"</span>)</span></pre></div>
@@ -1165,7 +1183,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- challenge -->
-<section id="page-21" class="slide clay lay-notes challenge" aria-label="小奖状" data-chapter="挑战">
+<section id="page-22" class="slide clay lay-notes challenge" aria-label="小奖状" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">小奖状</h2>
   <p class="say r d2">分两行输入语文和数学成绩，都是整数。<br>至少有一门满 90 分，并且<b>两门都满 60 分</b>，就输出获奖，否则输出继续努力。</p>
@@ -1175,7 +1193,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- hints -->
-<section id="page-22" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+<section id="page-23" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
   <h2 class="t">卡住了？一次看一条提示</h2>
   <div class="hints">
     <p class="step"><i>提示 1</i><span>规则分两层：“至少一门满 90 分”和“两门都满 60 分”。先分开想。</span></p>
@@ -1185,7 +1203,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<section id="page-23" class="slide dark" aria-label="参考答案：小奖状" data-answer="07" data-steps="2" data-at="2">
+<section id="page-24" class="slide dark" aria-label="参考答案：小奖状" data-answer="07" data-steps="2" data-at="2">
   <h2 class="t">参考答案：小奖状</h2>
   <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
   <div class="editor step s2" style="left:96px;top:200px;width:1728px;--fs:39px"><div class="tab">award.py</div>
@@ -1196,7 +1214,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- review -->
-<section id="page-24" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+<section id="page-25" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
     <p><i>Q1</i><span>为什么判断“在 1 到 10 之间”要用 and？<em class="step s2">　两头都要满足：不小于 1，并且不大于 10。</em></span></p>
@@ -1208,7 +1226,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- cheat sheet -->
-<section id="page-25" class="slide lay-columns" aria-label="速查卡">
+<section id="page-26" class="slide lay-columns" aria-label="速查卡">
   <h2 class="t r">速查卡</h2>
   <div class="sheet3">
     <div class="r d1"><code>a and b</code><span>两个都成立才是 True</span></div>
@@ -1222,11 +1240,10 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- later -->
-<section id="page-26" class="slide lay-columns" aria-label="后面再学">
+<section id="page-27" class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
-  <div class="later">
+  <div class="later" style="grid-template-columns:repeat(2,1fr)">
     <div class="r d1"><code>60 &lt;= x &lt; 90</code><span>Python 里范围还有更短的写法</span></div>
-    <div class="r d2"><code>if 里面的 if</code><span>一条路里再分几条路</span></div>
     <div class="r d3"><code>for</code><span>让程序重复做事</span></div>
   </div>
   <p class="say r d3">今天程序学会了同时看好几个条件。下节课让它学会重复。</p>
@@ -1234,7 +1251,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- generated for every lesson by tools/build.py -->
-<section id="page-27" class="slide dark thanks" aria-label="谢谢">
+<section id="page-28" class="slide dark thanks" aria-label="谢谢">
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/python-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>python-for-youth</a></div>
