@@ -36,11 +36,6 @@
     "error": "IndexError"
   },
   {
-    "page": 11,
-    "code": "grid = [[1, 2, 3], [4, 5, 6]]\ngrid[0].append(4)\nprint(len(grid), len(grid[0]))",
-    "stdout": "2 4\n"
-  },
-  {
     "page": 12,
     "code": "a = [5, 2, 8]\nb = sorted(a)\nprint(a[0], b[0])",
     "stdout": "5 2\n"
@@ -89,5 +84,21 @@
     "page": 14,
     "code": "grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\ntotal = 0\nfor i in range(len(grid)):\n    for j in range(len(grid[0])):\n        total += grid[j][i]\nprint(total)",
     "stdout": "45\n"
+  },
+  {
+    "page": 7,
+    "code": "grid = [[1, 2, 3], [4, 5, 6]]\nfor row in grid:\n    row[0] = 0\nprint(grid)",
+    "stdout": "[[0, 2, 3], [0, 5, 6]]\n"
+  },
+  {
+    "page": 18,
+    "code": "n = int(input())\ntable = []\nrow = []\nfor i in range(n):\n    for w in input().split():\n        row.append(int(w))\n    table.append(row)\nfor i in range(n):\n    print(i + 1, sum(table[i]))",
+    "stdin": "2\n90 80 70\n60 85 95\n",
+    "stdout": "1 480\n2 480\n"
+  },
+  {
+    "page": 11,
+    "code": "row = [0, 0]\ngrid = [row, row]\ngrid[0][1] = 5\nprint(grid)",
+    "stdout": "[[0, 5], [0, 5]]\n"
   }
 ]

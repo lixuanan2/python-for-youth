@@ -1052,7 +1052,7 @@ print(a, x)</pre><p class="res step s2" style="font-size:60px">[1, 2, 3] None</p
 <pre class="code"><span class="ln">a = [<span class="m">10</span>, <span class="m">20</span>, <span class="m">30</span>, <span class="m">40</span>, <span class="m">50</span>]</span><span class="ln l1"><span class="f">print</span>(a[:<span class="m">2</span>])</span><span class="ln l2"><span class="f">print</span>(a[<span class="m">1</span>:-<span class="m">1</span>])</span></pre></div>
   <div class="turns">
       <p class="say only1">第 12 课的切片，列表也能用：[:2] 是前两个。</p>
-      <p class="say only2">[1:-1] 从第二个开始，截到最后一个的前面：去掉了头和尾。</p>
+      <p class="say only2">[1:-1] 从第二个开始，截到最后一个的前面：去掉了头和尾。两头都不写，a[:] 就是从头到尾一整份。</p>
     </div>
   <a class="ide step s2">▶ 在 IDE 打开</a>
   <div class="right">
@@ -1061,8 +1061,29 @@ print(a, x)</pre><p class="res step s2" style="font-size:60px">[1, 2, 3] None</p
   </div>
 </section>
 
+<!-- predict: the same row, or a copy -->
+<section id="page-13" class="slide lay-columns" aria-label="猜一猜：b 排好了，a 变了吗" data-steps="3" data-at="3">
+  <h2 class="t">猜一猜：b 排好了，a 变了吗？</h2>
+  <div class="vs">
+    <div><h3>没有 [:]</h3><pre style="font-size:46px">a = [180, 215, 150]
+b = a
+b.sort()
+print(a)</pre><p class="res step s2" style="font-size:60px">[150, 180, 215]</p></div>
+    <div><h3>加上 [:]</h3><pre style="font-size:46px">a = [180, 215, 150]
+b = a[:]
+b.sort()
+print(a)</pre><p class="res step s2" style="font-size:60px">[180, 215, 150]</p></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">两边都只排 b，只差一个 [:]。</p>
+    <p class="say only2">第 2 课说过，b = a 是把 a 里的东西放进 b。数和文字，放进去的就是那个值。<br>列表的一整排太长，盒子里放的是“这一排在哪儿”，放进 b 的也是同一个“哪儿”。</p>
+    <p class="say step s3">b = a：两个名字找到的是同一排，排 b 就是排 a。a[:] 从头到尾截出一整份，是另一排。<br>写 b = [1, 2]，才是让 b 换一排。</p>
+  </div>
+  <div class="foot"></div>
+</section>
+
 <!-- errors -->
-<section id="page-13" class="slide lay-ask" aria-label="回顾：倒三角">
+<section id="page-14" class="slide lay-ask" aria-label="回顾：倒三角">
   <h2 class="t r">回顾第 18 课：画出什么？</h2>
   <div class="editor r d1" style="--fs:41px"><div class="tab">review.py</div>
 <pre class="code"><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">3</span>):</span><span class="ln">    <span class="k">for</span> j <span class="k">in</span> <span class="f">range</span>(i, <span class="m">3</span>):</span><span class="ln">        <span class="f">print</span>(<span class="s">"*"</span>, end=<span class="s">""</span>)</span><span class="ln">    <span class="f">print</span>()</span></pre></div>
@@ -1076,7 +1097,7 @@ print(a, x)</pre><p class="res step s2" style="font-size:60px">[1, 2, 3] None</p
   <div class="foot"></div>
 </section>
 
-<section id="page-14" class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
+<section id="page-15" class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
   <h2 class="t r">这节课常见的三种错误</h2>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:520px;--mid:620px">
@@ -1089,7 +1110,7 @@ print(a, x)</pre><p class="res step s2" style="font-size:60px">[1, 2, 3] None</p
 </section>
 
 <!-- bug hunt -->
-<section id="page-15" class="slide dark lay-ask" aria-label="找错：哪一组会找错">
+<section id="page-16" class="slide dark lay-ask" aria-label="找错：哪一组会找错">
   <h2 class="t r">找错：想找第二远，哪一组会找错？</h2>
   <div class="editor r d1" style="width:860px;--fs:37px"><div class="tab">bug.py（只阅读）：先输入个数，再输入右边的数</div>
 <pre class="code pick" data-bug="5" data-yes="找到了！从小到大排，[1] 是第二近的。第二远是倒数第二个，写 [-2]。" data-no="这一行没问题。想一想：排好以后，最远的在哪一头？"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">dist = []</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n):</span><span class="ln">    dist.<span class="f">append</span>(<span class="f">int</span>(<span class="f">input</span>()))</span><span class="ln"><span class="f">print</span>(<span class="s">"第二远"</span>, <span class="f">sorted</span>(dist)[<span class="m">1</span>])</span></pre></div>
@@ -1104,7 +1125,7 @@ print(a, x)</pre><p class="res step s2" style="font-size:60px">[1, 2, 3] None</p
 </section>
 
 <!-- challenge -->
-<section id="page-16" class="slide clay lay-notes challenge" aria-label="比赛评分" data-chapter="挑战">
+<section id="page-17" class="slide clay lay-notes challenge" aria-label="比赛评分" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">比赛评分</h2>
   <p class="say r d2">第一行输入评委人数 n，至少 3 人，接下来 n 行，每行一个整数分数。<br>去掉一个最高分、一个最低分，输出剩下分数的平均分。<br>最高分或最低分有好几个，<b>也只去掉一个</b>。直接输出算出来的平均分，比如 8.0、2.5。</p>
@@ -1119,7 +1140,7 @@ print(a, x)</pre><p class="res step s2" style="font-size:60px">[1, 2, 3] None</p
 </section>
 
 <!-- hints -->
-<section id="page-17" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+<section id="page-18" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
   <h2 class="t">卡住了？一次看一条提示</h2>
   <div class="hints">
     <p class="step"><i>提示 1</i><span>先把分数存进列表，再排好顺序。最高分和最低分在哪？</span></p>
@@ -1129,7 +1150,7 @@ print(a, x)</pre><p class="res step s2" style="font-size:60px">[1, 2, 3] None</p
   <div class="foot"></div>
 </section>
 
-<section id="page-18" class="slide dark" aria-label="参考答案：比赛评分" data-answer="02" data-steps="2" data-at="2">
+<section id="page-19" class="slide dark" aria-label="参考答案：比赛评分" data-answer="02" data-steps="2" data-at="2">
   <h2 class="t">参考答案：比赛评分</h2>
   <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
   <div class="editor step s2" style="left:96px;top:200px;width:1180px;--fs:44px"><div class="tab">judge.py</div>
@@ -1140,7 +1161,7 @@ print(a, x)</pre><p class="res step s2" style="font-size:60px">[1, 2, 3] None</p
 </section>
 
 <!-- review -->
-<section id="page-19" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+<section id="page-20" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
     <p><i>Q1</i><span>比赛评分为什么先排序，再切片？<em class="step s2">　排好后最低的在头、最高的在尾，[1:-1] 正好各去掉一个。</em></span></p>
@@ -1152,7 +1173,7 @@ print(a, x)</pre><p class="res step s2" style="font-size:60px">[1, 2, 3] None</p
 </section>
 
 <!-- cheat sheet -->
-<section id="page-20" class="slide lay-columns" aria-label="速查卡">
+<section id="page-21" class="slide lay-columns" aria-label="速查卡">
   <h2 class="t r">速查卡</h2>
   <div class="sheet3" style="--key:860px">
     <div class="r d1"><code>sum(a)  max(a)  min(a)</code><span>总和、最大、最小</span></div>
@@ -1165,7 +1186,7 @@ print(a, x)</pre><p class="res step s2" style="font-size:60px">[1, 2, 3] None</p
 </section>
 
 <!-- later -->
-<section id="page-21" class="slide lay-columns" aria-label="后面再学">
+<section id="page-22" class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
   <div class="later">
     <div class="r d1"><code>二维列表</code><span>下节课：列表里放列表，像一张表格</span></div>
@@ -1177,7 +1198,7 @@ print(a, x)</pre><p class="res step s2" style="font-size:60px">[1, 2, 3] None</p
 </section>
 
 <!-- generated for every lesson by tools/build.py -->
-<section id="page-22" class="slide dark thanks" aria-label="谢谢">
+<section id="page-23" class="slide dark thanks" aria-label="谢谢">
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/python-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>python-for-youth</a></div>

@@ -95,7 +95,7 @@ print(sales[1][0])</pre></div>
   <div class="editor"><div class="tab">each_cell.py</div>
 <pre class="code" data-file="solutions/02_each_cell.py" data-light="2-5:1-2"></pre></div>
   <div class="turns">
-      <p class="say only1">外层一次拿一整行，内层再把这一行一个一个拿出来，用空格隔开。</p>
+      <p class="say only1">外层一次拿一整行，内层再把这一行一个一个拿出来，用空格隔开。row 就是表里的那一行，改 row[0] 会改到表。</p>
       <p class="say only2">一行看完换行。和上上节课画星星一样：外层管行，内层管每行里的格子。</p>
     </div>
   <a class="ide step s2">▶ 在 IDE 打开</a>
@@ -153,17 +153,18 @@ print(sales[1][0])</pre></div>
 </section>
 
 <!-- quiz: lengths -->
-<section class="slide lay-ask top" aria-label="小测：第一行接一个">
-  <h2 class="t r">小测：最后输出什么？</h2>
-  <div class="editor r d1"><div class="tab">append.py</div>
-<pre class="code">grid = [[1, 2, 3], [4, 5, 6]]
-grid[0].append(4)
-print(len(grid), len(grid[0]))</pre></div>
+<section class="slide lay-ask" aria-label="小测：同一排装两次">
+  <h2 class="t r">小测：只改第 0 行，输出什么？</h2>
+  <div class="editor r d1"><div class="tab">share.py</div>
+<pre class="code">row = [0, 0]
+grid = [row, row]
+grid[0][1] = 5
+print(grid)</pre></div>
   <div class="quiz r d2" data-right="0">
-    <button type="button" data-fb="答对了！4 接在第一行后面，行数还是 2，第一行变成 4 个。"><i>1</i>2 4</button>
-    <button type="button" data-fb="append 在 grid[0] 上，是给第一行加一格，不是加一行。"><i>2</i>3 3</button>
-    <button type="button" data-fb="第一行多了一个 4。"><i>3</i>2 3</button>
-    <button type="button" data-fb="行数没变，还是两个小列表。"><i>4</i>3 4</button>
+    <button type="button" data-fb="答对了！装了两次 row，两行是同一排，改一处，两行都变。"><i>1</i>[[0, 5], [0, 5]]</button>
+    <button type="button" data-fb="两行装的都是 row，是同一排，第 1 行也跟着变。"><i>2</i>[[0, 5], [0, 0]]</button>
+    <button type="button" data-fb="[0][1] 是第 0 行、第 1 列，改的是每行的第二个。"><i>3</i>[[5, 0], [5, 0]]</button>
+    <button type="button" data-fb="同一个 row 可以装进去两次，不会报错。"><i>4</i>报错</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>
@@ -246,7 +247,7 @@ print(a[0], b[0])</pre></div>
 <section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
-    <p><i>Q1</i><span>例题为什么每读一行，都要先准备一个新的 row = []？<em class="step s2">　每天一行。放在循环外面，所有数会挤进同一行。</em></span></p>
+    <p><i>Q1</i><span>例题为什么每读一行，都要先准备一个新的 row = []？<em class="step s2">　放在外面，装进表里的每一行都是同一排，数全挤在一起，两天的总数都成了 480。</em></span></p>
     <p><i>Q2</i><span>竖着加时把两层对调，外层管行、内层管列，结果有什么不同？<em class="step s3">　加出来的是每天的总数，不是每样东西的。</em></span></p>
     <p><i>Q3</i><span>想找哪一天卖得最多，怎么写？<em class="step s4">　先算出每行的 sum 存进列表，再用 max 找最大，或者打擂台记下第几天。</em></span></p>
   </div>
