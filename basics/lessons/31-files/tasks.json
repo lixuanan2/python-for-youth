@@ -1,0 +1,106 @@
+[
+  {
+    "id": "A",
+    "role": "语法小演示",
+    "page": 3,
+    "starter": "starter/01_write.py",
+    "solution": "solutions/01_write.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "存好了\n",
+    "description": "打开文件，写进一个词。"
+  },
+  {
+    "id": "B",
+    "role": "语法小演示",
+    "page": 4,
+    "starter": "starter/02_lines.py",
+    "solution": "solutions/02_lines.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "存好了\n",
+    "description": "一行写一个词，换行自己写。"
+  },
+  {
+    "id": "C",
+    "role": "语法小演示",
+    "page": 5,
+    "starter": "starter/03_read.py",
+    "solution": "solutions/03_read.py",
+    "scope": "无输入；words.txt里一行一个词",
+    "sample_input": "",
+    "sample_output": "apple\ncat\n",
+    "description": "一行一行读回来。",
+    "files": {
+      "words.txt": "tests/words-2.in"
+    }
+  },
+  {
+    "id": "D",
+    "role": "语法小演示",
+    "page": 11,
+    "starter": "starter/04_catch.py",
+    "solution": "solutions/04_catch.py",
+    "scope": "无输入；words.txt可能还没有",
+    "sample_input": "",
+    "sample_output": "['apple', 'cat']\n",
+    "description": "接住找不到文件。",
+    "files": {
+      "words.txt": "tests/words-2.in"
+    }
+  },
+  {
+    "id": "E",
+    "role": "基础例题",
+    "page": 12,
+    "starter": "starter/05_notebook.py",
+    "solution": "solutions/05_notebook.py",
+    "scope": "一行一个词；words.txt可能还没有",
+    "sample_input": "dog\n",
+    "sample_output": "记下了\n",
+    "description": "生词本：有了就不加。",
+    "files": {
+      "words.txt": "tests/words-2.in"
+    }
+  },
+  {
+    "id": "01",
+    "role": "学生小改写",
+    "page": 14,
+    "starter": "starter/06_remove.py",
+    "solution": "solutions/06_remove.py",
+    "scope": "一行一个词；words.txt可能还没有",
+    "sample_input": "cat\n",
+    "sample_output": "删掉了\n",
+    "description": "从文件里删掉一个词。",
+    "files": {
+      "words.txt": "tests/words-3.in"
+    },
+    "brief": {
+      "title": "删掉一个词",
+      "goal": [
+        "在例题上改：输入一个词。生词本里有，就把它从文件里删掉，输出“删掉了”；没有就输出“没有这个词”。别的词顺序不变。",
+        "例子里 words.txt 原来是 apple、cat、dog。"
+      ],
+      "hint": "\"w\" 会清空再写，正好用来整个重写。"
+    }
+  },
+  {
+    "id": "02",
+    "role": "独立迁移",
+    "page": 19,
+    "starter": "starter/07_steps.py",
+    "solution": "solutions/07_steps.py",
+    "scope": "第一行文件名；第二行今天的步数，整数；文件可能还没有，有的话一行一个整数",
+    "sample_input": "ming.txt\n5000\n",
+    "sample_output": "新的记步本\n一共 1 天\n最多 5000 步\n",
+    "description": "记步本：读旧的，记今天的，统计天数和最多的一天。",
+    "brief": {
+      "title": "记步本",
+      "goal": [
+        "第一行输入文件名（写自己的名字，比如 ming.txt），第二行输入今天走了几步。把今天的步数记到文件最后，一行一个。",
+        "还没有这个文件，先输出“新的记步本”。再输出一共记了几天，最多的一天走了几步，今天也算。"
+      ]
+    }
+  }
+]

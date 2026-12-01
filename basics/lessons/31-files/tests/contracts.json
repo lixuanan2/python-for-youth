@@ -1,0 +1,221 @@
+[
+  {
+    "source": "solutions/01_write.py",
+    "input": "tests/case-01.in",
+    "expected": "tests/case-01.out",
+    "then": [
+      {
+        "input": "tests/case-02.in",
+        "expected": "tests/case-02.out",
+        "source": "solutions/03_read.py"
+      }
+    ]
+  },
+  {
+    "source": "solutions/02_lines.py",
+    "input": "tests/case-03.in",
+    "expected": "tests/case-03.out",
+    "then": [
+      {
+        "input": "tests/case-04.in",
+        "expected": "tests/case-04.out"
+      },
+      {
+        "input": "tests/case-05.in",
+        "expected": "tests/case-05.out",
+        "source": "solutions/03_read.py"
+      }
+    ]
+  },
+  {
+    "source": "solutions/03_read.py",
+    "input": "tests/case-06.in",
+    "expected": "tests/case-06.out",
+    "files": {
+      "words.txt": "tests/words-2.in"
+    }
+  },
+  {
+    "source": "solutions/03_read.py",
+    "input": "tests/case-07.in",
+    "expected": "tests/case-07.out",
+    "files": {
+      "words.txt": "tests/words-1.in"
+    }
+  },
+  {
+    "source": "solutions/04_catch.py",
+    "input": "tests/case-08.in",
+    "expected": "tests/case-08.out"
+  },
+  {
+    "source": "solutions/04_catch.py",
+    "input": "tests/case-09.in",
+    "expected": "tests/case-09.out",
+    "files": {
+      "words.txt": "tests/words-2.in"
+    }
+  },
+  {
+    "source": "solutions/05_notebook.py",
+    "input": "tests/case-10.in",
+    "expected": "tests/case-10.out",
+    "files": {
+      "words.txt": "tests/words-2.in"
+    },
+    "then": [
+      {
+        "input": "tests/case-11.in",
+        "expected": "tests/case-11.out"
+      },
+      {
+        "input": "tests/case-12.in",
+        "expected": "tests/case-12.out",
+        "source": "solutions/03_read.py"
+      }
+    ]
+  },
+  {
+    "source": "solutions/05_notebook.py",
+    "input": "tests/case-13.in",
+    "expected": "tests/case-13.out",
+    "then": [
+      {
+        "input": "tests/case-14.in",
+        "expected": "tests/case-14.out"
+      },
+      {
+        "input": "tests/case-15.in",
+        "expected": "tests/case-15.out"
+      },
+      {
+        "input": "tests/case-16.in",
+        "expected": "tests/case-16.out",
+        "source": "solutions/03_read.py"
+      }
+    ]
+  },
+  {
+    "source": "solutions/06_remove.py",
+    "input": "tests/case-17.in",
+    "expected": "tests/case-17.out",
+    "files": {
+      "words.txt": "tests/words-3.in"
+    },
+    "then": [
+      {
+        "input": "tests/case-18.in",
+        "expected": "tests/case-18.out"
+      },
+      {
+        "input": "tests/case-19.in",
+        "expected": "tests/case-19.out",
+        "source": "solutions/03_read.py"
+      }
+    ]
+  },
+  {
+    "source": "solutions/06_remove.py",
+    "input": "tests/case-20.in",
+    "expected": "tests/case-20.out",
+    "files": {
+      "words.txt": "tests/words-3.in"
+    },
+    "then": [
+      {
+        "input": "tests/case-21.in",
+        "expected": "tests/case-21.out",
+        "source": "solutions/03_read.py"
+      }
+    ]
+  },
+  {
+    "source": "solutions/06_remove.py",
+    "input": "tests/case-22.in",
+    "expected": "tests/case-22.out",
+    "files": {
+      "words.txt": "tests/words-1.in"
+    },
+    "then": [
+      {
+        "input": "tests/case-23.in",
+        "expected": "tests/case-23.out"
+      },
+      {
+        "input": "tests/case-24.in",
+        "expected": "tests/case-24.out",
+        "source": "solutions/03_read.py"
+      }
+    ]
+  },
+  {
+    "source": "solutions/06_remove.py",
+    "input": "tests/case-25.in",
+    "expected": "tests/case-25.out",
+    "files": {
+      "words.txt": "tests/words-3.in"
+    },
+    "then": [
+      {
+        "input": "tests/case-26.in",
+        "expected": "tests/case-26.out",
+        "source": "solutions/03_read.py"
+      }
+    ]
+  },
+  {
+    "source": "solutions/06_remove.py",
+    "input": "tests/case-27.in",
+    "expected": "tests/case-27.out"
+  },
+  {
+    "source": "solutions/07_steps.py",
+    "input": "tests/case-28.in",
+    "expected": "tests/case-28.out",
+    "then": [
+      {
+        "input": "tests/case-29.in",
+        "expected": "tests/case-29.out"
+      },
+      {
+        "input": "tests/case-30.in",
+        "expected": "tests/case-30.out"
+      }
+    ]
+  },
+  {
+    "source": "solutions/07_steps.py",
+    "input": "tests/case-31.in",
+    "expected": "tests/case-31.out",
+    "files": {
+      "ming.txt": "tests/steps-1.in"
+    }
+  },
+  {
+    "source": "solutions/07_steps.py",
+    "input": "tests/case-32.in",
+    "expected": "tests/case-32.out",
+    "files": {
+      "ming.txt": "tests/steps-1.in"
+    }
+  },
+  {
+    "source": "solutions/07_steps.py",
+    "input": "tests/case-33.in",
+    "expected": "tests/case-33.out",
+    "then": [
+      {
+        "input": "tests/case-34.in",
+        "expected": "tests/case-34.out"
+      }
+    ]
+  },
+  {
+    "source": "solutions/07_steps.py",
+    "input": "tests/case-35.in",
+    "expected": "tests/case-35.out",
+    "files": {
+      "ming.txt": "tests/steps-2.in"
+    }
+  }
+]

@@ -37,6 +37,15 @@
 
 IDE 里的 Python 是在浏览器里跑的。Edge 开着“增强的安全性”时会关掉它要用的功能，表现是点了运行右边一直空白。教室电脑用 Edge 的话，先在 Edge 设置里搜“增强的安全性”，在“例外”里添加 `lixuanan2.github.io`；或者改用 Chrome。C++ 的 IDE 在服务器上编译，不受这个影响。
 
+第 31 课（读写文件）课前，在教室的一台电脑、上课用的浏览器里试一次：运行第 4 页，刷新 IDE，再运行第 5 页，能看到 apple、cat 就行。看不到，多半是无痕窗口、还原卡，或者浏览器设成了关闭时清除数据，换个浏览器再试。程序写出来的文件留在这台电脑的这个浏览器里，所有课、所有学生共用；想清掉上一班留下的，在 IDE 里运行下面几行，别在学生正用着时删：
+
+```python
+import os
+for name in os.listdir():
+    if name.endswith(".txt"):
+        os.remove(name)
+```
+
 ## 课程
 
 | 课 | 主题 | 页数 |
@@ -71,6 +80,7 @@ IDE 里的 Python 是在浏览器里跑的。Edge 开着“增强的安全性”
 | [28](dist/28-f-strings/index.html) | f-string 格式化输出 | 19 |
 | [29](dist/29-sets/index.html) | 集合 | 19 |
 | [30](dist/30-tuples/index.html) | 元组 | 20 |
+| [31](dist/31-files/index.html) | 读写文件 | 25 |
 
 ## 做新课
 
