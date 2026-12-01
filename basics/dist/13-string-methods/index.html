@@ -955,23 +955,8 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<!-- quiz -->
-<section id="page-7" class="slide lay-ask top" aria-label="小测：两种写法比一比">
-  <h2 class="t r">小测：两行输出一样吗？</h2>
-  <div class="editor r d1" style="--fs:48px"><div class="tab">two.py</div>
-<pre class="code"><span class="ln"><span class="f">print</span>(<span class="s">"a-b-c"</span>.<span class="f">replace</span>(<span class="s">"-"</span>, <span class="s">""</span>))</span><span class="ln"><span class="f">print</span>(<span class="s">""</span>.<span class="f">join</span>(<span class="s">"a-b-c"</span>.<span class="f">split</span>(<span class="s">"-"</span>)))</span></pre></div>
-  <div class="quiz r d2" data-right="0">
-    <button type="button" data-fb="答对了！第二行先切出 ['a', 'b', 'c']，再用空字符串连起来，也就是去掉了 -。"><i>1</i>一样，都是 abc</button>
-    <button type="button" data-fb="连接符是 ""，什么也没有，不是空格。"><i>2</i>不一样，第二行是 a b c</button>
-    <button type="button" data-fb="join 拼出来的是字符串，不是列表。"><i>3</i>不一样，第二行是一个列表</button>
-    <button type="button" data-fb="切出来的都是字符串，join 能拼。"><i>4</i>第二行会报错</button>
-  </div>
-  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
-  <div class="foot"></div>
-</section>
-
 <!-- split -->
-<section id="page-8" class="slide lay-walk" aria-label="split 切开" data-steps="2" data-at="2" data-chapter="切分">
+<section id="page-7" class="slide lay-walk" aria-label="split 切开" data-steps="2" data-at="2" data-chapter="切分">
   <h2 class="t">split：切成列表</h2>
   <div class="editor" style="--fs:52px"><div class="tab">split.py</div>
 <pre class="code" data-file="solutions/03_split.py"><span class="ln">line = <span class="s">"小明 小红 小刚"</span></span><span class="ln l1">names = line.<span class="f">split</span>()</span><span class="ln l1"><span class="f">print</span>(names)</span><span class="ln l2"><span class="f">print</span>(<span class="f">len</span>(names))</span></pre></div>
@@ -987,7 +972,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- predict: split() vs split(" ") -->
-<section id="page-9" class="slide lay-columns" aria-label="猜一猜：两个空格" data-steps="2" data-at="2">
+<section id="page-8" class="slide lay-columns" aria-label="猜一猜：两个空格" data-steps="2" data-at="2">
   <h2 class="t">猜一猜：中间有两个空格，切出来一样吗？</h2>
   <div class="vs">
     <div><h3>括号里不写</h3><pre style="font-size:54px">"a  b".split()</pre><p class="res step s2" style="font-size:90px">['a', 'b']</p></div>
@@ -1001,7 +986,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- join -->
-<section id="page-10" class="slide lay-walk" aria-label="join 拼回去" data-steps="2" data-at="2">
+<section id="page-9" class="slide lay-walk" aria-label="join 拼回去" data-steps="2" data-at="2">
   <h2 class="t">join：用连接符拼回去</h2>
   <div class="editor" style="--fs:41px"><div class="tab">join.py</div>
 <pre class="code" data-file="solutions/04_join.py"><span class="ln">words = [<span class="s">"red"</span>, <span class="s">"green"</span>, <span class="s">"blue"</span>]</span><span class="ln l1"><span class="f">print</span>(<span class="s">"-"</span>.<span class="f">join</span>(words))</span><span class="ln l2"><span class="f">print</span>(<span class="s">" "</span>.<span class="f">join</span>(words))</span></pre></div>
@@ -1014,6 +999,21 @@ dialog p{color:var(--muted);font-size:15px}
     <div class="box step longer" style="display:block"><i style="display:block">"-"</i><b style="display:block">red-green-blue</b></div>
     <div class="box out step s2 longer" style="display:block"><i style="display:block">" "</i><b style="display:block">red green blue</b></div>
   </div>
+</section>
+
+<!-- quiz -->
+<section id="page-10" class="slide lay-ask top" aria-label="小测：两种写法比一比">
+  <h2 class="t r">小测：两行输出一样吗？</h2>
+  <div class="editor r d1" style="--fs:48px"><div class="tab">two.py</div>
+<pre class="code"><span class="ln"><span class="f">print</span>(<span class="s">"a-b-c"</span>.<span class="f">replace</span>(<span class="s">"-"</span>, <span class="s">""</span>))</span><span class="ln"><span class="f">print</span>(<span class="s">""</span>.<span class="f">join</span>(<span class="s">"a-b-c"</span>.<span class="f">split</span>(<span class="s">"-"</span>)))</span></pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！第二行先切出 ['a', 'b', 'c']，再用空字符串连起来，也就是去掉了 -。"><i>1</i>一样，都是 abc</button>
+    <button type="button" data-fb="连接符是 &quot;&quot;，什么也没有，不是空格。"><i>2</i>不一样，第二行是 a b c</button>
+    <button type="button" data-fb="join 拼出来的是字符串，不是列表。"><i>3</i>不一样，第二行是一个列表</button>
+    <button type="button" data-fb="切出来的都是字符串，join 能拼。"><i>4</i>第二行会报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
 </section>
 
 <!-- worked example: clean names -->

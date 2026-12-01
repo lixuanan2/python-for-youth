@@ -608,6 +608,36 @@ def check_layouts(lesson, folder):
     return moved
 
 
+# Every attribute a page may carry; add a new one here when a component needs it.
+ATTRIBUTES = set("""class style type value href target rel id aria-label inputmode autocomplete spellcheck maxlength
+    data-steps data-at data-chapter data-file data-full data-lines data-light data-point data-stdin data-mod data-change
+    data-code data-code-file data-right data-fb data-empty data-bug data-yes data-no data-op data-var data-kind data-eval
+    data-algo data-list data-size data-lo data-hi data-mid data-target data-speed""".split())
+
+
+class Attributes(HTMLParser):
+    """Every tag that carries an attribute no page uses: (line, tag, name)."""
+
+    def __init__(self, text):
+        super().__init__()
+        self.unknown = []
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        self.unknown += [(self.getpos()[0], tag, name) for name, _ in attrs if name not in ATTRIBUTES]
+
+
+def check_attributes(folder):
+    """An English quote inside data-fb="..." ends the attribute there; the rest of the sentence turns into attribute names
+    nobody knows, and students see half a sentence. Write such a quote as &quot;."""
+    found = Attributes((folder / 'slides.html').read_text(encoding='utf-8')).unknown
+    lines = {}
+    for line, tag, name in found:
+        lines.setdefault((line, tag), []).append(name)
+    assert not found, f'{folder.name}: unknown attribute; a quote inside an attribute is written &quot; (a new attribute goes into ATTRIBUTES)\n' + \
+        '\n'.join(f'  slides.html line {line}, <{tag}>: {" ".join(names)}' for (line, tag), names in lines.items())
+
+
 def check_course():
     """Extra lessons (附加课程) in course.json: "extra": 1, 2 ... in order, all after the main route, in a stage of their
     own, with an id that does not start with digits (the main lessons' number comes from the digits in front of the id)."""
@@ -636,6 +666,7 @@ def main():
         scripts += s; cases += c
         claims += check_claims(folder)
         moved += check_layouts(lesson, folder)
+        check_attributes(folder)
         p, c, a, b = check_deck(lesson, folder)
         algos += a; boxes += b
         pages += p; changes += c

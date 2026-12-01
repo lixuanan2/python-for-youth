@@ -20,17 +20,17 @@
     "stdout": "3\n2\n"
   },
   {
-    "page": 8,
+    "page": 7,
     "code": "line = \"小明 小红 小刚\"\nnames = line.split()\nprint(names)\nprint(len(names))\n",
     "stdout": "['小明', '小红', '小刚']\n3\n"
   },
   {
-    "page": 9,
+    "page": 8,
     "code": "print(\"a  b\".split())\nprint(\"a  b\".split(\" \"))",
     "stdout": "['a', 'b']\n['a', '', 'b']\n"
   },
   {
-    "page": 10,
+    "page": 9,
     "code": "words = [\"red\", \"green\", \"blue\"]\nprint(\"-\".join(words))\nprint(\" \".join(words))\n",
     "stdout": "red-green-blue\nred green blue\n"
   },
@@ -46,7 +46,7 @@
     "stdout": "4\n"
   },
   {
-    "page": 7,
+    "page": 10,
     "code": "print(\"a-b-c\".replace(\"-\", \"\"))\nprint(\"\".join(\"a-b-c\".split(\"-\")))",
     "stdout": "abc\nabc\n"
   },
