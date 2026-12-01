@@ -83,13 +83,20 @@ def compile_cpp(source):
     return BUILT[source]
 
 
-def run(source, stdin):
+def run(source, stdin, folder=None):
+    """Run a program in a folder of its own, gone afterwards, so a file it writes stays out of the lessons and the next
+    program starts with none. Give a folder to run several programs in the same one."""
+    if folder is None:
+        with tempfile.TemporaryDirectory(prefix='lesson-run-') as own:
+            return run(source, stdin, own)
     if LANGUAGE == 'python':
-        return subprocess.run([sys.executable, '-I', '-X', 'utf8', '-c', source], input=stdin.encode(), capture_output=True, timeout=5)
-    exe, built = compile_cpp(source)
-    if built.returncode:
-        return built
-    return subprocess.run([str(exe)], input=stdin.encode(), capture_output=True, timeout=5)
+        command = [sys.executable, '-I', '-X', 'utf8', '-c', source]
+    else:
+        exe, built = compile_cpp(source)
+        if built.returncode:
+            return built
+        command = [str(exe)]
+    return subprocess.run(command, input=stdin.encode(), capture_output=True, timeout=5, cwd=folder)
 
 
 def compiles(source):
@@ -387,14 +394,25 @@ def check_claims(folder):
             assert claim.get('ide'), f'Claim without stdout, error or warning: {claim}'
             assert compiles(claim['code']), f'IDE program does not compile: {claim}'
             continue
-        result = run(claim['code'], claim.get('stdin', ''))
-        if 'error' in claim:
-            stderr = plain(result.stderr)
-            assert result.returncode != 0, f'Claim failed, the program did not stop with an error: {claim}'
-            for line in texts(claim['error'], compiler):
-                assert line in stderr, f'Claim failed: {line}\n{claim}\n{stderr}'
-        else:
-            assert result.returncode == 0 and result.stdout.decode().replace('\r\n', '\n') == claim['stdout'], f'Claim failed: {claim}'
+        # "then": more runs in the same folder, one after another, for a program that finds what an earlier run wrote. Each
+        # has stdout or error, may have stdin, and runs the same program unless it brings its own code.
+        later = claim.get('then', [])
+        assert later or 'then' not in claim, f'Claim with an empty "then": {claim}'
+        for step in later:
+            assert set(step) <= {'code', 'stdin', 'stdout', 'error'} and ('stdout' in step) != ('error' in step), \
+                f'A step in "then" has stdout or error, and may have code and stdin: {step}\n{claim}'
+        with tempfile.TemporaryDirectory(prefix='lesson-run-') as own:
+            for number, step in enumerate([claim] + later, 1):
+                at = f'run {number} of {claim}' if later else f'{claim}'
+                result = run(step.get('code', claim['code']), step.get('stdin', ''), own)
+                if 'error' in step:
+                    stderr = plain(result.stderr)
+                    assert result.returncode != 0, f'Claim failed, the program did not stop with an error: {at}'
+                    for line in texts(step['error'], compiler):
+                        assert line in stderr, f'Claim failed: {line}\n{at}\n{stderr}'
+                else:
+                    assert result.returncode == 0 and result.stdout.decode().replace('\r\n', '\n') == step['stdout'], \
+                        f'Claim failed: {at}\nit printed {result.stdout.decode(errors="replace")!r} {plain(result.stderr)}'
     return len(claims)
 
 
