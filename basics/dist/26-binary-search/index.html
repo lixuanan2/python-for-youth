@@ -965,7 +965,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="editor r d1" style="width:1000px;--fs:36px"><div class="tab">输入 1</div>
 <pre class="code"><span class="ln">secret = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">lo = <span class="m">1</span></span><span class="ln">hi = <span class="m">100</span></span><span class="ln">guess = <span class="m">0</span></span><span class="ln"><span class="k">while</span> guess != secret:</span><span class="ln">    guess = (lo + hi) // <span class="m">2</span></span><span class="ln">    <span class="f">print</span>(guess)</span><span class="ln">    <span class="k">if</span> guess &lt; secret:</span><span class="ln">        lo = guess + <span class="m">1</span></span><span class="ln">    <span class="k">elif</span> guess &gt; secret:</span><span class="ln">        hi = guess - <span class="m">1</span></span></pre></div>
   <div class="quiz r d2" data-right="0">
-    <button type="button" data-fb="答对了！50、25、12、6、3、1，每次都大了，往左缩一半，第 6 次中。"><i>1</i>6 次</button>
+    <button type="button" data-fb="答对了！50、25、12、6、3、1，每次都大了，第 6 次中。"><i>1</i>6 次</button>
     <button type="button" data-fb="7 次是最多的时候，这里少一次。"><i>2</i>7 次</button>
     <button type="button" data-fb="第一次猜的是中间的 50。"><i>3</i>1 次</button>
     <button type="button" data-fb="二分不会一个个猜。"><i>4</i>100 次</button>

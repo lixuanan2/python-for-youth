@@ -112,7 +112,7 @@ for r in range(n - 1):
     print(a)</pre></div>
   <div class="quiz r d1" data-right="1">
     <button type="button" data-fb="一轮只能保证最大的那个站好，10 个数一轮不够。"><i>1</i>1 轮</button>
-    <button type="button" data-fb="答对了！range(n - 1)，n 是 10，就是 9 轮。最后剩下的那个自然站对了。"><i>2</i>9 轮</button>
+    <button type="button" data-fb="答对了！range(10 - 1) 是 9 轮，最后剩下的那个自然站对了。"><i>2</i>9 轮</button>
     <button type="button" data-fb="9 个站好以后，最后一个已经在对的位置，不用再来一轮。"><i>3</i>10 轮</button>
     <button type="button" data-fb="100 是 10 × 10。外层只转 range(n - 1) 那么多轮。"><i>4</i>100 轮</button>
   </div>
@@ -144,7 +144,7 @@ for r in range(n - 1):
     return 2 + f(n - 1)
 print(f(3))</pre></div>
   <div class="quiz r d2" data-right="0">
-    <button type="button" data-fb="答对了！f(3) 是 2 + f(2)，一共往下三层，每层加 2，到 f(0) 交回 0：2 + 2 + 2 + 0。"><i>1</i>6</button>
+    <button type="button" data-fb="答对了！往下三层，每层加 2，到 f(0) 交回 0：2 + 2 + 2 + 0。"><i>1</i>6</button>
     <button type="button" data-fb="每层加的是 2，不是 1。"><i>2</i>3</button>
     <button type="button" data-fb="f(0) 交回 0，只有三层各加 2。"><i>3</i>8</button>
     <button type="button" data-fb="n 每次减 1，一定到得了出口 n == 0。"><i>4</i>报错</button>
