@@ -26,30 +26,13 @@
 <pre class="code" data-file="solutions/01_square.py" data-light="1:1 2-3:2"></pre></div>
   <div class="turns">
       <p class="say only1">先定范围：答案一定在 1 到 144 之间。range(1, 145) 把它们一个个交给 x。</p>
-      <p class="say only2">每个 x 都检查一下：x * x 是 144 吗？是就输出。试到 12 时对上了。</p>
+      <p class="say only2">每个 x 都检查一下：x * x 是 144 吗？是就输出。试到 12 时对上了。一个个试就是枚举，程序替你试，快得多。</p>
     </div>
   <a class="ide step s2">▶ 在 IDE 打开</a>
   <div class="right">
     <div class="box step"><i>要试</i><b>144 次</b></div>
     <div class="box out step s2"><i>屏幕上</i><b>12</b></div>
   </div>
-</section>
-
-<!-- live numbers: be the computer -->
-<section class="slide lay-walk narrow" aria-label="你来当计算机">
-  <h2 class="t">你来当计算机，试一试</h2>
-  <div class="editor"><div class="tab">try.py</div>
-<pre class="code"><span class="ln">x = <input class="slot" data-var="x" value="10" inputmode="numeric" autocomplete="off" aria-label="试的数"></span><span class="ln"><span class="f">print</span>(x * x)</span><span class="ln"><span class="f">print</span>(x * x == <span class="m">144</span>)</span></pre></div>
-  <p class="say">点黄色的数字，改完结果马上变。</p>
-  <a class="ide">▶ 带这个数进 IDE</a>
-  <div class="right">
-    <div class="live-out">
-    <div><i>第 2 行：x 乘 x</i><b data-eval="x * x">100</b></div>
-    <div><i>第 3 行：对上了吗</i><b data-eval="x * x == 144">False</b></div>
-  </div>
-    <p class="say" style="font-size:38px">从 1 开始一个个改，改到几才是 True？<br>你一个个试，就是在做枚举。程序替你试，快得多。</p>
-  </div>
-  <div class="foot"></div>
 </section>
 
 <!-- predict: range too small -->

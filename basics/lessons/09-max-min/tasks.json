@@ -13,7 +13,7 @@
   {
     "id": "01",
     "role": "学生小改写",
-    "page": 8,
+    "page": 7,
     "starter": "starter/02_min.py",
     "solution": "solutions/02_min.py",
     "scope": "第一行件数n至少为1；接下来n行每行一个整数",
@@ -31,7 +31,7 @@
   {
     "id": "B",
     "role": "基础例题",
-    "page": 9,
+    "page": 8,
     "starter": "starter/03_winner.py",
     "solution": "solutions/03_winner.py",
     "scope": "第一行件数n至少为1；接下来每样两行，名字一行，整数价格一行",
@@ -42,7 +42,7 @@
   {
     "id": "02",
     "role": "学生小改写",
-    "page": 11,
+    "page": 10,
     "starter": "starter/04_position.py",
     "solution": "solutions/04_position.py",
     "scope": "第一行件数n至少为1；接下来n行每行一个整数；一样贵算先输入的",
@@ -60,7 +60,7 @@
   {
     "id": "03",
     "role": "独立迁移",
-    "page": 16,
+    "page": 15,
     "starter": "starter/05_temp_range.py",
     "solution": "solutions/05_temp_range.py",
     "scope": "第一行天数n至少为1；接下来n行每行一个整数",

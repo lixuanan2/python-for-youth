@@ -990,26 +990,8 @@ dialog p{color:var(--muted);font-size:15px}
   </div>
 </section>
 
-<!-- predict: starting from 0 -->
-<section id="page-9" class="slide lay-predict" aria-label="猜一猜：从 0 开始" data-steps="3" data-at="3">
-  <h2 class="t">猜一猜：外层从 0 开始，会画成什么样？</h2>
-  <div class="editor" style="--fs:54px"><div class="tab">zero.py</div>
-<pre class="code"><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">3</span>):</span><span class="ln">    <span class="k">for</span> j <span class="k">in</span> <span class="f">range</span>(i):</span><span class="ln">        <span class="f">print</span>(<span class="s">"*"</span>, end=<span class="s">""</span>)</span><span class="ln">    <span class="f">print</span>()</span></pre></div>
-  <div class="answer">
-    <div class="slip tilt step s2 short" style="width:600px"><small>屏幕上</small><pre style="line-height:1.25">（空行）
-*
-**</pre></div>
-  </div>
-  <div class="turns">
-      <p class="say only1">i 依次是 0、1、2。第一行要画几颗？</p>
-      <p class="say only2">第一行 i 是 0，range(0) 一遍也不转，一颗星也没画，只换了行，所以是一个空行。</p>
-      <p class="say step s3">画图前先想：第一行该画几个，外层从几开始。</p>
-    </div>
-  <div class="foot"></div>
-</section>
-
 <!-- your turn: square -->
-<section id="page-10" class="slide lay-try" aria-label="画正方形">
+<section id="page-9" class="slide lay-try" aria-label="画正方形">
   <div class="band r"><b>动手<br>改一改</b><span>先输入 n，再把两个固定的数换掉。</span></div>
   <div class="turn">
     <h2 class="r d1">画 n × n 的正方形</h2>
@@ -1022,7 +1004,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- seats -->
-<section id="page-11" class="slide lay-walk wide" aria-label="例题：座位号" data-steps="2" data-at="2" data-chapter="座位表">
+<section id="page-10" class="slide lay-walk wide" aria-label="例题：座位号" data-steps="2" data-at="2" data-chapter="座位表">
   <h2 class="t">例题：电影院的座位号</h2>
   <div class="editor" style="--fs:43px"><div class="tab">seats.py</div>
 <pre class="code" data-file="solutions/05_seats.py"><span class="ln l1 l2"><span class="k">for</span> row <span class="k">in</span> <span class="f">range</span>(<span class="m">1</span>, <span class="m">3</span>):</span><span class="ln l1 l2">    <span class="k">for</span> col <span class="k">in</span> <span class="f">range</span>(<span class="m">1</span>, <span class="m">4</span>):</span><span class="ln l1 l2">        <span class="f">print</span>(row, <span class="s">"排"</span>, col, <span class="s">"号"</span>)</span></pre></div>
@@ -1037,7 +1019,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- your turn: upside-down triangle -->
-<section id="page-12" class="slide lay-try" aria-label="画倒三角">
+<section id="page-11" class="slide lay-try" aria-label="画倒三角">
   <div class="band r"><b>动手<br>改一改</b><span>外层倒着数，内层跟着它。</span></div>
   <div class="turn">
     <h2 class="r d1">画倒三角</h2>
@@ -1052,7 +1034,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- quiz -->
-<section id="page-13" class="slide lay-ask" aria-label="小测：数字三角形">
+<section id="page-12" class="slide lay-ask" aria-label="小测：数字三角形">
   <h2 class="t r">小测：这段程序画出什么？</h2>
   <div class="editor r d1" style="--fs:44px"><div class="tab">画出什么？</div>
 <pre class="code"><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">1</span>, <span class="m">4</span>):</span><span class="ln">    <span class="k">for</span> j <span class="k">in</span> <span class="f">range</span>(i):</span><span class="ln">        <span class="f">print</span>(i, end=<span class="s">""</span>)</span><span class="ln">    <span class="f">print</span>()</span></pre></div>
@@ -1067,7 +1049,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- errors -->
-<section id="page-14" class="slide lay-ask" aria-label="回顾：数字母">
+<section id="page-13" class="slide lay-ask" aria-label="回顾：数字母">
   <h2 class="t r">回顾第 17 课：输出什么？</h2>
   <div class="editor r d1" style="--fs:38px"><div class="tab">review.py</div>
 <pre class="code"><span class="ln">d = {}</span><span class="ln"><span class="k">for</span> ch <span class="k">in</span> <span class="s">"abca"</span>:</span><span class="ln">    d[ch] = d.<span class="f">get</span>(ch, <span class="m">0</span>) + <span class="m">1</span></span><span class="ln"><span class="f">print</span>(d[<span class="s">"a"</span>], <span class="f">len</span>(d))</span></pre></div>
@@ -1081,7 +1063,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<section id="page-15" class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
+<section id="page-14" class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
   <h2 class="t r">这节课常见的三种错误</h2>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:560px;--mid:600px">
@@ -1094,7 +1076,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- bug hunt -->
-<section id="page-16" class="slide dark lay-ask" aria-label="找错：三角形变成正方形">
+<section id="page-15" class="slide dark lay-ask" aria-label="找错：三角形变成正方形">
   <h2 class="t r">找错：三角形怎么画成了正方形？</h2>
   <div class="editor r d1" style="--fs:50px"><div class="tab">bug.py（只阅读）</div>
 <pre class="code pick" data-bug="3" data-yes="找到了！内层每次都转 n 遍，每行都一样长。改成 range(i)，第 i 行才画 i 颗。" data-no="这一行没问题。每行都是 3 颗，想一想每行画几颗是谁决定的。"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">1</span>, n + <span class="m">1</span>):</span><span class="ln">    <span class="k">for</span> j <span class="k">in</span> <span class="f">range</span>(n):</span><span class="ln">        <span class="f">print</span>(<span class="s">"*"</span>, end=<span class="s">""</span>)</span><span class="ln">    <span class="f">print</span>()</span></pre></div>
@@ -1104,7 +1086,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- challenge -->
-<section id="page-17" class="slide clay lay-notes challenge" aria-label="空心正方形" data-chapter="挑战">
+<section id="page-16" class="slide clay lay-notes challenge" aria-label="空心正方形" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">空心正方形</h2>
   <p class="say r d2">输入边长 n。画一个 n 行 n 列的空心正方形：四条边上是 *，里面是空格。</p>
@@ -1117,7 +1099,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- hints -->
-<section id="page-18" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+<section id="page-17" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
   <h2 class="t">卡住了？一次看一条提示</h2>
   <div class="hints">
     <p class="step"><i>提示 1</i><span>先画实心的正方形，再想：哪些格子要换成空格？</span></p>
@@ -1127,7 +1109,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<section id="page-19" class="slide dark" aria-label="参考答案：空心正方形" data-answer="03" data-steps="2" data-at="2">
+<section id="page-18" class="slide dark" aria-label="参考答案：空心正方形" data-answer="03" data-steps="2" data-at="2">
   <h2 class="t">参考答案：空心正方形</h2>
   <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
   <div class="editor step s2" style="left:96px;top:200px;width:1728px;--fs:43px"><div class="tab">hollow.py</div>
@@ -1138,7 +1120,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- review -->
-<section id="page-20" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+<section id="page-19" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
     <p><i>Q1</i><span>画长方形时，print() 为什么写在外层里、内层外？<em class="step s2">　每行画完换一次；放进内层每颗都换，放到外层外面只换一次。</em></span></p>
@@ -1150,7 +1132,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- cheat sheet -->
-<section id="page-21" class="slide lay-columns" aria-label="速查卡">
+<section id="page-20" class="slide lay-columns" aria-label="速查卡">
   <h2 class="t r">速查卡</h2>
   <div class="sheet3" style="--key:780px">
     <div class="r d1"><code>print("*", end="")</code><span>输出完不换行</span></div>
@@ -1163,7 +1145,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- later -->
-<section id="page-22" class="slide lay-columns" aria-label="后面再学">
+<section id="page-21" class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
   <div class="later">
     <div class="r d1"><code>"*" * 4</code><span>字符串乘一个数，一下子得到 ****</span></div>
@@ -1175,7 +1157,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- generated for every lesson by tools/build.py -->
-<section id="page-23" class="slide dark thanks" aria-label="谢谢">
+<section id="page-22" class="slide dark thanks" aria-label="谢谢">
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/python-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>python-for-youth</a></div>

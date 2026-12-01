@@ -903,7 +903,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="turns">
       <p class="say only1">len 数一数有几个字：P、y、t、h、o、n，一共 6 个。</p>
       <p class="say only2">下标 0 是第一个字 P。</p>
-      <p class="say only3">-1 是最后一个字 n。和列表一模一样。</p>
+      <p class="say only3">-1 是最后一个字 n。和列表一模一样。输出的时候没有引号，引号只是写代码时用来圈住文字的。</p>
     </div>
   <a class="ide step s3">▶ 在 IDE 打开</a>
   <div class="right">
@@ -913,26 +913,8 @@ dialog p{color:var(--muted);font-size:15px}
   </div>
 </section>
 
-<!-- predict -->
-<section id="page-4" class="slide dark lay-predict" aria-label="猜一猜：word[1]" data-steps="3" data-at="3">
-  <h2 class="t">猜一猜：word[1] 是哪个字？</h2>
-  <div class="editor" style="--fs:58px"><div class="tab">guess.py</div>
-<pre class="code"><span class="ln">word = <span class="s">"Python"</span></span><span class="ln"><span class="f">print</span>(word[<span class="m">1</span>])</span></pre></div>
-  <div class="answer turns">
-    <p class="qmark only1">?</p>
-    <p class="step s2 text-huge soft">y</p>
-  </div>
-  <div class="turns">
-      <p class="say only1">先在纸上写下你的答案。</p>
-      <p class="say only2">不是 P，是 y。下标从 0 开始，[1] 是第二个字。</p>
-      <p class="say step s3">输出的时候没有引号，引号只是写代码时用来圈住文字的。</p>
-    </div>
-  <a class="ide step s3">▶ 在 IDE 验证</a>
-  <div class="foot"></div>
-</section>
-
 <!-- index table -->
-<section id="page-5" class="slide free" aria-label="下标表">
+<section id="page-4" class="slide free" aria-label="下标表">
   <h2 class="t r">"Python" 的两种编号</h2>
   <div class="abs r d1 text-mid" style="left:96px;right:96px;top:250px;display:grid;grid-template-columns:260px repeat(6,1fr);align-items:baseline;row-gap:36px;text-align:center">
     <span class="muted" style="font:400 40px var(--text);text-align:left">字</span><span>P</span><span>y</span><span>t</span><span>h</span><span>o</span><span>n</span>
@@ -944,7 +926,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- quiz -->
-<section id="page-6" class="slide lay-ask" aria-label="小测：哪个是界">
+<section id="page-5" class="slide lay-ask" aria-label="小测：哪个是界">
   <h2 class="t r">小测：s = "你好世界"，哪个取出“界”？</h2>
   <div class="quiz r d1" data-right="1">
     <button type="button" data-fb="4 个字的下标是 0 到 3，[4] 超出了范围。"><i>1</i>s[4]</button>
@@ -957,7 +939,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- worked example: first and last -->
-<section id="page-7" class="slide lay-walk" aria-label="例题：首尾两个字" data-steps="3" data-at="3">
+<section id="page-6" class="slide lay-walk" aria-label="例题：首尾两个字" data-steps="3" data-at="3">
   <h2 class="t">例题：首尾两个字</h2>
   <div class="editor" style="--fs:52px"><div class="tab">ends.py</div>
 <pre class="code" data-file="solutions/02_ends.py"><span class="ln l1">word = <span class="f">input</span>()</span><span class="ln l2 l3"><span class="f">print</span>(word[<span class="m">0</span>], word[-<span class="m">1</span>])</span></pre></div>
@@ -975,7 +957,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- slicing -->
-<section id="page-8" class="slide lay-walk" aria-label="切片" data-steps="2" data-at="2" data-chapter="切片">
+<section id="page-7" class="slide lay-walk" aria-label="切片" data-steps="2" data-at="2" data-chapter="切片">
   <h2 class="t">切片：截出一段</h2>
   <div class="editor" style="--fs:52px"><div class="tab">slice.py</div>
 <pre class="code" data-file="solutions/03_slice.py"><span class="ln">word = <span class="s">"Python"</span></span><span class="ln l1"><span class="f">print</span>(word[<span class="m">0</span>:<span class="m">2</span>])</span><span class="ln l2"><span class="f">print</span>(word[<span class="m">2</span>:<span class="m">5</span>])</span></pre></div>
@@ -991,7 +973,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- predict: leave out start or end -->
-<section id="page-9" class="slide lay-columns" aria-label="猜一猜：省略起点终点" data-steps="2" data-at="2">
+<section id="page-8" class="slide lay-columns" aria-label="猜一猜：省略起点终点" data-steps="2" data-at="2">
   <h2 class="t">猜一猜：起点或终点不写，会截出什么？</h2>
   <div class="vs">
     <div><h3>不写起点</h3><pre style="font-size:60px">word[:3]</pre><p class="res step s2" style="font-size:110px">Pyt</p></div>
@@ -1005,7 +987,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- quiz: slice -->
-<section id="page-10" class="slide lay-ask" aria-label="小测：截出 cde">
+<section id="page-9" class="slide lay-ask" aria-label="小测：截出 cde">
   <h2 class="t r">小测：s = "abcdef"，想截出 cde，怎么写？</h2>
   <div class="quiz r d1" data-right="1">
     <button type="button" data-fb="终点 4 不算，只截出 cd。"><i>1</i>s[2:4]</button>
@@ -1018,7 +1000,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- your turn: first two and last two -->
-<section id="page-11" class="slide lay-try" aria-label="前两个和后两个">
+<section id="page-10" class="slide lay-try" aria-label="前两个和后两个">
   <div class="band r"><b>动手<br>改一改</b><span>把下标换成切片。</span></div>
   <div class="turn">
     <h2 class="r d1">前两个字和后两个字</h2>
@@ -1030,7 +1012,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- each character -->
-<section id="page-12" class="slide lay-walk" aria-label="一个字一个字地看" data-steps="3" data-at="3" data-chapter="遍历">
+<section id="page-11" class="slide lay-walk" aria-label="一个字一个字地看" data-steps="3" data-at="3" data-chapter="遍历">
   <h2 class="t">for：一个字一个字地看</h2>
   <div class="editor" style="--fs:52px"><div class="tab">each.py</div>
 <pre class="code" data-file="solutions/05_each.py"><span class="ln">word = <span class="s">"cat"</span></span><span class="ln l1 l2 l3"><span class="k">for</span> ch <span class="k">in</span> word:</span><span class="ln l1 l2 l3">    <span class="f">print</span>(ch)</span></pre></div>
@@ -1048,7 +1030,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- worked example: count a -->
-<section id="page-13" class="slide lay-walk" aria-label="例题：有几个 a" data-steps="3" data-at="3">
+<section id="page-12" class="slide lay-walk" aria-label="例题：有几个 a" data-steps="3" data-at="3">
   <h2 class="t">例题：数一数 a</h2>
   <div class="editor" style="--fs:40px"><div class="tab">count_a.py</div>
 <pre class="code" data-file="solutions/06_count_a.py"><span class="ln l1">word = <span class="f">input</span>()</span><span class="ln l1">count = <span class="m">0</span></span><span class="ln l2"><span class="k">for</span> ch <span class="k">in</span> word:</span><span class="ln l2">    <span class="k">if</span> ch == <span class="s">"a"</span>:</span><span class="ln l2">        count += <span class="m">1</span></span><span class="ln l3"><span class="f">print</span>(count)</span></pre></div>
@@ -1066,7 +1048,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- your turn: count any character -->
-<section id="page-14" class="slide lay-try" aria-label="数任意一个字">
+<section id="page-13" class="slide lay-try" aria-label="数任意一个字">
   <div class="band r"><b>动手<br>改一改</b><span>要数的字不写死，先读进来。</span></div>
   <div class="turn">
     <h2 class="r d1">数一数这个字出现几次</h2>
@@ -1078,7 +1060,7 @@ a cat and a dog</pre></div><div><small>输出</small><pre style="line-height:1.2
 </section>
 
 <!-- strings cannot be changed in place -->
-<section id="page-15" class="slide dark lay-predict" aria-label="字符串不能改" data-chapter="找错">
+<section id="page-14" class="slide dark lay-predict" aria-label="字符串不能改" data-chapter="找错">
   <h2 class="t r">字符串里的字不能直接换</h2>
   <div class="editor r d1" style="--fs:46px"><div class="tab">change.py（只阅读）</div>
 <pre class="code"><span class="ln">word = <span class="s">"Python"</span></span><span class="ln">word[<span class="m">0</span>] = <span class="s">"J"</span></span></pre></div>
@@ -1095,7 +1077,7 @@ a cat and a dog</pre></div><div><small>输出</small><pre style="line-height:1.2
 </section>
 
 <!-- errors -->
-<section id="page-16" class="slide lay-ask" aria-label="回顾：改的是哪一份">
+<section id="page-15" class="slide lay-ask" aria-label="回顾：改的是哪一份">
   <h2 class="t r">回顾第 11 课：最后输出几？</h2>
   <div class="editor r d1" style="--fs:48px"><div class="tab">review.py</div>
 <pre class="code"><span class="ln">a = [<span class="m">1</span>, <span class="m">2</span>, <span class="m">3</span>]</span><span class="ln"><span class="k">for</span> x <span class="k">in</span> a:</span><span class="ln">    x = x * <span class="m">2</span></span><span class="ln"><span class="f">print</span>(a[<span class="m">0</span>] + a[-<span class="m">1</span>])</span></pre></div>
@@ -1109,7 +1091,7 @@ a cat and a dog</pre></div><div><small>输出</small><pre style="line-height:1.2
   <div class="foot"></div>
 </section>
 
-<section id="page-17" class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
+<section id="page-16" class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
   <h2 class="t r">这节课常见的三种错误</h2>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:520px;--mid:660px">
@@ -1122,7 +1104,7 @@ a cat and a dog</pre></div><div><small>输出</small><pre style="line-height:1.2
 </section>
 
 <!-- bug hunt -->
-<section id="page-18" class="slide dark lay-ask" aria-label="找错：一个 a 也没数到">
+<section id="page-17" class="slide dark lay-ask" aria-label="找错：一个 a 也没数到">
   <h2 class="t r">找错：banana 里怎么一个 a 也没有？</h2>
   <div class="editor r d1" style="--fs:50px"><div class="tab">bug.py（只阅读）</div>
 <pre class="code pick" data-bug="4" data-yes="找到了！大写 A 和小写 a 是两个不同的字，banana 里一个大写 A 也没有。改成小写 &quot;a&quot; 就对了。" data-no="这一行没问题。输出 0，说明一次也没比中，看看是拿什么在比。"><span class="ln">word = <span class="s">"banana"</span></span><span class="ln">count = <span class="m">0</span></span><span class="ln"><span class="k">for</span> ch <span class="k">in</span> word:</span><span class="ln">    <span class="k">if</span> ch == <span class="s">"A"</span>:</span><span class="ln">        count += <span class="m">1</span></span><span class="ln"><span class="f">print</span>(count)</span></pre></div>
@@ -1132,7 +1114,7 @@ a cat and a dog</pre></div><div><small>输出</small><pre style="line-height:1.2
 </section>
 
 <!-- challenge -->
-<section id="page-19" class="slide clay lay-notes challenge" aria-label="倒着念" data-chapter="挑战">
+<section id="page-18" class="slide clay lay-notes challenge" aria-label="倒着念" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">倒着念</h2>
   <p class="say r d2">输入一行文字（可以有空格）。<br>把它倒过来输出：最后一个字在最前面，第一个字在最后面，<b>空格也要保留</b>。</p>
@@ -1142,7 +1124,7 @@ a cat and a dog</pre></div><div><small>输出</small><pre style="line-height:1.2
 </section>
 
 <!-- hints -->
-<section id="page-20" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+<section id="page-19" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
   <h2 class="t">卡住了？一次看一条提示</h2>
   <div class="hints">
     <p class="step"><i>提示 1</i><span>准备一个空字符串 ""，就像累加前准备 0。</span></p>
@@ -1152,7 +1134,7 @@ a cat and a dog</pre></div><div><small>输出</small><pre style="line-height:1.2
   <div class="foot"></div>
 </section>
 
-<section id="page-21" class="slide dark" aria-label="参考答案：倒着念" data-answer="03" data-steps="2" data-at="2">
+<section id="page-20" class="slide dark" aria-label="参考答案：倒着念" data-answer="03" data-steps="2" data-at="2">
   <h2 class="t">参考答案：倒着念</h2>
   <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
   <div class="editor step s2" style="left:96px;top:200px;width:1180px;--fs:44px"><div class="tab">reverse.py</div>
@@ -1163,7 +1145,7 @@ a cat and a dog</pre></div><div><small>输出</small><pre style="line-height:1.2
 </section>
 
 <!-- review -->
-<section id="page-22" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+<section id="page-21" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
     <p><i>Q1</i><span>倒着念为什么要把新拿到的字放在前面？<em class="step s2">　先拿到的字一次次被推到后面，最后一个字就到了最前面。</em></span></p>
@@ -1175,7 +1157,7 @@ a cat and a dog</pre></div><div><small>输出</small><pre style="line-height:1.2
 </section>
 
 <!-- cheat sheet -->
-<section id="page-23" class="slide lay-columns" aria-label="速查卡">
+<section id="page-22" class="slide lay-columns" aria-label="速查卡">
   <h2 class="t r">速查卡</h2>
   <div class="sheet3" style="--key:680px">
     <div class="r d1"><code>len(word)</code><span>有几个字，空格也算</span></div>
@@ -1188,7 +1170,7 @@ a cat and a dog</pre></div><div><small>输出</small><pre style="line-height:1.2
 </section>
 
 <!-- later -->
-<section id="page-24" class="slide lay-columns" aria-label="后面再学">
+<section id="page-23" class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
   <div class="later">
     <div class="r d1"><code>count()</code><span>下节课：一句话数出某个字出现几次</span></div>
@@ -1200,7 +1182,7 @@ a cat and a dog</pre></div><div><small>输出</small><pre style="line-height:1.2
 </section>
 
 <!-- generated for every lesson by tools/build.py -->
-<section id="page-25" class="slide dark thanks" aria-label="谢谢">
+<section id="page-24" class="slide dark thanks" aria-label="谢谢">
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/python-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>python-for-youth</a></div>

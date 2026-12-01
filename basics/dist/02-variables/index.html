@@ -1060,37 +1060,27 @@ my-age</pre></div>
   <div class="foot"></div>
 </section>
 
-<!-- type() -->
-<section id="page-14" class="slide dark lay-predict" aria-label="用 type 问 Python">
-  <h2 class="t r">不确定？问问 Python</h2>
-  <div class="editor r d1" style="--fs:58px"><div class="tab">ask.py</div>
-<pre class="code"><span class="ln"><span class="f">print</span>(<span class="f">type</span>(<span class="m">12</span>))</span><span class="ln"><span class="f">print</span>(<span class="f">type</span>(<span class="s">"12"</span>))</span></pre></div>
-  <div class="answer">
-    <div class="slip tilt r d3"><small>屏幕上</small><pre>&lt;class 'int'&gt;
-&lt;class 'str'&gt;</pre></div>
-  </div>
-  <p class="say r d2">type 就是“类型”。把东西放进 type()，它就告诉你是哪一种。</p>
-  <a class="ide r d3">▶ 在 IDE 打开</a>
-  <div class="foot"></div>
-</section>
-
-<!-- type prediction -->
-<section id="page-15" class="slide lay-columns" aria-label="预测三种类型" data-steps="2" data-at="2">
+<!-- type() prediction -->
+<section id="page-14" class="slide dark lay-predict" aria-label="预测三种类型" data-steps="2" data-at="2">
   <h2 class="t">猜一猜：它们是什么类型？</h2>
-  <div class="ledger">
-    <div><code class="plain" style="font-family:var(--code)">"12"</code><b class="step s2">str</b><span class="step s2">有引号，就是文字</span></div>
-    <div><code class="plain" style="font-family:var(--code)">12</code><b class="step s2">int</b><span class="step s2">没有小数点，是整数</span></div>
-    <div><code class="plain" style="font-family:var(--code)">12.0</code><b class="step s2">float</b><span class="step s2">有小数点，就是小数</span></div>
+  <div class="editor" style="--fs:58px"><div class="tab">ask.py</div>
+<pre class="code"><span class="ln"><span class="f">print</span>(<span class="f">type</span>(<span class="s">"12"</span>))</span><span class="ln"><span class="f">print</span>(<span class="f">type</span>(<span class="m">12</span>))</span><span class="ln"><span class="f">print</span>(<span class="f">type</span>(<span class="m">12.0</span>))</span></pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2"><small>屏幕上</small><pre>&lt;class 'str'&gt;
+&lt;class 'int'&gt;
+&lt;class 'float'&gt;</pre></div>
   </div>
   <div class="turns">
-    <p class="say only1">先说出你的答案，再翻下一步。</p>
-    <p class="say step s2">看起来都是 12，类型却不一样，能做的事情也不一样。</p>
+    <p class="say only1">type 就是“类型”。把东西放进 type()，它就告诉你是哪一种。先说出你的答案，再翻下一步。</p>
+    <p class="say step s2">有引号是文字，没有小数点是整数，有小数点就是小数。看起来都是 12，类型却不一样，能做的事情也不一样。</p>
   </div>
+  <a class="ide step s2">▶ 在 IDE 打开</a>
   <div class="foot"></div>
 </section>
 
 <!-- bool -->
-<section id="page-16" class="slide lay-columns" aria-label="bool 只有两个值">
+<section id="page-15" class="slide lay-columns" aria-label="bool 只有两个值">
   <h2 class="t r">bool：只有两个值</h2>
   <div class="vs">
     <div class="r d1"><p class="res ok">True</p><p class="say">成立，是真的。</p></div>
@@ -1101,7 +1091,7 @@ my-age</pre></div>
 </section>
 
 <!-- mixing text and numbers -->
-<section id="page-17" class="slide dark lay-predict" aria-label="文字和数字放在一起" data-chapter="混在一起">
+<section id="page-16" class="slide dark lay-predict" aria-label="文字和数字放在一起" data-chapter="混在一起">
   <h2 class="t r">把文字和数字放在一起说</h2>
   <div class="editor r d1" style="--fs:44px"><div class="tab">intro.py</div>
 <pre class="code" data-file="solutions/05_join_text.py"><span class="ln">age = <span class="m">12</span></span><span class="ln"><span class="f">print</span>(<span class="s">"我今年"</span>, age, <span class="s">"岁"</span>)</span><span class="ln"><span class="f">print</span>(<span class="s">"我今年"</span> + <span class="f">str</span>(age) + <span class="s">"岁"</span>)</span></pre></div>
@@ -1115,7 +1105,7 @@ my-age</pre></div>
 </section>
 
 <!-- quiz: type trap -->
-<section id="page-18" class="slide lay-ask" aria-label="回顾：文字加整数">
+<section id="page-17" class="slide lay-ask" aria-label="回顾：文字加整数">
   <h2 class="t r">回顾第 1 课：哪一行会报错？</h2>
   <div class="editor r d1" style="--fs:48px"><div class="tab">两种 12</div>
 <pre class="code"><span class="ln">a = <span class="s">"12"</span></span><span class="ln">b = <span class="m">12</span></span></pre></div>
@@ -1130,7 +1120,7 @@ my-age</pre></div>
 </section>
 
 <!-- errors -->
-<section id="page-19" class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
+<section id="page-18" class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
   <h2 class="t r">这节课常见的三种错误</h2>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:520px;--mid:600px">
@@ -1143,7 +1133,7 @@ my-age</pre></div>
 </section>
 
 <!-- bug hunt -->
-<section id="page-20" class="slide dark lay-ask" aria-label="找错：分数没变">
+<section id="page-19" class="slide dark lay-ask" aria-label="找错：分数没变">
   <h2 class="t r">找错：分数怎么没变？</h2>
   <div class="editor r d1" style="--fs:50px"><div class="tab">bug.py（只阅读）</div>
 <pre class="code pick" data-bug="2" data-yes="找到了！score + 5 算出了 15，但没有放回盒子。要写 score = score + 5。" data-no="这一行没有问题。想一想：算出来的结果放到哪里去了？"><span class="ln">score = <span class="m">10</span></span><span class="ln">score + <span class="m">5</span></span><span class="ln"><span class="f">print</span>(score)</span></pre></div>
@@ -1153,7 +1143,7 @@ my-age</pre></div>
 </section>
 
 <!-- challenge -->
-<section id="page-21" class="slide clay lay-notes challenge" aria-label="压岁钱账本" data-chapter="挑战">
+<section id="page-20" class="slide clay lay-notes challenge" aria-label="压岁钱账本" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">压岁钱<br>账本</h2>
   <p class="say r d2">三行分别输入现有的钱、存入的钱和花掉的钱，都是整数。用一个变量 money 记账，输出还剩多少。</p>
@@ -1165,7 +1155,7 @@ my-age</pre></div>
 </section>
 
 <!-- hints -->
-<section id="page-22" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+<section id="page-21" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
   <h2 class="t">卡住了？一次看一条提示</h2>
   <div class="hints">
     <p class="step"><i>提示 1</i><span>三个数都要拿来算，读入时要变成整数吗？</span></p>
@@ -1175,7 +1165,7 @@ my-age</pre></div>
   <div class="foot"></div>
 </section>
 
-<section id="page-23" class="slide dark" aria-label="参考答案：压岁钱账本" data-answer="06" data-steps="2" data-at="2">
+<section id="page-22" class="slide dark" aria-label="参考答案：压岁钱账本" data-answer="06" data-steps="2" data-at="2">
   <h2 class="t">参考答案：压岁钱账本</h2>
   <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
   <div class="editor step s2" style="left:96px;top:200px;width:1180px;--fs:44px"><div class="tab">piggy_bank.py</div>
@@ -1186,7 +1176,7 @@ my-age</pre></div>
 </section>
 
 <!-- review -->
-<section id="page-24" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+<section id="page-23" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
     <p><i>Q1</i><span>为什么 x = x + 1 不是一个错的等式？<em class="step s2">　这个等号是放进去：先算右边，再把结果放回 x。</em></span></p>
@@ -1198,7 +1188,7 @@ my-age</pre></div>
 </section>
 
 <!-- cheat sheet -->
-<section id="page-25" class="slide lay-columns" aria-label="速查卡">
+<section id="page-24" class="slide lay-columns" aria-label="速查卡">
   <h2 class="t r">速查卡</h2>
   <div class="sheet3">
     <div class="r d1"><code>age = 12</code><span>把 12 放进变量 age</span></div>
@@ -1211,7 +1201,7 @@ my-age</pre></div>
 </section>
 
 <!-- later -->
-<section id="page-26" class="slide lay-columns" aria-label="后面再学">
+<section id="page-25" class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
   <div class="later">
     <div class="r d1"><code>/  //  %</code><span>除法、整除和求余数</span></div>
@@ -1223,7 +1213,7 @@ my-age</pre></div>
 </section>
 
 <!-- generated for every lesson by tools/build.py -->
-<section id="page-27" class="slide dark thanks" aria-label="谢谢">
+<section id="page-26" class="slide dark thanks" aria-label="谢谢">
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/python-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>python-for-youth</a></div>

@@ -962,24 +962,8 @@ for i in range(n - 1):
   <div class="foot"></div>
 </section>
 
-<!-- live comparison: swap or not -->
-<section id="page-7" class="slide lay-walk narrow" aria-label="换不换">
-  <h2 class="t">换不换？改个数试试</h2>
-  <div class="editor" style="--fs:52px"><div class="tab">swap.py</div>
-<pre class="code"><span class="ln">best = <input class="slot" data-var="best" value="80" inputmode="numeric" autocomplete="off" aria-label="台上的数"></span><span class="ln">x = <input class="slot" data-var="x" value="95" inputmode="numeric" autocomplete="off" aria-label="新来的数"></span><span class="ln"><span class="f">print</span>(x &gt; best)</span></pre></div>
-  <p class="say">True 就换 x 上台，False 就不换。</p>
-  <a class="ide">▶ 带这两个数进 IDE</a>
-  <div class="right">
-    <div class="live-out">
-    <div><i>第 3 行：x 比台上的大吗</i><b data-eval="x &gt; best">True</b></div>
-  </div>
-    <p class="say" style="font-size:38px">先猜再改：两个数一样大，换不换？</p>
-  </div>
-  <div class="foot"></div>
-</section>
-
 <!-- your turn: lowest -->
-<section id="page-8" class="slide lay-try" aria-label="改成最便宜" data-chapter="最小值">
+<section id="page-7" class="slide lay-try" aria-label="改成最便宜" data-chapter="最小值">
   <div class="band r"><b>动手<br>改一改</b><span>改一个符号，再给变量起个好懂的名字。</span></div>
   <div class="turn">
     <h2 class="r d1">改成找最便宜的</h2>
@@ -993,7 +977,7 @@ for i in range(n - 1):
 </section>
 
 <!-- worked example: the winner's name -->
-<section id="page-9" data-ide="n = int(input())&#10;winner = input()&#10;best = int(input())&#10;for i in range(n - 1):&#10;    name = input()&#10;    price = int(input())&#10;    if price &gt; best:&#10;        best = price&#10;        winner = name&#10;print(winner, best)&#10;" class="slide lay-walk wide" aria-label="例题：最贵的是哪样" data-steps="4" data-at="4" data-chapter="最贵的">
+<section id="page-8" data-ide="n = int(input())&#10;winner = input()&#10;best = int(input())&#10;for i in range(n - 1):&#10;    name = input()&#10;    price = int(input())&#10;    if price &gt; best:&#10;        best = price&#10;        winner = name&#10;print(winner, best)&#10;" class="slide lay-walk wide" aria-label="例题：最贵的是哪样" data-steps="4" data-at="4" data-chapter="最贵的">
   <h2 class="t">例题：最贵的是哪样</h2>
   <div class="editor" style="--fs:42px"><div class="tab">winner.py</div>
 <pre class="code" data-stdin="3&#10;书包&#10;80&#10;台灯&#10;95&#10;水杯&#10;70&#10;" data-file="solutions/03_winner.py"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln l1">winner = <span class="f">input</span>()</span><span class="ln l1">best = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n - <span class="m">1</span>):</span><span class="ln l2 l3">    name = <span class="f">input</span>()</span><span class="ln l2 l3">    price = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln l2 l3">    <span class="k">if</span> price &gt; best:</span><span class="ln l2">        best = price</span><span class="ln l2">        winner = name</span><span class="ln l4"><span class="f">print</span>(winner, best)</span></pre></div>
@@ -1013,7 +997,7 @@ for i in range(n - 1):
 </section>
 
 <!-- predict: a tie -->
-<section id="page-10" class="slide lay-columns" aria-label="猜一猜：一样贵" data-steps="2" data-at="2">
+<section id="page-9" class="slide lay-columns" aria-label="猜一猜：一样贵" data-steps="2" data-at="2">
   <h2 class="t">猜一猜：两样都是 90 元，算哪样？</h2>
   <div class="vs">
     <div><h3>用 &gt;</h3><pre style="font-size:50px">if price &gt; best:
@@ -1031,7 +1015,7 @@ for i in range(n - 1):
 </section>
 
 <!-- your turn: position -->
-<section id="page-11" class="slide lay-try" aria-label="记住是第几个">
+<section id="page-10" class="slide lay-try" aria-label="记住是第几个">
   <div class="band r"><b>动手<br>改一改</b><span>再请一个变量帮忙，记住擂主是第几个输入的。</span></div>
   <div class="turn">
     <h2 class="r d1">最贵的是第几样？</h2>
@@ -1045,7 +1029,7 @@ for i in range(n - 1):
 </section>
 
 <!-- quiz: only one number -->
-<section id="page-12" class="slide lay-ask" aria-label="小测：只有一个数">
+<section id="page-11" class="slide lay-ask" aria-label="小测：只有一个数">
   <h2 class="t r">小测：依次输入 1 和 77，输出什么？</h2>
   <div class="editor r d2" style="--fs:43px"><div class="tab">依次输入 1 和 77</div>
 <pre class="code"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">best = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n - <span class="m">1</span>):</span><span class="ln">    x = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">    <span class="k">if</span> x &gt; best:</span><span class="ln">        best = x</span><span class="ln"><span class="f">print</span>(best)</span></pre></div>
@@ -1060,7 +1044,7 @@ for i in range(n - 1):
 </section>
 
 <!-- errors -->
-<section id="page-13" class="slide lay-ask" aria-label="回顾：count 加了什么">
+<section id="page-12" class="slide lay-ask" aria-label="回顾：count 加了什么">
   <h2 class="t r">回顾第 8 课：最后输出几？</h2>
   <div class="editor r d1" style="--fs:48px"><div class="tab">review.py</div>
 <pre class="code"><span class="ln">count = <span class="m">0</span></span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">1</span>, <span class="m">11</span>):</span><span class="ln">    <span class="k">if</span> i % <span class="m">2</span> == <span class="m">0</span>:</span><span class="ln">        count += i</span><span class="ln"><span class="f">print</span>(count)</span></pre></div>
@@ -1074,7 +1058,7 @@ for i in range(n - 1):
   <div class="foot"></div>
 </section>
 
-<section id="page-14" class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
+<section id="page-13" class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
   <h2 class="t r">这节课常见的三种错误</h2>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:520px;--mid:600px">
@@ -1087,7 +1071,7 @@ for i in range(n - 1):
 </section>
 
 <!-- bug hunt -->
-<section id="page-15" class="slide dark lay-ask" aria-label="找错：哪一组会算错">
+<section id="page-14" class="slide dark lay-ask" aria-label="找错：哪一组会算错">
   <h2 class="t r">找错：一样贵算先输入的，哪一组会算错？</h2>
   <div class="editor r d1" style="width:860px;--fs:32px"><div class="tab">bug.py（只阅读）：书包、台灯、水杯，价格在右边</div>
 <pre class="code pick" data-bug="7" data-yes="找到了！&gt;= 一样大也换，后输入的水杯留在台上。写成 &gt;，书包就不会被换下。" data-no="这一行没问题。想一想：一样贵的时候，哪一行让台上换了？"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">winner = <span class="f">input</span>()</span><span class="ln">best = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n - <span class="m">1</span>):</span><span class="ln">    name = <span class="f">input</span>()</span><span class="ln">    price = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">    <span class="k">if</span> price &gt;= best:</span><span class="ln">        best = price</span><span class="ln">        winner = name</span><span class="ln"><span class="f">print</span>(winner, best)</span></pre></div>
@@ -1102,7 +1086,7 @@ for i in range(n - 1):
 </section>
 
 <!-- challenge -->
-<section id="page-16" class="slide clay lay-notes challenge" aria-label="温差" data-chapter="挑战">
+<section id="page-15" class="slide clay lay-notes challenge" aria-label="温差" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">温差</h2>
   <p class="say r d2">第一行输入天数 n，至少 1 天，接下来 n 行，每行一个整数气温。<br>输出这几天里最热和最冷差了几度。</p>
@@ -1116,7 +1100,7 @@ for i in range(n - 1):
 </section>
 
 <!-- hints -->
-<section id="page-17" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+<section id="page-16" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
   <h2 class="t">卡住了？一次看一条提示</h2>
   <div class="hints">
     <p class="step"><i>提示 1</i><span>这次要两个擂台：一个守最大，一个守最小。两个擂主都从第一个数开始。</span></p>
@@ -1126,7 +1110,7 @@ for i in range(n - 1):
   <div class="foot"></div>
 </section>
 
-<section id="page-18" class="slide dark" aria-label="参考答案：温差" data-answer="03" data-steps="2" data-at="2">
+<section id="page-17" class="slide dark" aria-label="参考答案：温差" data-answer="03" data-steps="2" data-at="2">
   <h2 class="t">参考答案：温差</h2>
   <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
   <div class="editor step s2" style="left:96px;top:200px;width:1180px;--fs:41px"><div class="tab">temp_range.py</div>
@@ -1137,7 +1121,7 @@ for i in range(n - 1):
 </section>
 
 <!-- review -->
-<section id="page-19" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+<section id="page-18" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
     <p><i>Q1</i><span>为什么 best = x 要写在 if 里面？<em class="step s2">　写在外面每一遍都换，最后台上是最后一个数。</em></span></p>
@@ -1149,7 +1133,7 @@ for i in range(n - 1):
 </section>
 
 <!-- cheat sheet -->
-<section id="page-20" class="slide lay-columns" aria-label="速查卡">
+<section id="page-19" class="slide lay-columns" aria-label="速查卡">
   <h2 class="t r">速查卡</h2>
   <div class="sheet3" style="--key:720px">
     <div class="r d1"><code>best = int(input())</code><span>第一个数先上台</span></div>
@@ -1162,7 +1146,7 @@ for i in range(n - 1):
 </section>
 
 <!-- later -->
-<section id="page-21" class="slide lay-columns" aria-label="后面再学">
+<section id="page-20" class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
   <div class="later">
     <div class="r d1"><code>max()  min()</code><span>Python 自带的找最大和找最小</span></div>
@@ -1174,7 +1158,7 @@ for i in range(n - 1):
 </section>
 
 <!-- generated for every lesson by tools/build.py -->
-<section id="page-22" class="slide dark thanks" aria-label="谢谢">
+<section id="page-21" class="slide dark thanks" aria-label="谢谢">
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/python-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>python-for-youth</a></div>

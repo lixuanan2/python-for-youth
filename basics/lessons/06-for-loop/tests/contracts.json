@@ -5,11 +5,6 @@
     "expected": "tests/case-01.out"
   },
   {
-    "source": "solutions/02_print_i.py",
-    "input": "tests/case-02.in",
-    "expected": "tests/case-02.out"
-  },
-  {
     "source": "solutions/03_range_two.py",
     "input": "tests/case-03.in",
     "expected": "tests/case-03.out"

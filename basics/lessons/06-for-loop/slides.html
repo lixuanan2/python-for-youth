@@ -56,7 +56,7 @@ print("加油")</pre>
       <p class="say only2">i 再拿到 1，又运行一遍。</p>
       <p class="say only3">i 拿到 2，再运行一遍。三个数用完，循环结束。</p>
     </div>
-    <p class="say">range(3) 给出 0、1、2，i 依次拿到它们。<br>这一行末尾有冒号，要重复的行缩进 4 个空格。</p>
+    <p class="say">range(3) 给出 0、1、2，i 依次拿到它们。从 0 开始，不是从 1；到 2 结束，不包含 3。<br>这一行末尾有冒号，要重复的行缩进 4 个空格。</p>
   </div>
   <a class="ide step s3">▶ 在 IDE 打开</a>
   <div class="right">
@@ -64,25 +64,6 @@ print("加油")</pre>
     <div class="box step s2"><i>i = 1</i><b style="line-height:1.5">加油</b></div>
     <div class="box step s3"><i>i = 2</i><b style="line-height:1.5">加油</b></div>
   </div>
-</section>
-
-<!-- predict: i starts at 0 -->
-<section class="slide dark lay-predict" aria-label="猜一猜：i 是几" data-steps="2" data-at="2">
-  <h2 class="t">猜一猜：print(i) 会输出什么？</h2>
-  <div class="editor"><div class="tab">print_i.py</div>
-<pre class="code" data-file="solutions/02_print_i.py"></pre></div>
-  <div class="answer turns">
-    <p class="qmark only1">?</p>
-    <div class="slip tilt step s2 short"><small>屏幕上</small><pre>0
-1
-2</pre></div>
-  </div>
-  <div class="turns">
-    <p class="say only1">是 1、2、3 吗？先写下你的答案。</p>
-    <p class="say step s2">从 0 开始，不是从 1。到 2 结束，不包含 3。<br>一共 3 个数，所以重复 3 遍。</p>
-  </div>
-  <a class="ide step s2">▶ 在 IDE 验证</a>
-  <div class="foot"></div>
 </section>
 
 <!-- quiz: range(5) -->
@@ -207,7 +188,7 @@ print("加油")</pre>
   </div>
   <div class="turns">
     <p class="say only1">步长是 -1，会输出到 0 吗？“发射！”输出几次？</p>
-    <p class="say step s2">步长写负数就是倒着数，每次减 1。<br>终点 0 还是不算在内，所以到 1 结束。<br>最后一行没有缩进，循环结束后才运行一次。</p>
+    <p class="say step s2">步长写负数就是倒着数，每次减 1。<br>终点 0 还是不算在内，所以到 1 结束。<br>最后一行没有缩进，循环结束后才运行一次。<br>步长的方向要和起点到终点一致，不然一个数也没有。</p>
   </div>
   <a class="ide step s2">▶ 在 IDE 打开</a>
   <div class="foot"></div>
@@ -226,21 +207,6 @@ range(10, 1, -2)</pre></div>
     <button type="button" data-fb="起点 10 比终点 1 大，步长是负的，能倒着数。"><i>4</i>后一个什么也没有</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
-  <div class="foot"></div>
-</section>
-
-<!-- predict: three ranges -->
-<section class="slide lay-columns" aria-label="猜一猜：三个 range" data-steps="4" data-at="4">
-  <h2 class="t">猜一猜：这三个 range 给出哪些数？</h2>
-  <div class="sheet3">
-    <div><code>range(1, 6, 2)</code><span class="step s2 text-num">1、3、5</span></div>
-    <div><code>range(6, 1, -2)</code><span class="step s3 text-num">6、4、2</span></div>
-    <div><code>range(6, 1, 2)</code><span class="step s4 out" style="font:800 56px var(--text)">一个数也没有</span></div>
-  </div>
-  <div class="turns">
-    <p class="say only1">看三样东西：从哪里开始，往哪边跳，跳到哪里停。</p>
-    <p class="say step s4">最后一个从 6 往大跳，离 1 越来越远，所以一个数也没有，也不报错。<br>步长的方向要和起点到终点的方向一致。</p>
-  </div>
   <div class="foot"></div>
 </section>
 
@@ -276,48 +242,28 @@ print("b")</pre><p class="res step s2" style="font-size:80px">a a b</p></div>
   <div class="foot"></div>
 </section>
 
-<!-- code change: add an if to the last program -->
-<section class="slide lay-predict" aria-label="在上一题上加 if" data-steps="2" data-at="2" data-chapter="筛选">
-  <h2 class="t">在上一题上加一个 if</h2>
-  <div class="editor"><div class="tab">even.py</div>
-<pre class="code was" data-file="solutions/04_one_to_n.py"></pre>
-<pre class="code" data-file="solutions/09_even.py" data-change="2"></pre></div>
-  <div class="answer turns">
-    <div class="slip tilt only1 short"><small>输入 4，屏幕上</small><pre>1
-2
-3
-4</pre></div>
-    <div class="slip tilt step s2 short"><small>输入 4，屏幕上</small><pre>2
-4</pre></div>
-  </div>
-  <div class="turns">
-    <p class="say only1">先把上一题“从 1 数到 n”的程序拿过来。<br>现在只想要双数，要改哪里？</p>
-    <p class="say step s2">在 for 里面加一行 if，print 再缩进 4 个空格，归 if 管。<br>前两行一个字都不用改。</p>
-  </div>
-  <a class="ide step s2">▶ 在 IDE 打开</a>
-  <div class="foot"></div>
-</section>
-
-<!-- filter with trace -->
-<section class="slide lay-walk wide" aria-label="循环里放 if" data-steps="4" data-at="4">
+<!-- filter: add an if to the last program, then trace it -->
+<section class="slide lay-walk wide" aria-label="循环里放 if" data-steps="5" data-at="5" data-chapter="筛选">
   <h2 class="t">循环里放 if：一个一个筛</h2>
   <div class="editor"><div class="tab">even.py</div>
-<pre class="code" data-stdin="4&#10;" data-file="solutions/09_even.py" data-light="3:1-4 4:2,4"></pre></div>
+<pre class="code was" data-file="solutions/04_one_to_n.py"></pre>
+<pre class="code" data-stdin="4&#10;" data-change="2" data-file="solutions/09_even.py" data-light="3:2-5 4:3,5"></pre></div>
   <div class="says">
     <div class="turns">
-      <p class="say only1">输入 4。i 是 1，1 % 2 是 1，条件不成立，跳过。</p>
-      <p class="say only2">i 是 2，2 % 2 是 0，条件成立，输出 2。</p>
-      <p class="say only3">i 是 3，3 % 2 是 1，跳过。</p>
-      <p class="say only4">i 是 4，4 % 2 是 0，输出 4。循环结束。</p>
+      <p class="say only1">“从 1 数到 n”的程序，输入 4 会输出 1 到 4。<br>现在只想要双数，要改哪里？</p>
+      <p class="say only2">在 for 里面加一行 if，print 归 if 管。输入 4。i 是 1，1 % 2 是 1，条件不成立，跳过。</p>
+      <p class="say only3">i 是 2，2 % 2 是 0，条件成立，输出 2。</p>
+      <p class="say only4">i 是 3，3 % 2 是 1，跳过。</p>
+      <p class="say only5">i 是 4，4 % 2 是 0，输出 4。循环结束。</p>
     </div>
-    <p class="say">for 负责一个一个看，if 负责挑出想要的。<br>if 缩进 4 个空格，它下面的 print 要再缩进 4 个。</p>
+    <p class="say step s2">for 负责一个一个看，if 负责挑出想要的。<br>if 缩进 4 个空格，它下面的 print 要再缩进 4 个。</p>
   </div>
-  <a class="ide step s4">▶ 在 IDE 打开</a>
+  <a class="ide step s5">▶ 在 IDE 打开</a>
   <div class="right">
-    <div class="box step long"><i>i = 1</i><b style="line-height:1.5;color:var(--muted)">跳过</b></div>
-    <div class="box step s2 long"><i>i = 2</i><b style="line-height:1.5;color:var(--clay)">输出 2</b></div>
-    <div class="box step s3 long"><i>i = 3</i><b style="line-height:1.5;color:var(--muted)">跳过</b></div>
-    <div class="box step s4 long"><i>i = 4</i><b style="line-height:1.5;color:var(--clay)">输出 4</b></div>
+    <div class="box step s2 long"><i>i = 1</i><b style="line-height:1.5;color:var(--muted)">跳过</b></div>
+    <div class="box step s3 long"><i>i = 2</i><b style="line-height:1.5;color:var(--clay)">输出 2</b></div>
+    <div class="box step s4 long"><i>i = 3</i><b style="line-height:1.5;color:var(--muted)">跳过</b></div>
+    <div class="box step s5 long"><i>i = 4</i><b style="line-height:1.5;color:var(--clay)">输出 4</b></div>
   </div>
 </section>
 

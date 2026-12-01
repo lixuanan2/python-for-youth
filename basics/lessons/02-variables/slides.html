@@ -192,33 +192,24 @@ print(age)</pre></div>
   <div class="foot"></div>
 </section>
 
-<!-- type() -->
-<section class="slide dark lay-predict" aria-label="用 type 问 Python">
-  <h2 class="t r">不确定？问问 Python</h2>
-  <div class="editor r d1"><div class="tab">ask.py</div>
-<pre class="code">print(type(12))
-print(type("12"))</pre></div>
-  <div class="answer">
-    <div class="slip tilt r d3"><small>屏幕上</small><pre>&lt;class 'int'&gt;
-&lt;class 'str'&gt;</pre></div>
-  </div>
-  <p class="say r d2">type 就是“类型”。把东西放进 type()，它就告诉你是哪一种。</p>
-  <a class="ide r d3">▶ 在 IDE 打开</a>
-  <div class="foot"></div>
-</section>
-
-<!-- type prediction -->
-<section class="slide lay-columns" aria-label="预测三种类型" data-steps="2" data-at="2">
+<!-- type() prediction -->
+<section class="slide dark lay-predict" aria-label="预测三种类型" data-steps="2" data-at="2">
   <h2 class="t">猜一猜：它们是什么类型？</h2>
-  <div class="ledger">
-    <div><code class="plain" style="font-family:var(--code)">"12"</code><b class="step s2">str</b><span class="step s2">有引号，就是文字</span></div>
-    <div><code class="plain" style="font-family:var(--code)">12</code><b class="step s2">int</b><span class="step s2">没有小数点，是整数</span></div>
-    <div><code class="plain" style="font-family:var(--code)">12.0</code><b class="step s2">float</b><span class="step s2">有小数点，就是小数</span></div>
+  <div class="editor"><div class="tab">ask.py</div>
+<pre class="code">print(type("12"))
+print(type(12))
+print(type(12.0))</pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2"><small>屏幕上</small><pre>&lt;class 'str'&gt;
+&lt;class 'int'&gt;
+&lt;class 'float'&gt;</pre></div>
   </div>
   <div class="turns">
-    <p class="say only1">先说出你的答案，再翻下一步。</p>
-    <p class="say step s2">看起来都是 12，类型却不一样，能做的事情也不一样。</p>
+    <p class="say only1">type 就是“类型”。把东西放进 type()，它就告诉你是哪一种。先说出你的答案，再翻下一步。</p>
+    <p class="say step s2">有引号是文字，没有小数点是整数，有小数点就是小数。看起来都是 12，类型却不一样，能做的事情也不一样。</p>
   </div>
+  <a class="ide step s2">▶ 在 IDE 打开</a>
   <div class="foot"></div>
 </section>
 
