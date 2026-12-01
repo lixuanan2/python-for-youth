@@ -81,18 +81,33 @@
     "stdout": "[5, 4, 2, 1]\n"
   },
   {
-    "page": 12,
-    "code": "a = [5, 2, 4, 1]\nn = len(a)\nfor r in range(n - 2):\n    for j in range(n - 1 - r):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint(a)",
-    "stdout": "[2, 1, 4, 5]\n"
-  },
-  {
-    "page": 12,
-    "code": "a = [5, 2, 4, 1]\nn = len(a)\nfor r in range(n - 1):\n    for j in range(n - 1 - r):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint(a)",
-    "stdout": "[1, 2, 4, 5]\n"
-  },
-  {
     "page": 16,
     "code": "a = [3, 1, 3]\nswaps = 0\nn = len(a)\nfor r in range(n - 1):\n    for j in range(n - 1 - r):\n        if a[j] >= a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\n            swaps += 1\nprint(a, swaps)",
     "stdout": "[1, 3, 3] 2\n"
+  },
+  {
+    "page": 12,
+    "code": "a = [2, 1, 4, 3]\nn = len(a)\nfor r in range(n - 2):\n    for j in range(n - 1 - r):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint(a)",
+    "stdout": "[1, 2, 3, 4]\n"
+  },
+  {
+    "page": 12,
+    "code": "a = [1, 4, 3, 2]\nn = len(a)\nfor r in range(n - 2):\n    for j in range(n - 1 - r):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint(a)",
+    "stdout": "[1, 2, 3, 4]\n"
+  },
+  {
+    "page": 12,
+    "code": "a = [4, 1, 2, 3]\nn = len(a)\nfor r in range(n - 2):\n    for j in range(n - 1 - r):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint(a)",
+    "stdout": "[1, 2, 3, 4]\n"
+  },
+  {
+    "page": 12,
+    "code": "a = [2, 3, 4, 1]\nn = len(a)\nfor r in range(n - 2):\n    for j in range(n - 1 - r):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint(a)",
+    "stdout": "[2, 1, 3, 4]\n"
+  },
+  {
+    "page": 12,
+    "code": "a = [2, 3, 4, 1]\nn = len(a)\nfor r in range(n - 1):\n    for j in range(n - 1 - r):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint(a)",
+    "stdout": "[1, 2, 3, 4]\n"
   }
 ]

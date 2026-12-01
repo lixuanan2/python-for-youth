@@ -75,16 +75,6 @@
     "stdout": "3\n"
   },
   {
-    "page": 16,
-    "code": "def total(a):\n    s = 0\n    for x in a:\n        s += x\n        return s\nprint(total([3, 4, 5]))",
-    "stdout": "3\n"
-  },
-  {
-    "page": 16,
-    "code": "def total(a):\n    s = 0\n    for x in a:\n        s += x\n    return s\nprint(total([3, 4, 5]))",
-    "stdout": "12\n"
-  },
-  {
     "page": 20,
     "code": "def total(a):\n    s = 0\n    for x in a:\n        s += x\n    print(s)\nx = total([3, 4])\nprint(x)\ndef sale(price):\n    return price * 0.8\nprint(sale(50))",
     "stdout": "7\nNone\n40.0\n"
@@ -99,5 +89,30 @@
     "code": "def cost(price, count):\n    return price * count\np1 = int(input())\nc1 = int(input())\np2 = int(input())\nc2 = int(input())\ns1 = cost(p1, c1)\ns2 = cost(p2, c2)\nprint(s1 + s2)\n",
     "stdin": "4\n3\n5\n2\n",
     "stdout": "22\n"
+  },
+  {
+    "page": 16,
+    "code": "def total(a):\n    s = 0\n    for x in a:\n        s += x\n        return s\nprint(total([5]))",
+    "stdout": "5\n"
+  },
+  {
+    "page": 16,
+    "code": "def total(a):\n    s = 0\n    for x in a:\n        s += x\n        return s\nprint(total([4, 0]))",
+    "stdout": "4\n"
+  },
+  {
+    "page": 16,
+    "code": "def total(a):\n    s = 0\n    for x in a:\n        s += x\n        return s\nprint(total([0, 4]))",
+    "stdout": "0\n"
+  },
+  {
+    "page": 16,
+    "code": "def total(a):\n    s = 0\n    for x in a:\n        s += x\n    return s\nprint(total([0, 4]))",
+    "stdout": "4\n"
+  },
+  {
+    "page": 16,
+    "code": "def total(a):\n    s = 0\n    for x in a:\n        s += x\n        return s\nprint(total([9, 0, 0]))",
+    "stdout": "9\n"
   }
 ]

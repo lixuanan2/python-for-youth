@@ -76,16 +76,6 @@
     "stdout": "70\n80\n95\n70\n80\n95\n70\n"
   },
   {
-    "page": 15,
-    "code": "jumps = [80, 59, 60, 30]\nfor s in jumps:\n    if s < 60:\n        s = 60\nprint(jumps)",
-    "stdout": "[80, 59, 60, 30]\n"
-  },
-  {
-    "page": 15,
-    "code": "jumps = [80, 59, 60, 30]\nfor i in range(len(jumps)):\n    if jumps[i] < 60:\n        jumps[i] = 60\nprint(jumps)",
-    "stdout": "[80, 60, 60, 60]\n"
-  },
-  {
     "page": 19,
     "code": "n = int(input())\njumps = []\nfor i in range(n):\n    jumps.append(int(input()))\ncount = 0\nfor s in range(n):\n    if s >= 60:\n        count += 1\nprint(count)",
     "stdin": "4\n80\n59\n60\n30\n",
@@ -95,5 +85,30 @@
     "page": 19,
     "code": "jumps = [80, 90, 70, 60]\ntotal = 0\nfor s in jumps:\n    total += s\naverage = total / len(jumps)\nfor s in jumps:\n    print(s - average)",
     "stdout": "5.0\n15.0\n-5.0\n-15.0\n"
+  },
+  {
+    "page": 15,
+    "code": "jumps = [59, 60, 61]\ncount = 0\nfor i in range(1, len(jumps)):\n    if jumps[i] >= 60:\n        count += 1\nprint(count)",
+    "stdout": "2\n"
+  },
+  {
+    "page": 15,
+    "code": "jumps = [50, 90, 90]\ncount = 0\nfor i in range(1, len(jumps)):\n    if jumps[i] >= 60:\n        count += 1\nprint(count)",
+    "stdout": "2\n"
+  },
+  {
+    "page": 15,
+    "code": "jumps = [60, 30, 20]\ncount = 0\nfor i in range(1, len(jumps)):\n    if jumps[i] >= 60:\n        count += 1\nprint(count)",
+    "stdout": "0\n"
+  },
+  {
+    "page": 15,
+    "code": "jumps = [60, 30, 20]\ncount = 0\nfor i in range(len(jumps)):\n    if jumps[i] >= 60:\n        count += 1\nprint(count)",
+    "stdout": "1\n"
+  },
+  {
+    "page": 15,
+    "code": "jumps = [59, 59, 100]\ncount = 0\nfor i in range(1, len(jumps)):\n    if jumps[i] >= 60:\n        count += 1\nprint(count)",
+    "stdout": "1\n"
   }
 ]

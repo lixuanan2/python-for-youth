@@ -1063,12 +1063,17 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- bug hunt -->
-<section id="page-14" class="slide dark lay-ask" aria-label="找错：行列写反">
-  <h2 class="t r">找错：怎么报了 IndexError？</h2>
-  <div class="editor r d1" style="--fs:50px"><div class="tab">bug.py（只阅读）</div>
-<pre class="code pick" data-bug="4" data-yes="找到了！i 管的是行，j 管的是列，这里写成了 grid[j][i]。j 走到 2 时，grid[2] 超出了只有两行的表。改成 grid[i][j]。" data-no="这一行没问题。两层循环本身没错，想一想下标的顺序。"><span class="ln">grid = [[<span class="m">1</span>, <span class="m">2</span>, <span class="m">3</span>], [<span class="m">4</span>, <span class="m">5</span>, <span class="m">6</span>]]</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">2</span>):</span><span class="ln">    <span class="k">for</span> j <span class="k">in</span> <span class="f">range</span>(<span class="m">3</span>):</span><span class="ln">        <span class="f">print</span>(grid[j][i])</span></pre></div>
-  <p class="say r d2">想一个一个输出 2 行 3 列的表，输出两个数以后就报 IndexError。<br>点你认为有问题的那一行。</p>
-  <p class="fb" data-empty="点代码里的一行"></p>
+<section id="page-14" class="slide dark lay-ask" aria-label="找错：哪张表会出错">
+  <h2 class="t r">找错：算整张表的和，哪张表会出错？</h2>
+  <div class="editor r d1" style="width:860px;--fs:35px"><div class="tab">bug.py（只阅读）：第 1 行换成右边的表</div>
+<pre class="code pick" data-bug="5" data-yes="找到了！先行后列，该写 grid[i][j]。写反了，方的表碰巧对，长方形就露馅。" data-no="这一行没问题。想一想：i 管的是行，j 管的是列。"><span class="ln">grid = [[<span class="m">1</span>, <span class="m">2</span>], [<span class="m">3</span>, <span class="m">4</span>]]</span><span class="ln">total = <span class="m">0</span></span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="f">len</span>(grid)):</span><span class="ln">    <span class="k">for</span> j <span class="k">in</span> <span class="f">range</span>(<span class="f">len</span>(grid[<span class="m">0</span>])):</span><span class="ln">        total += grid[j][i]</span><span class="ln"><span class="f">print</span>(total)</span></pre></div>
+  <div class="quiz r d2" data-right="2">
+    <button type="button" data-fb="只有一格，加出来就是它，没出错。"><i>1</i>一行一列</button>
+    <button type="button" data-fb="四格都加到了，只是先后不同，和是对的。"><i>2</i>两行两列</button>
+    <button type="button" data-fb="答对了！只有两行，程序却要找第 3 行，报错停下。再点出要改的那一行。"><i>3</i>两行三列</button>
+    <button type="button" data-fb="九格都加到了，只是先后不同，和是对的。"><i>4</i>三行三列</button>
+  </div>
+  <p class="fb" data-empty="先选会出错的一张，再点要改的那一行"></p>
   <div class="foot"></div>
 </section>
 
