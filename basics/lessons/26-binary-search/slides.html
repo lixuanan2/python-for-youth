@@ -112,16 +112,21 @@ while guess != secret:
   <div class="foot"></div>
 </section>
 
-<!-- your turn: count -->
-<section class="slide lay-try" aria-label="数一数猜了几次">
-  <div class="band r"><b>动手<br>改一改</b><span>加一个计数器。</span></div>
+<!-- your turn: search a sorted list, half given -->
+<section class="slide lay-try" aria-label="找门牌号">
+  <div class="band r"><b>动手<br>改一改</b><span>这回 lo 和 hi 是下标，看的是 a[mid]。</span></div>
   <div class="turn">
-    <h2 class="r d1">最后说出猜了几次</h2>
-    <p class="say r d1">在例题上改：每猜一次，计数加 1。猜中以后，再输出一行“猜了 几 次”。秘密数是 1 到 100 的整数。</p>
-    <div class="sheet three r d2"><div><small>秘密数 42</small><pre>猜了 7 次</pre></div><div><small>秘密数 50</small><pre>猜了 1 次</pre></div><div><small>秘密数 100</small><pre>猜了 7 次</pre></div></div>
-    <p class="say tip r d3">把 1 到 100 都试一试，看看有没有超过 7 次的。</p>
+    <h2 class="r d1">在排好的门牌号里找</h2>
+    <p class="say r d1">一条街的门牌号从小到大放在列表 a 里。输入其中一个，起始程序已经看了中间那一个。没找到，就往一边缩小，再看中间，每看一个就输出它。找到以后，再输出“下标 几”。</p>
+    <div class="sheet three r d2"><div><small>输入 27</small><pre style="line-height:1.2">14
+27
+下标 5</pre></div><div><small>输入 14</small><pre style="line-height:1.2">14
+下标 3</pre></div><div><small>输入 2</small><pre style="line-height:1.2">14
+5
+2
+下标 0</pre></div></div>
   </div>
-  <a class="ide r d3" data-code-file="starter/03_guess_count.py">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code-file="starter/03_look_up.py">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- errors -->
