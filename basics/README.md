@@ -69,8 +69,8 @@ IDE 里的 Python 是在浏览器里跑的。Edge 开着“增强的安全性”
 | [26](dist/26-binary-search/index.html) | 二分查找 | 19 |
 | [27](dist/27-break-continue/index.html) | break 和 continue | 19 |
 | [28](dist/28-f-strings/index.html) | f-string 格式化输出 | 19 |
-| [29](dist/29-sets/index.html) | 集合 | 19 |
-| [30](dist/30-tuples/index.html) | 元组 | 20 |
+| [附加 1](dist/x1-sets/index.html) | 集合 | 19 |
+| [附加 2](dist/x2-tuples/index.html) | 元组 | 20 |
 
 ## 做新课
 
