@@ -963,7 +963,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="editor" style="--fs:40px"><div class="tab">each_cell.py</div>
 <pre class="code" data-file="solutions/02_each_cell.py"><span class="ln">grid = [[<span class="m">1</span>, <span class="m">2</span>, <span class="m">3</span>], [<span class="m">4</span>, <span class="m">5</span>, <span class="m">6</span>]]</span><span class="ln l1 l2"><span class="k">for</span> row <span class="k">in</span> grid:</span><span class="ln l1 l2">    <span class="k">for</span> x <span class="k">in</span> row:</span><span class="ln l1 l2">        <span class="f">print</span>(x, end=<span class="s">" "</span>)</span><span class="ln l1 l2">    <span class="f">print</span>()</span></pre></div>
   <div class="turns">
-      <p class="say only1">外层一次拿一整行，内层再把这一行一个一个拿出来，用空格隔开。row 就是表里的那一行，改 row[0] 会改到表。</p>
+      <p class="say only1">外层一次拿一整行，内层再把这一行一个一个拿出来，用空格隔开。row 拿到的是“这一行在哪儿”，改 row[0] 会改到表。</p>
       <p class="say only2">一行看完换行。和上上节课画星星一样：外层管行，内层管每行里的格子。</p>
     </div>
   <a class="ide step s2">▶ 在 IDE 打开</a>
