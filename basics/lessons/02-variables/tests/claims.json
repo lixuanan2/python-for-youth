@@ -41,36 +41,31 @@
   },
   {
     "page": 14,
-    "code": "print(type(12))\nprint(type(\"12\"))",
-    "stdout": "<class 'int'>\n<class 'str'>\n"
-  },
-  {
-    "page": 15,
     "code": "print(type(\"12\"))\nprint(type(12))\nprint(type(12.0))",
     "stdout": "<class 'str'>\n<class 'int'>\n<class 'float'>\n"
   },
   {
-    "page": 16,
+    "page": 15,
     "code": "print(true)",
     "error": "NameError"
   },
   {
-    "page": 16,
+    "page": 15,
     "code": "print(3 > 2)\nprint(type(True))",
     "stdout": "True\n<class 'bool'>\n"
   },
   {
-    "page": 17,
+    "page": 16,
     "code": "print(\"我今年\" + 12)",
     "error": "TypeError"
   },
   {
-    "page": 20,
+    "page": 19,
     "code": "score = 10\nscore + 5\nprint(score)",
     "stdout": "10\n"
   },
   {
-    "page": 25,
+    "page": 24,
     "code": "print(str(12) + \"3\")",
     "stdout": "123\n"
   },
@@ -91,37 +86,23 @@
   },
   {
     "page": 18,
-    "code": "a = \"12\"\nprint(a + a)",
-    "stdout": "1212\n"
-  },
-  {
-    "page": 18,
-    "code": "b = 12\nprint(b + b)",
-    "stdout": "24\n"
-  },
-  {
-    "page": 18,
-    "code": "a = \"12\"\nb = 12\nprint(a, b)",
-    "stdout": "12 12\n"
-  },
-  {
-    "page": 18,
-    "code": "a = \"12\"\nb = 12\nprint(a + b)",
-    "error": "TypeError"
-  },
-  {
-    "page": 19,
     "code": "score = 1\nprint(scor)",
     "error": "NameError"
   },
   {
-    "page": 19,
+    "page": 18,
     "code": "print(\"年龄\" + str(12))",
     "stdout": "年龄12\n"
   },
   {
-    "page": 23,
+    "page": 22,
     "code": "age = 12\nprint(\"我\" + str(age) + \"岁\")",
     "stdout": "我12岁\n"
+  },
+  {
+    "page": 17,
+    "code": "a = input()\nb = input()\nprint(b, \"a\")",
+    "stdin": "3\n5\n",
+    "stdout": "5 a\n"
   }
 ]

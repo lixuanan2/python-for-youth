@@ -13,7 +13,7 @@
   {
     "id": "B",
     "role": "语法小演示",
-    "page": 6,
+    "page": 5,
     "starter": "starter/02_numbered.py",
     "solution": "solutions/02_numbered.py",
     "scope": "无输入",
@@ -24,7 +24,7 @@
   {
     "id": "C",
     "role": "基础例题",
-    "page": 8,
+    "page": 7,
     "starter": "starter/03_count_pass.py",
     "solution": "solutions/03_count_pass.py",
     "scope": "第一行人数n；接下来n行每行一个整数",
@@ -35,7 +35,7 @@
   {
     "id": "01",
     "role": "学生小改写",
-    "page": 9,
+    "page": 8,
     "starter": "starter/04_failed.py",
     "solution": "solutions/04_failed.py",
     "scope": "第一行人数n；接下来n行每行一个整数；一个也没有就什么也不输出",
@@ -53,7 +53,7 @@
   {
     "id": "02",
     "role": "学生小改写",
-    "page": 11,
+    "page": 10,
     "starter": "starter/05_add_five.py",
     "solution": "solutions/05_add_five.py",
     "scope": "第一行人数n；接下来n行每行一个整数",
@@ -71,7 +71,7 @@
   {
     "id": "03",
     "role": "独立迁移",
-    "page": 16,
+    "page": 15,
     "starter": "starter/06_above_average.py",
     "solution": "solutions/06_above_average.py",
     "scope": "第一行人数n至少为1；接下来n行每行一个整数",

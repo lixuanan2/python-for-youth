@@ -75,7 +75,7 @@
   {
     "id": "05",
     "role": "语法小演示",
-    "page": 17,
+    "page": 16,
     "starter": "starter/05_join_text.py",
     "solution": "solutions/05_join_text.py",
     "scope": "无输入",
@@ -86,7 +86,7 @@
   {
     "id": "06",
     "role": "独立迁移",
-    "page": 21,
+    "page": 20,
     "starter": "starter/06_piggy_bank.py",
     "solution": "solutions/06_piggy_bank.py",
     "scope": "三行整数",

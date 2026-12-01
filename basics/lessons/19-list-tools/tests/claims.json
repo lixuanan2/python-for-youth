@@ -30,11 +30,6 @@
     "stdout": "[10, 20]\n[20, 30, 40]\n"
   },
   {
-    "page": 15,
-    "code": "dist = [180, 215, 150]\ndist = dist.sort()\nprint(dist)",
-    "stdout": "None\n"
-  },
-  {
     "page": 4,
     "code": "dist = []\nprint(max(dist))",
     "error": "ValueError"
@@ -89,5 +84,35 @@
     "page": 19,
     "code": "dist = [180, 215, 150]\nprint(sorted(dist))\nprint(sorted(dist, reverse=True)[:2])\ns = sorted([9, 7, 8, 10, 6])\nprint(s[1:-1])",
     "stdout": "[150, 180, 215]\n[215, 180]\n[7, 8, 9]\n"
+  },
+  {
+    "page": 15,
+    "code": "n = int(input())\ndist = []\nfor i in range(n):\n    dist.append(int(input()))\nprint(\"第二远\", sorted(dist)[1])",
+    "stdin": "3\n215\n150\n180\n",
+    "stdout": "第二远 180\n"
+  },
+  {
+    "page": 15,
+    "code": "n = int(input())\ndist = []\nfor i in range(n):\n    dist.append(int(input()))\nprint(\"第二远\", sorted(dist)[1])",
+    "stdin": "4\n180\n215\n150\n180\n",
+    "stdout": "第二远 180\n"
+  },
+  {
+    "page": 15,
+    "code": "n = int(input())\ndist = []\nfor i in range(n):\n    dist.append(int(input()))\nprint(\"第二远\", sorted(dist)[1])",
+    "stdin": "4\n180\n215\n150\n200\n",
+    "stdout": "第二远 180\n"
+  },
+  {
+    "page": 15,
+    "code": "n = int(input())\ndist = []\nfor i in range(n):\n    dist.append(int(input()))\nprint(\"第二远\", sorted(dist)[-2])",
+    "stdin": "4\n180\n215\n150\n200\n",
+    "stdout": "第二远 200\n"
+  },
+  {
+    "page": 15,
+    "code": "n = int(input())\ndist = []\nfor i in range(n):\n    dist.append(int(input()))\nprint(\"第二远\", sorted(dist)[1])",
+    "stdin": "3\n180\n215\n180\n",
+    "stdout": "第二远 180\n"
   }
 ]

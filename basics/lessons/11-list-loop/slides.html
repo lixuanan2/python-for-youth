@@ -30,7 +30,7 @@
   <div class="turns">
     <p class="say only1">第一遍，s 拿到第一个数 80，输出它。</p>
     <p class="say only2">第二遍，s 换成第二个数 95。</p>
-    <p class="say only3">第三遍是 70。列表有几个数，循环就转几遍。这叫“遍历”。</p>
+    <p class="say only3">第三遍是 70。列表有几个数，循环就转几遍。这叫“遍历”。s 只是个名字，叫 x、name 都行，起个好懂的就好。</p>
   </div>
   <a class="ide step s3">▶ 在 IDE 打开</a>
   <div class="right">
@@ -38,26 +38,6 @@
     <div class="box step s2"><i>第 2 遍</i><b>95</b></div>
     <div class="box out step s3"><i>第 3 遍</i><b>70</b></div>
   </div>
-</section>
-
-<!-- predict: greet everyone -->
-<section class="slide dark lay-predict" aria-label="猜一猜：跟每个人打招呼" data-steps="2" data-at="2">
-  <h2 class="t">猜一猜：输出几行？</h2>
-  <div class="editor"><div class="tab">hello.py</div>
-<pre class="code">names = ["小明", "小红"]
-for x in names:
-    print("你好", x)</pre></div>
-  <div class="answer turns">
-    <p class="qmark only1">?</p>
-    <div class="slip tilt step s2 short"><small>屏幕上</small><pre>你好 小明
-你好 小红</pre></div>
-  </div>
-  <div class="turns">
-    <p class="say only1">先在纸上写下你的答案。</p>
-    <p class="say step s2">两个名字，转两遍，输出两行。x 只是个名字，叫 s、x、name 都行，<br>起个好懂的就好。列表里可以放数，也可以放文字。</p>
-  </div>
-  <a class="ide step s2">▶ 在 IDE 验证</a>
-  <div class="foot"></div>
 </section>
 
 <!-- two ways -->
@@ -224,12 +204,17 @@ print(a)</pre></div>
 </section>
 
 <!-- bug hunt -->
-<section class="slide dark lay-ask" aria-label="找错：列表怎么没变">
-  <h2 class="t r">找错：没达标的改成 60，列表怎么没变？</h2>
-  <div class="editor r d1"><div class="tab">bug.py（只阅读）</div>
-<pre class="code pick" data-bug="4" data-yes="找到了！s 只是拿出来的一份，改它不会放回列表。要用 for i in range(len(jumps))，改 jumps[i] = 60。" data-no="这一行没问题。想一想：哪一行本来想改列表？"><span class="ln">jumps = [<span class="m">80</span>, <span class="m">59</span>, <span class="m">60</span>, <span class="m">30</span>]</span><span class="ln"><span class="k">for</span> s <span class="k">in</span> jumps:</span><span class="ln">    <span class="k">if</span> s &lt; <span class="m">60</span>:</span><span class="ln">        s = <span class="m">60</span></span><span class="ln"><span class="f">print</span>(jumps)</span></pre></div>
-  <p class="say r d2">想把不到 60 个的都改成 60，程序却原样输出 [80, 59, 60, 30]。<br>点你认为有问题的那一行。</p>
-  <p class="fb" data-empty="点代码里的一行"></p>
+<section class="slide dark lay-ask" aria-label="找错：哪一组会数错">
+  <h2 class="t r">找错：数满 60 个的人，哪一组会数错？</h2>
+  <div class="editor r d1" style="width:860px"><div class="tab">bug.py（只阅读）：第 1 行换成右边的一组</div>
+<pre class="code pick" data-bug="3" data-yes="找到了！下标从 1 开始，漏了第一个人。写成 range(len(jumps))。" data-no="这一行没问题。想一想：有谁一直没被看到？"><span class="ln">jumps = [<span class="m">59</span>, <span class="m">60</span>, <span class="m">61</span>]</span><span class="ln">count = <span class="m">0</span></span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">1</span>, <span class="f">len</span>(jumps)):</span><span class="ln">    <span class="k">if</span> jumps[i] &gt;= <span class="m">60</span>:</span><span class="ln">        count += <span class="m">1</span></span><span class="ln"><span class="f">print</span>(count)</span></pre></div>
+  <div class="quiz r d2" data-right="2">
+    <button type="button" data-fb="没看到第一个 59，可它本来就没满 60，数出 2，没数错。"><i>1</i>[59, 60, 61]</button>
+    <button type="button" data-fb="后面两个 90 都数到了，数出 2，没数错。"><i>2</i>[50, 90, 90]</button>
+    <button type="button" data-fb="答对了！第一个 60 满了，该数出 1，程序却输出 0。再点出要改的那一行。"><i>3</i>[60, 30, 20]</button>
+    <button type="button" data-fb="只有最后的 100 满 60，数出 1，没数错。"><i>4</i>[59, 59, 100]</button>
+  </div>
+  <p class="fb" data-empty="先选会数错的一组，再点要改的那一行"></p>
   <div class="foot"></div>
 </section>
 

@@ -64,7 +64,7 @@
   {
     "id": "B",
     "role": "基础例题",
-    "page": 14,
+    "page": 13,
     "starter": "starter/05_area.py",
     "solution": "solutions/05_area.py",
     "scope": "长宽为数，可能有小数，分两行输入",
@@ -75,7 +75,7 @@
   {
     "id": "05",
     "role": "学生小改写",
-    "page": 18,
+    "page": 17,
     "starter": "starter/06_perimeter.py",
     "solution": "solutions/06_perimeter.py",
     "scope": "同例题B",
@@ -93,7 +93,7 @@
   {
     "id": "06",
     "role": "独立迁移",
-    "page": 21,
+    "page": 20,
     "starter": "starter/07_temperature.py",
     "solution": "solutions/07_temperature.py",
     "scope": "摄氏度为数，可能有小数，一行输入",
@@ -105,23 +105,6 @@
       "goal": [
         "输入一个摄氏度（可能有小数），输出华氏度。公式：华氏度 = 摄氏度 × 9 ÷ 5 + 32。",
         "直接输出算出来的数：输入 0，输出 32.0。"
-      ]
-    }
-  },
-  {
-    "id": "06b",
-    "role": "独立迁移",
-    "page": 24,
-    "starter": "starter/09_seconds.py",
-    "solution": "solutions/09_seconds.py",
-    "scope": "总秒数为整数，一行输入",
-    "sample_input": "125\n",
-    "sample_output": "2 分 5 秒\n",
-    "description": "用整除和取余换算分和秒。",
-    "brief": {
-      "title": "秒数换算",
-      "goal": [
-        "输入总秒数，输出是几分几秒。写完用 59、60、61 各试一次。"
       ]
     }
   }

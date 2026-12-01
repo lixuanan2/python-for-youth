@@ -35,7 +35,7 @@
   {
     "id": "01",
     "role": "学生小改写",
-    "page": 10,
+    "page": 9,
     "starter": "starter/04_square.py",
     "solution": "solutions/04_square.py",
     "scope": "一行边长n为整数",
@@ -53,7 +53,7 @@
   {
     "id": "D",
     "role": "基础例题",
-    "page": 11,
+    "page": 10,
     "starter": "starter/05_seats.py",
     "solution": "solutions/05_seats.py",
     "scope": "无输入",
@@ -64,7 +64,7 @@
   {
     "id": "02",
     "role": "学生小改写",
-    "page": 12,
+    "page": 11,
     "starter": "starter/06_down_triangle.py",
     "solution": "solutions/06_down_triangle.py",
     "scope": "一行n为整数",
@@ -82,7 +82,7 @@
   {
     "id": "03",
     "role": "独立迁移",
-    "page": 17,
+    "page": 16,
     "starter": "starter/07_hollow.py",
     "solution": "solutions/07_hollow.py",
     "scope": "一行边长n为整数",

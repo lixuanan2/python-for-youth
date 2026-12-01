@@ -121,27 +121,6 @@
   </div>
 </section>
 
-<!-- predict: starting from 0 -->
-<section class="slide lay-predict" aria-label="猜一猜：从 0 开始" data-steps="3" data-at="3">
-  <h2 class="t">猜一猜：外层从 0 开始，会画成什么样？</h2>
-  <div class="editor"><div class="tab">zero.py</div>
-<pre class="code">for i in range(3):
-    for j in range(i):
-        print("*", end="")
-    print()</pre></div>
-  <div class="answer">
-    <div class="slip tilt step s2 short" style="width:600px"><small>屏幕上</small><pre style="line-height:1.25">（空行）
-*
-**</pre></div>
-  </div>
-  <div class="turns">
-      <p class="say only1">i 依次是 0、1、2。第一行要画几颗？</p>
-      <p class="say only2">第一行 i 是 0，range(0) 一遍也不转，一颗星也没画，只换了行，所以是一个空行。</p>
-      <p class="say step s3">画图前先想：第一行该画几个，外层从几开始。</p>
-    </div>
-  <div class="foot"></div>
-</section>
-
 <!-- your turn: square -->
 <section class="slide lay-try" aria-label="画正方形">
   <div class="band r"><b>动手<br>改一改</b><span>先输入 n，再把两个固定的数换掉。</span></div>
@@ -214,8 +193,8 @@ print(d["a"], len(d))</pre></div>
   <div class="quiz r d2" data-right="0">
     <button type="button" data-fb="答对了！a 出现两次，字典里有 a、b、c 三个键。"><i>1</i>2 3</button>
     <button type="button" data-fb="第二次碰到 a 时，从 1 加到 2。"><i>2</i>1 3</button>
-    <button type="button" data-fb=""abca" 有 4 个字，但 a 只算一个键。"><i>3</i>2 4</button>
-    <button type="button" data-fb="d["a"] 是 a 出现的次数，不是一共几个字。"><i>4</i>4 3</button>
+    <button type="button" data-fb="&quot;abca&quot; 有 4 个字，但 a 只算一个键。"><i>3</i>2 4</button>
+    <button type="button" data-fb="d[&quot;a&quot;] 是 a 出现的次数，不是一共几个字。"><i>4</i>4 3</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>

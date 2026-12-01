@@ -44,7 +44,7 @@
 14
 3.5</pre></div>
   </div>
-  <p class="say r d2">没有引号，Python 就先算出结果再显示。这和上一课的 print(1 + 1) 是一个道理。</p>
+  <p class="say r d2">没有引号，Python 就先算出结果再显示。这和第 1 课的 print(1 + 1) 是一个道理。</p>
   <a class="ide r d3">▶ 在 IDE 打开</a>
   <div class="foot"></div>
 </section>
@@ -166,22 +166,6 @@
   <div class="foot"></div>
 </section>
 
-<!-- quiz: order -->
-<section class="slide lay-ask" aria-label="小测：加不加括号">
-  <h2 class="t r">小测：这两行输出一样吗？</h2>
-  <div class="editor r d1"><div class="tab">两种写法</div>
-<pre class="code">print(2 * 3 + 4)
-print(2 * (3 + 4))</pre></div>
-  <div class="quiz r d2" data-right="2">
-    <button type="button" data-fb="第二行有括号，先算 3 + 4。"><i>1</i>一样，都是 10</button>
-    <button type="button" data-fb="第一行没有括号，先算 2 * 3。"><i>2</i>一样，都是 14</button>
-    <button type="button" data-fb="答对了！第一行先乘：6 + 4 是 10；第二行先算括号：2 * 7 是 14。"><i>3</i>不一样：10 和 14</button>
-    <button type="button" data-fb="反过来了。没括号的那行先乘再加。"><i>4</i>不一样：14 和 10</button>
-  </div>
-  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
-  <div class="foot"></div>
-</section>
-
 <!-- float input trace -->
 <section class="slide lay-walk wide" aria-label="算面积" data-steps="3" data-at="3" data-chapter="读小数">
   <h2 class="t">回到地毯：算出面积</h2>
@@ -207,7 +191,7 @@ print(2 * (3 + 4))</pre></div>
     <div class="r d1"><h3>只有整数</h3><pre><span class="out">int</span>(input())</pre><p class="say">人数、个数，用 int。</p></div>
     <div class="r d2"><h3>可能有小数</h3><pre><span class="out">float</span>(input())</pre><p class="say">长度、价格，用 float。</p></div>
   </div>
-  <p class="say r d3">int(input()) 读到 2.5 会报 ValueError，因为 2.5 不是整数的样子。<br>float(input()) 读到 4 没问题，会变成 4.0。</p>
+  <p class="say r d3">int(input()) 读到 2.5 会报错，因为 2.5 不是整数的样子。<br>float(input()) 读到 4 没问题，会变成 4.0。</p>
   <div class="foot"></div>
 </section>
 
@@ -300,18 +284,6 @@ print(a, a % b)</pre></div>
 </section>
 
 <!-- @answer 06 | 可能有小数，所以用 <code>float()</code> 读；公式照写，先乘 9 再除以 5，最后加 32。 -->
-
-<!-- optional challenge -->
-<section class="slide clay lay-notes challenge" aria-label="秒数换算">
-  <p class="kicker r"># 再挑战一题</p>
-  <h2 class="big r d1">秒数<br>换算</h2>
-  <p class="say r d2">输入总秒数，输出是几分几秒。写完用 59、60、61 各试一次。</p>
-  <div class="slip tilt2 r d3 short" style="width:600px"><small>输入一行</small><pre>125</pre><small>输出</small><pre>2 分 5 秒</pre></div>
-  <div class="go r d3"><a class="ide" data-code-file="starter/09_seconds.py">▶ 在 IDE 开始写</a></div>
-  <div class="foot"></div>
-</section>
-
-<!-- @answer 06b | <code>// 60</code> 得到几分，<code>% 60</code> 得到剩下几秒。 -->
 
 <!-- review -->
 <section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">

@@ -1037,7 +1037,7 @@ print(a, x)</pre><p class="res step s2" style="font-size:60px">[1, 2, 3] None</p
 <pre class="code"><span class="ln">a = [<span class="m">180</span>, <span class="m">215</span>, <span class="m">150</span>]</span></pre></div>
   <div class="quiz r d2" data-right="2">
     <button type="button" data-fb="in 只看有没有一模一样的数，不看大小，a 里没有 200。"><i>1</i>200 in a</button>
-    <button type="button" data-fb=""180" 是文字，列表里的 180 是整数，不一样。"><i>2</i>"180" in a</button>
+    <button type="button" data-fb="&quot;180&quot; 是文字，列表里的 180 是整数，不一样。"><i>2</i>"180" in a</button>
     <button type="button" data-fb="答对了！215 正好在列表里。"><i>3</i>215 in a</button>
     <button type="button" data-fb="150 在列表里，not in 是 False。"><i>4</i>150 not in a</button>
   </div>
@@ -1089,12 +1089,17 @@ print(a, x)</pre><p class="res step s2" style="font-size:60px">[1, 2, 3] None</p
 </section>
 
 <!-- bug hunt -->
-<section id="page-15" class="slide dark lay-ask" aria-label="找错：排完变成 None">
-  <h2 class="t r">找错：排好的列表怎么成了 None？</h2>
-  <div class="editor r d1" style="--fs:50px"><div class="tab">bug.py（只阅读）</div>
-<pre class="code pick" data-bug="2" data-yes="找到了！sort 直接把列表排好，但交回的是 None，又赋给了 dist，排好的列表就丢了。只写 dist.sort()，或者写 dist = sorted(dist)。" data-no="这一行没问题。输出 None，想一想是哪一行把 None 放进了 dist。"><span class="ln">dist = [<span class="m">180</span>, <span class="m">215</span>, <span class="m">150</span>]</span><span class="ln">dist = dist.<span class="f">sort</span>()</span><span class="ln"><span class="f">print</span>(dist)</span></pre></div>
-  <p class="say r d2">想输出排好的厘米数，屏幕上却是 None。<br>点你认为有问题的那一行。</p>
-  <p class="fb" data-empty="点代码里的一行"></p>
+<section id="page-15" class="slide dark lay-ask" aria-label="找错：哪一组会找错">
+  <h2 class="t r">找错：想找第二远，哪一组会找错？</h2>
+  <div class="editor r d1" style="width:860px;--fs:37px"><div class="tab">bug.py（只阅读）：先输入个数，再输入右边的数</div>
+<pre class="code pick" data-bug="5" data-yes="找到了！从小到大排，[1] 是第二近的。第二远是倒数第二个，写 [-2]。" data-no="这一行没问题。想一想：排好以后，最远的在哪一头？"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">dist = []</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n):</span><span class="ln">    dist.<span class="f">append</span>(<span class="f">int</span>(<span class="f">input</span>()))</span><span class="ln"><span class="f">print</span>(<span class="s">"第二远"</span>, <span class="f">sorted</span>(dist)[<span class="m">1</span>])</span></pre></div>
+  <div class="quiz r d2" data-right="2">
+    <button type="button" data-fb="3 个数排好，中间那个从哪头数都是第二，没找错。"><i>1</i>215、150、180</button>
+    <button type="button" data-fb="排好以后，中间两个都是 180，没找错。"><i>2</i>180、215、150、180</button>
+    <button type="button" data-fb="答对了！第二远是 200，程序却输出 180。再点出要改的那一行。"><i>3</i>180、215、150、200</button>
+    <button type="button" data-fb="排好是 180、180、215，中间的 180 就是第二远，没找错。"><i>4</i>180、215、180</button>
+  </div>
+  <p class="fb" data-empty="先选会找错的一组，再点要改的那一行"></p>
   <div class="foot"></div>
 </section>
 

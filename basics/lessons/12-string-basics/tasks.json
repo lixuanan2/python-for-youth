@@ -13,7 +13,7 @@
   {
     "id": "B",
     "role": "基础例题",
-    "page": 7,
+    "page": 6,
     "starter": "starter/02_ends.py",
     "solution": "solutions/02_ends.py",
     "scope": "一行文字，至少1个字",
@@ -24,7 +24,7 @@
   {
     "id": "C",
     "role": "语法小演示",
-    "page": 8,
+    "page": 7,
     "starter": "starter/03_slice.py",
     "solution": "solutions/03_slice.py",
     "scope": "无输入",
@@ -35,7 +35,7 @@
   {
     "id": "01",
     "role": "学生小改写",
-    "page": 11,
+    "page": 10,
     "starter": "starter/04_two_two.py",
     "solution": "solutions/04_two_two.py",
     "scope": "一行文字",
@@ -53,7 +53,7 @@
   {
     "id": "D",
     "role": "语法小演示",
-    "page": 12,
+    "page": 11,
     "starter": "starter/05_each.py",
     "solution": "solutions/05_each.py",
     "scope": "无输入",
@@ -64,7 +64,7 @@
   {
     "id": "E",
     "role": "基础例题",
-    "page": 13,
+    "page": 12,
     "starter": "starter/06_count_a.py",
     "solution": "solutions/06_count_a.py",
     "scope": "一行英文字母，区分大小写",
@@ -75,7 +75,7 @@
   {
     "id": "02",
     "role": "学生小改写",
-    "page": 14,
+    "page": 13,
     "starter": "starter/07_count_char.py",
     "solution": "solutions/07_count_char.py",
     "scope": "第一行一个字，可以是空格；第二行一句话；区分大小写",
@@ -93,7 +93,7 @@
   {
     "id": "03",
     "role": "独立迁移",
-    "page": 19,
+    "page": 18,
     "starter": "starter/08_reverse.py",
     "solution": "solutions/08_reverse.py",
     "scope": "一行文字，可以有空格",

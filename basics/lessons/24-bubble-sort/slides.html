@@ -166,12 +166,17 @@ print(f(3))</pre></div>
 </section>
 
 <!-- bug hunt -->
-<section class="slide dark lay-ask" aria-label="找错：少了一轮">
-  <h2 class="t r">找错：怎么没排好？</h2>
-  <div class="editor r d1"><div class="tab">bug.py（只阅读）</div>
-<pre class="code pick" data-bug="3" data-yes="找到了！4 个数要比 3 轮，range(n - 2) 只比了 2 轮，1 还没挪到最前面。改成 range(n - 1)。" data-no="这一行没问题。1 还差一格，想一想一共比了几轮。"><span class="ln">a = [<span class="m">5</span>, <span class="m">2</span>, <span class="m">4</span>, <span class="m">1</span>]</span><span class="ln">n = <span class="f">len</span>(a)</span><span class="ln"><span class="k">for</span> r <span class="k">in</span> <span class="f">range</span>(n - <span class="m">2</span>):</span><span class="ln">    <span class="k">for</span> j <span class="k">in</span> <span class="f">range</span>(n - <span class="m">1</span> - r):</span><span class="ln">        <span class="k">if</span> a[j] &gt; a[j + <span class="m">1</span>]:</span><span class="ln">            a[j], a[j + <span class="m">1</span>] = a[j + <span class="m">1</span>], a[j]</span><span class="ln"><span class="f">print</span>(a)</span></pre></div>
-  <p class="say r d2">想排成 [1, 2, 4, 5]，程序却输出 [2, 1, 4, 5]，也没有报错。<br>点你认为有问题的那一行。</p>
-  <p class="fb" data-empty="点代码里的一行"></p>
+<section class="slide dark lay-ask" aria-label="找错：哪一组没排好">
+  <h2 class="t r">找错：从小到大排，哪一组没排好？</h2>
+  <div class="editor r d1" style="width:940px"><div class="tab">bug.py（只阅读）：第 1 行换成右边的一组</div>
+<pre class="code pick" data-bug="3" data-yes="找到了！只比了 2 轮，4 个数要 3 轮。写成 range(n - 1)。" data-no="这一行没问题。想一想：一共比了几轮？"><span class="ln">a = [<span class="m">2</span>, <span class="m">1</span>, <span class="m">4</span>, <span class="m">3</span>]</span><span class="ln">n = <span class="f">len</span>(a)</span><span class="ln"><span class="k">for</span> r <span class="k">in</span> <span class="f">range</span>(n - <span class="m">2</span>):</span><span class="ln">    <span class="k">for</span> j <span class="k">in</span> <span class="f">range</span>(n - <span class="m">1</span> - r):</span><span class="ln">        <span class="k">if</span> a[j] &gt; a[j + <span class="m">1</span>]:</span><span class="ln">            a[j], a[j + <span class="m">1</span>] = a[j + <span class="m">1</span>], a[j]</span><span class="ln"><span class="f">print</span>(a)</span></pre></div>
+  <div class="quiz r d2" data-right="3">
+    <button type="button" data-fb="一轮就排好了。"><i>1</i>[2, 1, 4, 3]</button>
+    <button type="button" data-fb="第一轮 4 到最后，第二轮 3 也到位，排好了。"><i>2</i>[1, 4, 3, 2]</button>
+    <button type="button" data-fb="4 一轮就冒到最后，排好了。"><i>3</i>[4, 1, 2, 3]</button>
+    <button type="button" data-fb="答对了！1 每轮只往前挪一格，两轮到不了最前面。再点出要改的那一行。"><i>4</i>[2, 3, 4, 1]</button>
+  </div>
+  <p class="fb" data-empty="先选没排好的一组，再点要改的那一行"></p>
   <div class="foot"></div>
 </section>
 

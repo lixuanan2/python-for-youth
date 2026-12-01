@@ -57,21 +57,22 @@ up(3)</pre></div>
 </section>
 
 <!-- quiz: countdown(0) -->
-<section class="slide lay-ask" aria-label="小测：countdown(0) 输出什么">
-  <h2 class="t r">小测：改成 countdown(0)，输出什么？</h2>
-  <div class="editor r d2" style="width:1000px;--fs:42px"><div class="tab">countdown.py</div>
-<pre class="code" data-mod="7:原来是 countdown(3)">def countdown(n):
+<section class="slide lay-ask" aria-label="小测：调用后面再输出">
+  <h2 class="t r">小测：加上第 7 行，依次输出什么？</h2>
+  <div class="editor r d1" style="width:1000px;--fs:42px"><div class="tab">countdown.py</div>
+<pre class="code" data-mod="7:新加的一行">def countdown(n):
     if n == 0:
         print("发射！")
     else:
         print(n)
         countdown(n - 1)
-countdown(0)</pre></div>
-  <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！一进去 n == 0 就成立，直接输出“发射！”，不再调用自己。"><i>1</i>发射！</button>
-    <button type="button" data-fb="print(n) 在 else 里。n == 0 时走的是 if，不输出 0。"><i>2</i>先 0，再 发射！</button>
-    <button type="button" data-fb="n == 0 成立，会运行 if 下面的 print。"><i>3</i>什么也不输出</button>
-    <button type="button" data-fb="0 正好是出口，一次就停，不会报错。"><i>4</i>报错</button>
+        print(n)
+countdown(2)</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！里面的做完，才轮到第 7 行，所以先回到 1，再回到 2。"><i>1</i>2 1 发射！ 1 2</button>
+    <button type="button" data-fb="最里面的先做完，1 比 2 先轮到第 7 行。"><i>2</i>2 1 发射！ 2 1</button>
+    <button type="button" data-fb="第 7 行在调用后面，要等里面的都做完。"><i>3</i>2 2 1 1 发射！</button>
+    <button type="button" data-fb="做完里面的，还要回来运行第 7 行。"><i>4</i>2 1 发射！</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>
@@ -152,10 +153,10 @@ except ValueError:
     print("出错")
 print("完")</pre></div>
   <div class="quiz r d2" data-right="0">
-    <button type="button" data-fb="答对了！第 3 行出错，跳到 except，第 4 行没运行；最后一行不在 try 里，照常输出。"><i>1</i>出错，再 完</button>
+    <button type="button" data-fb="答对了！第 3 行出错，跳到 except，第 4 行没运行；最后一行照常输出。"><i>1</i>出错，再 完</button>
     <button type="button" data-fb="前面没有 print(x)，x 只是存起来了。"><i>2</i>7，出错，完</button>
     <button type="button" data-fb="出错被接住了，会运行 except 下面的那句。"><i>3</i>只有 完</button>
-    <button type="button" data-fb=""七" 是汉字，int() 转换不了。"><i>4</i>14，完</button>
+    <button type="button" data-fb="&quot;七&quot; 是汉字，int() 转换不了。"><i>4</i>14，完</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>

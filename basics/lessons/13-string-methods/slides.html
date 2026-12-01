@@ -85,22 +85,6 @@ print("[" + name + "]")</pre></div>
   <div class="foot"></div>
 </section>
 
-<!-- quiz -->
-<section class="slide lay-ask top" aria-label="小测：两种写法比一比">
-  <h2 class="t r">小测：两行输出一样吗？</h2>
-  <div class="editor r d1"><div class="tab">two.py</div>
-<pre class="code">print("a-b-c".replace("-", ""))
-print("".join("a-b-c".split("-")))</pre></div>
-  <div class="quiz r d2" data-right="0">
-    <button type="button" data-fb="答对了！第二行先切出 ['a', 'b', 'c']，再用空字符串连起来，也就是去掉了 -。"><i>1</i>一样，都是 abc</button>
-    <button type="button" data-fb="连接符是 ""，什么也没有，不是空格。"><i>2</i>不一样，第二行是 a b c</button>
-    <button type="button" data-fb="join 拼出来的是字符串，不是列表。"><i>3</i>不一样，第二行是一个列表</button>
-    <button type="button" data-fb="切出来的都是字符串，join 能拼。"><i>4</i>第二行会报错</button>
-  </div>
-  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
-  <div class="foot"></div>
-</section>
-
 <!-- split -->
 <section class="slide lay-walk" aria-label="split 切开" data-steps="2" data-at="2" data-chapter="切分">
   <h2 class="t">split：切成列表</h2>
@@ -145,6 +129,22 @@ print("".join("a-b-c".split("-")))</pre></div>
     <div class="box step longer" style="display:block"><i style="display:block">"-"</i><b style="display:block">red-green-blue</b></div>
     <div class="box out step s2 longer" style="display:block"><i style="display:block">" "</i><b style="display:block">red green blue</b></div>
   </div>
+</section>
+
+<!-- quiz -->
+<section class="slide lay-ask top" aria-label="小测：两种写法比一比">
+  <h2 class="t r">小测：两行输出一样吗？</h2>
+  <div class="editor r d1"><div class="tab">two.py</div>
+<pre class="code">print("a-b-c".replace("-", ""))
+print("".join("a-b-c".split("-")))</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！第二行先切出 ['a', 'b', 'c']，再用空字符串连起来，也就是去掉了 -。"><i>1</i>一样，都是 abc</button>
+    <button type="button" data-fb="连接符是 &quot;&quot;，什么也没有，不是空格。"><i>2</i>不一样，第二行是 a b c</button>
+    <button type="button" data-fb="join 拼出来的是字符串，不是列表。"><i>3</i>不一样，第二行是一个列表</button>
+    <button type="button" data-fb="切出来的都是字符串，join 能拼。"><i>4</i>第二行会报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
 </section>
 
 <!-- worked example: clean names -->
@@ -219,12 +219,17 @@ print(s[1:3] + s[-1])</pre></div>
 </section>
 
 <!-- bug hunt -->
-<section class="slide dark lay-ask" aria-label="找错：小红一个也没数到">
-  <h2 class="t r">找错：明明有两个小红，怎么数出 0？</h2>
-  <div class="editor r d1"><div class="tab">bug.py（只阅读）</div>
-<pre class="code pick" data-bug="4" data-yes="找到了！逗号后面的空格跟着切进来了，&quot; 小红&quot; 和 &quot;小红&quot; 不一样。写 name.strip() == &quot;小红&quot; 就对了。" data-no="这一行没问题。想一想：切出来的每一段，两头带着什么？"><span class="ln">line = <span class="f">input</span>()</span><span class="ln">count = <span class="m">0</span></span><span class="ln"><span class="k">for</span> name <span class="k">in</span> line.<span class="f">split</span>(<span class="s">","</span>):</span><span class="ln">    <span class="k">if</span> name == <span class="s">"小红"</span>:</span><span class="ln">        count += <span class="m">1</span></span><span class="ln"><span class="f">print</span>(count)</span></pre></div>
-  <p class="say r d2">输入“小明, 小红, 小红”，应该输出 2，程序却输出 0。<br>点你认为有问题的那一行。</p>
-  <p class="fb" data-empty="点代码里的一行"></p>
+<section class="slide dark lay-ask" aria-label="找错：输入哪个会数错">
+  <h2 class="t r">找错：数有几个小红，输入哪个会数错？</h2>
+  <div class="editor r d1" style="width:860px"><div class="tab">bug.py（只阅读）</div>
+<pre class="code pick" data-bug="4" data-yes="找到了！两头的空格也算字。先去掉空格再比，写 name.strip()。" data-no="这一行没问题。想一想：切出来的每一段，两头带着什么？"><span class="ln">line = <span class="f">input</span>()</span><span class="ln">count = <span class="m">0</span></span><span class="ln"><span class="k">for</span> name <span class="k">in</span> line.<span class="f">split</span>(<span class="s">","</span>):</span><span class="ln">    <span class="k">if</span> name == <span class="s">"小红"</span>:</span><span class="ln">        count += <span class="m">1</span></span><span class="ln"><span class="f">print</span>(count)</span></pre></div>
+  <div class="quiz r d2" data-right="2">
+    <button type="button" data-fb="一个空格也没有，数出 2，没数错。"><i>1</i>小红,小明,小红</button>
+    <button type="button" data-fb="空格在小明前面，小红没带空格，数出 1，没数错。"><i>2</i>小红, 小明</button>
+    <button type="button" data-fb="答对了！空格跟着小红切下来了，该数出 1，程序却输出 0。再点出要改的那一行。"><i>3</i>小明, 小红</button>
+    <button type="button" data-fb="空格跟着小明，小红没带空格，数出 1，没数错。"><i>4</i>小明 ,小红</button>
+  </div>
+  <p class="fb" data-empty="先选会数错的一个，再点要改的那一行"></p>
   <div class="foot"></div>
 </section>
 

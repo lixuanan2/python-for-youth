@@ -96,22 +96,6 @@ print(best)</pre></div>
   <div class="foot"></div>
 </section>
 
-<!-- live comparison: swap or not -->
-<section class="slide lay-walk narrow" aria-label="换不换">
-  <h2 class="t">换不换？改个数试试</h2>
-  <div class="editor"><div class="tab">swap.py</div>
-<pre class="code"><span class="ln">best = <input class="slot" data-var="best" value="80" inputmode="numeric" autocomplete="off" aria-label="台上的数"></span><span class="ln">x = <input class="slot" data-var="x" value="95" inputmode="numeric" autocomplete="off" aria-label="新来的数"></span><span class="ln"><span class="f">print</span>(x &gt; best)</span></pre></div>
-  <p class="say">True 就换 x 上台，False 就不换。</p>
-  <a class="ide">▶ 带这两个数进 IDE</a>
-  <div class="right">
-    <div class="live-out">
-    <div><i>第 3 行：x 比台上的大吗</i><b data-eval="x &gt; best">True</b></div>
-  </div>
-    <p class="say" style="font-size:38px">先猜再改：两个数一样大，换不换？</p>
-  </div>
-  <div class="foot"></div>
-</section>
-
 <!-- your turn: lowest -->
 <section class="slide lay-try" aria-label="改成最便宜" data-chapter="最小值">
   <div class="band r"><b>动手<br>改一改</b><span>改一个符号，再给变量起个好懂的名字。</span></div>
@@ -231,12 +215,17 @@ print(count)</pre></div>
 </section>
 
 <!-- bug hunt -->
-<section class="slide dark lay-ask" aria-label="找错：一样贵算错了">
-  <h2 class="t r">找错：一样贵，怎么算成了台灯？</h2>
-  <div class="editor r d1"><div class="tab">bug.py（只阅读）</div>
-<pre class="code pick" data-bug="7" data-yes="找到了！&gt;= 一样大也换，后输入的台灯留在台上。写成 &gt;，一样贵就不换，先输入的书包留下。" data-no="这一行没问题。想一想：一样贵的时候，哪一行让台上换了？"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">winner = <span class="f">input</span>()</span><span class="ln">best = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n - <span class="m">1</span>):</span><span class="ln">    name = <span class="f">input</span>()</span><span class="ln">    price = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">    <span class="k">if</span> price &gt;= best:</span><span class="ln">        best = price</span><span class="ln">        winner = name</span><span class="ln"><span class="f">print</span>(winner, best)</span></pre></div>
-  <p class="say r d2">规定一样贵时算先输入的。依次输入 3、书包、95、台灯、95、水杯、70，<br>程序却输出台灯 95。点你认为有问题的那一行。</p>
-  <p class="fb" data-empty="点代码里的一行"></p>
+<section class="slide dark lay-ask" aria-label="找错：哪一组会算错">
+  <h2 class="t r">找错：一样贵算先输入的，哪一组会算错？</h2>
+  <div class="editor r d1" style="width:860px"><div class="tab">bug.py（只阅读）：书包、台灯、水杯，价格在右边</div>
+<pre class="code pick" data-bug="7" data-yes="找到了！&gt;= 一样大也换，后输入的水杯留在台上。写成 &gt;，书包就不会被换下。" data-no="这一行没问题。想一想：一样贵的时候，哪一行让台上换了？"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">winner = <span class="f">input</span>()</span><span class="ln">best = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n - <span class="m">1</span>):</span><span class="ln">    name = <span class="f">input</span>()</span><span class="ln">    price = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">    <span class="k">if</span> price &gt;= best:</span><span class="ln">        best = price</span><span class="ln">        winner = name</span><span class="ln"><span class="f">print</span>(winner, best)</span></pre></div>
+  <div class="quiz r d2" data-right="2">
+    <button type="button" data-fb="没有一样贵的。最贵的是台灯，输出台灯 95，没算错。"><i>1</i>80、95、70</button>
+    <button type="button" data-fb="书包和台灯一样贵，可最贵的是水杯，输出水杯 95，没算错。"><i>2</i>70、70、95</button>
+    <button type="button" data-fb="答对了！书包和水杯都最贵，程序却输出后输入的水杯。再点出要改的那一行。"><i>3</i>95、70、95</button>
+    <button type="button" data-fb="台灯和水杯一样贵，可都没有书包贵，输出书包 95，没算错。"><i>4</i>95、80、80</button>
+  </div>
+  <p class="fb" data-empty="先选会算错的一组，再点要改的那一行"></p>
   <div class="foot"></div>
 </section>
 

@@ -13,7 +13,7 @@
   {
     "id": "B",
     "role": "基础例题",
-    "page": 8,
+    "page": 7,
     "starter": "starter/02_cage.py",
     "solution": "solutions/02_cage.py",
     "scope": "第一行头数、第二行脚数，都是整数",
@@ -24,7 +24,7 @@
   {
     "id": "01",
     "role": "学生小改写",
-    "page": 10,
+    "page": 9,
     "starter": "starter/03_cage_none.py",
     "solution": "solutions/03_cage_none.py",
     "scope": "第一行头数、第二行脚数，都是整数",
@@ -45,7 +45,7 @@
   {
     "id": "02",
     "role": "独立迁移",
-    "page": 14,
+    "page": 13,
     "starter": "starter/04_hundred.py",
     "solution": "solutions/04_hundred.py",
     "scope": "一行，n为整数",

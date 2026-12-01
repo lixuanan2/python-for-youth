@@ -43,9 +43,9 @@
   <div class="editor"><div class="tab">math_tools.py</div>
 <pre class="code" data-file="solutions/02_math.py" data-light="1-2:1 3:2 4:3"></pre></div>
   <div class="turns">
-      <p class="say only1">import 的意思是“导入”。math 是一盒数学工具，导入以后用“math.名字”。sqrt 开平方：4 × 4 = 16。</p>
+      <p class="say only1">import 的意思是“导入”。math 是一盒数学工具，导入以后用“math.名字”。sqrt 开平方：4 × 4 = 16。它的结果总是小数，和 / 一样；想要整数，就用 int() 包一下。</p>
       <p class="say only2">floor 是“地板”，向下取整：4.6 变成 4。</p>
-      <p class="say only3">ceil 是“天花板”，向上取整：4.6 变成 5。</p>
+      <p class="say only3">ceil 是“天花板”，向上取整：4.6 变成 5。import math 写在第一行，后面整个程序都能用。</p>
     </div>
   <a class="ide step s3">▶ 在 IDE 打开</a>
   <div class="right">
@@ -53,25 +53,6 @@
     <div class="box step s2"><i>floor</i><b>4</b></div>
     <div class="box out step s3"><i>ceil</i><b>5</b></div>
   </div>
-</section>
-
-<!-- predict: sqrt gives a float -->
-<section class="slide dark lay-predict" aria-label="猜一猜：sqrt 的结果" data-steps="3" data-at="3">
-  <h2 class="t">猜一猜：输出 4 还是 4.0？</h2>
-  <div class="editor"><div class="tab">guess.py</div>
-<pre class="code">import math
-print(math.sqrt(16))</pre></div>
-  <div class="answer turns">
-    <p class="qmark only1">?</p>
-    <p class="step s2 text-huge soft">4.0</p>
-  </div>
-  <div class="turns">
-      <p class="say only1">先在纸上写下你的答案。</p>
-      <p class="say only2">是 4.0。sqrt 的结果总是小数，哪怕刚好开得尽，和 / 一样。</p>
-      <p class="say step s3">想要整数，就用 int() 包一下。</p>
-    </div>
-  <a class="ide step s3">▶ 在 IDE 验证</a>
-  <div class="foot"></div>
 </section>
 
 <!-- predict: negative numbers -->
@@ -103,22 +84,6 @@ print(n // 2 + 1)</pre></div>
     <button type="button" data-fb="n 是 0 时一个得 0，一个得 1，正好不一样。"><i>4</i>只有 n 是 0 时一样</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
-  <div class="foot"></div>
-</section>
-
-<!-- forgot import -->
-<section class="slide dark lay-predict" aria-label="忘了 import" data-steps="2" data-at="2">
-  <h2 class="t r">忘了 import 会怎样？</h2>
-  <div class="editor r d1"><div class="tab">no_import.py（只阅读）</div>
-<pre class="code">print(math.sqrt(16))</pre></div>
-  <div class="answer">
-    <div class="slip tilt r d2"><small>屏幕上</small><pre style="white-space:pre-wrap">红字报错
-程序停下</pre></div>
-  </div>
-  <div class="turns r d3">
-    <p class="say only1">程序不认识 math，报错停下。工具盒要先借来，才能用里面的工具。</p>
-    <p class="say step s2">import math 写在程序第一行，后面整个程序都能用。abs 不用 import，它是 Python 自带的。</p>
-  </div>
   <div class="foot"></div>
 </section>
 

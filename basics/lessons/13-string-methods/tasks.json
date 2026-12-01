@@ -24,7 +24,7 @@
   {
     "id": "C",
     "role": "语法小演示",
-    "page": 8,
+    "page": 7,
     "starter": "starter/03_split.py",
     "solution": "solutions/03_split.py",
     "scope": "无输入",
@@ -35,7 +35,7 @@
   {
     "id": "D",
     "role": "语法小演示",
-    "page": 10,
+    "page": 9,
     "starter": "starter/04_join.py",
     "solution": "solutions/04_join.py",
     "scope": "无输入",

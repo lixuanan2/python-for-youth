@@ -24,7 +24,7 @@
   {
     "id": "C",
     "role": "基础例题",
-    "page": 9,
+    "page": 7,
     "starter": "starter/03_boxes.py",
     "solution": "solutions/03_boxes.py",
     "scope": "分两行输入：东西个数n为整数，每箱装k个，k至少为1",
@@ -35,7 +35,7 @@
   {
     "id": "01",
     "role": "学生小改写",
-    "page": 11,
+    "page": 9,
     "starter": "starter/04_full_boxes.py",
     "solution": "solutions/04_full_boxes.py",
     "scope": "分两行输入：东西个数n为整数，每箱装k个，k至少为1",
@@ -53,7 +53,7 @@
   {
     "id": "D",
     "role": "语法小演示",
-    "page": 13,
+    "page": 11,
     "starter": "starter/05_side.py",
     "solution": "solutions/05_side.py",
     "scope": "无输入",
@@ -64,7 +64,7 @@
   {
     "id": "02",
     "role": "独立迁移",
-    "page": 17,
+    "page": 15,
     "starter": "starter/06_big_square.py",
     "solution": "solutions/06_big_square.py",
     "scope": "一行方块数n，不是负数",

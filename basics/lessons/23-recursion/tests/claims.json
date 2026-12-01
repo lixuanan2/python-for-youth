@@ -15,11 +15,6 @@
     "stdout": ""
   },
   {
-    "page": 5,
-    "code": "def countdown(n):\n    if n == 0:\n        print(\"发射！\")\n    else:\n        print(n)\n        countdown(n - 1)\ncountdown(0)\n",
-    "stdout": "发射！\n"
-  },
-  {
     "page": 6,
     "code": "def countdown(n):\n    print(n)\n    countdown(n - 1)\ncountdown(3)\n",
     "error": "RecursionError"
@@ -93,5 +88,10 @@
     "page": 16,
     "code": "def total(n):\n    if n == 0:\n        return 0\n    return n + total(n - 1)\nprint(total(4))\ndef power(n):\n    if n == 0:\n        return 1\n    return 2 * power(n - 1)\nprint(power(5))",
     "stdout": "10\n32\n"
+  },
+  {
+    "page": 5,
+    "code": "def countdown(n):\n    if n == 0:\n        print(\"发射！\")\n    else:\n        print(n)\n        countdown(n - 1)\n        print(n)\ncountdown(2)",
+    "stdout": "2\n1\n发射！\n1\n2\n"
   }
 ]

@@ -26,11 +26,6 @@
     "stdout": "[[1, 2, 3], [4, 0, 6]]\n"
   },
   {
-    "page": 14,
-    "code": "grid = [[1, 2, 3], [4, 5, 6]]\nfor i in range(2):\n    for j in range(3):\n        print(grid[j][i])",
-    "error": "IndexError: list index out of range"
-  },
-  {
     "page": 6,
     "code": "grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nprint(grid[1][2], grid[2][1])",
     "stdout": "6 8\n"
@@ -69,5 +64,30 @@
     "page": 18,
     "code": "table = [[90, 80, 70], [60, 85, 95]]\nfor i in range(2):\n    total = 0\n    for j in range(3):\n        total += table[i][j]\n    print(total)",
     "stdout": "240\n240\n"
+  },
+  {
+    "page": 14,
+    "code": "grid = [[5]]\ntotal = 0\nfor i in range(len(grid)):\n    for j in range(len(grid[0])):\n        total += grid[j][i]\nprint(total)",
+    "stdout": "5\n"
+  },
+  {
+    "page": 14,
+    "code": "grid = [[1, 2], [3, 4]]\ntotal = 0\nfor i in range(len(grid)):\n    for j in range(len(grid[0])):\n        total += grid[j][i]\nprint(total)",
+    "stdout": "10\n"
+  },
+  {
+    "page": 14,
+    "code": "grid = [[1, 2, 3], [4, 5, 6]]\ntotal = 0\nfor i in range(len(grid)):\n    for j in range(len(grid[0])):\n        total += grid[j][i]\nprint(total)",
+    "error": "IndexError"
+  },
+  {
+    "page": 14,
+    "code": "grid = [[1, 2, 3], [4, 5, 6]]\ntotal = 0\nfor i in range(len(grid)):\n    for j in range(len(grid[0])):\n        total += grid[i][j]\nprint(total)",
+    "stdout": "21\n"
+  },
+  {
+    "page": 14,
+    "code": "grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\ntotal = 0\nfor i in range(len(grid)):\n    for j in range(len(grid[0])):\n        total += grid[j][i]\nprint(total)",
+    "stdout": "45\n"
   }
 ]

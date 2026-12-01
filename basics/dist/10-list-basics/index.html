@@ -922,26 +922,14 @@ dialog p{color:var(--muted);font-size:15px}
   </div>
   <div class="turns">
     <p class="say only1">先在纸上写下你的答案。</p>
-    <p class="say step s2">不是 18，是 25。下标从 0 开始数：[0] 是第一个，[1] 是第二个。<br>所以第 k 个的下标是 k - 1。</p>
+    <p class="say step s2">不是 18，是 25。下标从 0 开始数：[0] 是第一个，[1] 是第二个。<br>所以第 k 个的下标是 k - 1，总比第几个少 1。</p>
   </div>
   <a class="ide step s2">▶ 在 IDE 验证</a>
   <div class="foot"></div>
 </section>
 
-<!-- index table -->
-<section id="page-5" class="slide lay-columns" aria-label="第几个和下标">
-  <h2 class="t r">第几个，下标是几？</h2>
-  <div class="ledger">
-    <div class="r d1" style="grid-template-columns:400px 400px 1fr"><code class="plain" style="font-family:var(--code);color:var(--ink);text-decoration:none">第 1 个</code><b>[0]</b><span>18</span></div>
-    <div class="r d2" style="grid-template-columns:400px 400px 1fr"><code class="plain" style="font-family:var(--code);color:var(--ink);text-decoration:none">第 2 个</code><b>[1]</b><span>25</span></div>
-    <div class="r d3" style="grid-template-columns:400px 400px 1fr"><code class="plain" style="font-family:var(--code);color:var(--ink);text-decoration:none">第 3 个</code><b>[2]</b><span>21</span></div>
-  </div>
-  <p class="say r d3">像楼层一样，有的楼从 0 层开始算。下标总比“第几个”少 1。</p>
-  <div class="foot"></div>
-</section>
-
 <!-- quiz -->
-<section id="page-6" class="slide lay-ask top" aria-label="小测：哪个取不到小刚">
+<section id="page-5" class="slide lay-ask top" aria-label="小测：哪个取不到小刚">
   <h2 class="t r">小测：哪一个取不到小刚？</h2>
   <div class="editor r d1" style="--fs:48px"><div class="tab">names.py</div>
 <pre class="code"><span class="ln">names = [<span class="s">"小明"</span>, <span class="s">"小红"</span>, <span class="s">"小刚"</span>, <span class="s">"小丽"</span>]</span></pre></div>
@@ -956,7 +944,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- index out of range -->
-<section id="page-7" class="slide dark lay-predict" aria-label="下标写大了">
+<section id="page-6" class="slide dark lay-predict" aria-label="下标写大了">
   <h2 class="t r">下标写大了会怎样？</h2>
   <div class="editor r d1" style="--fs:58px"><div class="tab">too_far.py（只阅读）</div>
 <pre class="code"><span class="ln">temps = [<span class="m">18</span>, <span class="m">25</span>, <span class="m">21</span>]</span><span class="ln"><span class="f">print</span>(temps[<span class="m">3</span>])</span></pre></div>
@@ -969,7 +957,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- negative index -->
-<section id="page-8" class="slide lay-walk" aria-label="倒着数" data-steps="3" data-at="3">
+<section id="page-7" class="slide lay-walk" aria-label="倒着数" data-steps="3" data-at="3">
   <h2 class="t">倒着数：-1 是最后一个</h2>
   <div class="editor" style="--fs:52px"><div class="tab">ends.py</div>
 <pre class="code"><span class="ln">temps = [<span class="m">18</span>, <span class="m">25</span>, <span class="m">21</span>]</span><span class="ln l1"><span class="f">print</span>(temps[-<span class="m">1</span>])</span><span class="ln l2"><span class="f">print</span>(temps[-<span class="m">2</span>])</span><span class="ln l3"><span class="f">print</span>(<span class="f">len</span>(temps))</span></pre></div>
@@ -987,7 +975,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- quiz: last index -->
-<section id="page-9" class="slide lay-ask" aria-label="小测：两种写法比一比">
+<section id="page-8" class="slide lay-ask" aria-label="小测：两种写法比一比">
   <h2 class="t r">小测：a[len(a) - 1] 和 a[-1] 一样吗？</h2>
   <div class="quiz r d1" data-right="0">
     <button type="button" data-fb="答对了！len(a) - 1 是正着数最后一个的下标，-1 是倒着数第一个，指的是同一个盒子。"><i>1</i>一样，都是最后一个</button>
@@ -1000,7 +988,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- change one -->
-<section id="page-10" class="slide lay-walk" aria-label="改一个盒子" data-steps="2" data-at="2" data-chapter="改和加">
+<section id="page-9" class="slide lay-walk" aria-label="改一个盒子" data-steps="2" data-at="2" data-chapter="改和加">
   <h2 class="t">改一个盒子里的数</h2>
   <div class="editor" style="--fs:52px"><div class="tab">change.py</div>
 <pre class="code" data-file="solutions/02_change.py"><span class="ln">temps = [<span class="m">18</span>, <span class="m">25</span>, <span class="m">21</span>]</span><span class="ln l1">temps[<span class="m">1</span>] = <span class="m">30</span></span><span class="ln l2"><span class="f">print</span>(temps)</span></pre></div>
@@ -1016,7 +1004,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- append -->
-<section id="page-11" class="slide lay-walk" aria-label="往后加一个" data-steps="3" data-at="3">
+<section id="page-10" class="slide lay-walk" aria-label="往后加一个" data-steps="3" data-at="3">
   <h2 class="t">append：往后面加一个</h2>
   <div class="editor" style="--fs:48px"><div class="tab">append.py</div>
 <pre class="code" data-file="solutions/03_append.py"><span class="ln l1">temps = []</span><span class="ln l2">temps.<span class="f">append</span>(<span class="m">18</span>)</span><span class="ln l3">temps.<span class="f">append</span>(<span class="m">25</span>)</span><span class="ln"><span class="f">print</span>(temps)</span><span class="ln"><span class="f">print</span>(<span class="f">len</span>(temps))</span></pre></div>
@@ -1034,7 +1022,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- worked example: store then pick -->
-<section id="page-12" class="slide lay-walk" aria-label="例题：第 k 天" data-steps="4" data-at="4">
+<section id="page-11" class="slide lay-walk" aria-label="例题：第 k 天" data-steps="4" data-at="4">
   <h2 class="t">例题：第 k 天多少度</h2>
   <div class="editor" style="--fs:40px"><div class="tab">kth.py</div>
 <pre class="code" data-stdin="3&#10;18&#10;25&#10;21&#10;2&#10;" data-file="solutions/04_kth.py"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln l1">temps = []</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n):</span><span class="ln l2">    temps.<span class="f">append</span>(<span class="f">int</span>(<span class="f">input</span>()))</span><span class="ln l3">k = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln l4"><span class="f">print</span>(temps[k - <span class="m">1</span>])</span></pre></div>
@@ -1054,7 +1042,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- predict: empty list inside the loop -->
-<section id="page-13" class="slide lay-predict" aria-label="猜一猜：放进循环" data-steps="2" data-at="2">
+<section id="page-12" class="slide lay-predict" aria-label="猜一猜：放进循环" data-steps="2" data-at="2">
   <h2 class="t">猜一猜：把 temps = [] 放进循环会怎样？</h2>
   <div class="editor" style="--fs:46px"><div class="tab">inside.py（只阅读）</div>
 <pre class="code"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n):</span><span class="ln">    temps = []</span><span class="ln">    temps.<span class="f">append</span>(<span class="f">int</span>(<span class="f">input</span>()))</span><span class="ln"><span class="f">print</span>(temps)</span></pre></div>
@@ -1067,7 +1055,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- your turn: bonus -->
-<section id="page-14" class="slide lay-try" aria-label="第 k 天加 5 度">
+<section id="page-13" class="slide lay-try" aria-label="第 k 天加 5 度">
   <div class="band r"><b>动手<br>改一改</b><span>取出来、加上、放回去，最后输出整个列表。</span></div>
   <div class="turn">
     <h2 class="r d1">第 k 天少记了 5 度</h2>
@@ -1078,7 +1066,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- quiz: len after append -->
-<section id="page-15" class="slide lay-ask" aria-label="小测：-1 跟着变">
+<section id="page-14" class="slide lay-ask" aria-label="小测：-1 跟着变">
   <h2 class="t r">小测：最后输出什么？</h2>
   <div class="editor r d1" style="--fs:48px"><div class="tab">append.py</div>
 <pre class="code"><span class="ln">a = [<span class="m">3</span>]</span><span class="ln">a.<span class="f">append</span>(a[<span class="m">0</span>] + <span class="m">1</span>)</span><span class="ln">a.<span class="f">append</span>(a[-<span class="m">1</span>] + <span class="m">1</span>)</span><span class="ln"><span class="f">print</span>(a)</span></pre></div>
@@ -1093,7 +1081,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- errors -->
-<section id="page-16" class="slide lay-ask" aria-label="回顾：换了几次">
+<section id="page-15" class="slide lay-ask" aria-label="回顾：换了几次">
   <h2 class="t r">回顾第 9 课：输出哪几个数？</h2>
   <div class="editor r d1" style="--fs:48px"><div class="tab">review.py</div>
 <pre class="code"><span class="ln">low = <span class="m">9</span></span><span class="ln"><span class="k">for</span> x <span class="k">in</span> [<span class="m">4</span>, <span class="m">7</span>, <span class="m">2</span>, <span class="m">8</span>]:</span><span class="ln">    <span class="k">if</span> x &lt; low:</span><span class="ln">        low = x</span><span class="ln">        <span class="f">print</span>(x)</span></pre></div>
@@ -1107,7 +1095,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<section id="page-17" class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
+<section id="page-16" class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
   <h2 class="t r">这节课常见的三种错误</h2>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:520px;--mid:560px">
@@ -1120,7 +1108,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- bug hunt -->
-<section id="page-18" class="slide dark lay-ask" aria-label="找错：拿到了后一天">
+<section id="page-17" class="slide dark lay-ask" aria-label="找错：拿到了后一天">
   <h2 class="t r">找错：想要第 1 天，怎么给了第 2 天？</h2>
   <div class="editor r d1" style="--fs:49px"><div class="tab">bug.py（只阅读）</div>
 <pre class="code pick" data-bug="6" data-yes="找到了！第 k 天的下标是 k - 1，写成 [k] 就拿了后一个盒子。改成 temps[k - 1]。" data-no="这一行没问题。想一想：第 1 天在哪个盒子里？"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">temps = []</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n):</span><span class="ln">    temps.<span class="f">append</span>(<span class="f">int</span>(<span class="f">input</span>()))</span><span class="ln">k = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln"><span class="f">print</span>(temps[k])</span></pre></div>
@@ -1130,7 +1118,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- challenge -->
-<section id="page-19" class="slide clay lay-notes challenge" aria-label="从两头数" data-chapter="挑战">
+<section id="page-18" class="slide clay lay-notes challenge" aria-label="从两头数" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">从两头数</h2>
   <p class="say r d2">第一行输入个数 n，接下来 n 行，每行一个整数，最后一行输入 k，k 在 1 到 n 之间。<br>输出从前往后数第 k 个和<b>从后往前数第 k 个</b>，中间空一格。</p>
@@ -1146,7 +1134,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- hints -->
-<section id="page-20" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+<section id="page-19" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
   <h2 class="t">卡住了？一次看一条提示</h2>
   <div class="hints">
     <p class="step"><i>提示 1</i><span>先把 n 个数存进列表，就像例题那样。</span></p>
@@ -1156,7 +1144,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<section id="page-21" class="slide dark" aria-label="参考答案：从两头数" data-answer="02" data-steps="2" data-at="2">
+<section id="page-20" class="slide dark" aria-label="参考答案：从两头数" data-answer="02" data-steps="2" data-at="2">
   <h2 class="t">参考答案：从两头数</h2>
   <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
   <div class="editor step s2" style="left:96px;top:200px;width:1180px;--fs:44px"><div class="tab">two_ends.py</div>
@@ -1167,7 +1155,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- review -->
-<section id="page-22" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+<section id="page-21" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
     <p><i>Q1</i><span>例题为什么要先把气温都存进列表，不边读边输出？<em class="step s2">　最后才读到 k，前面的数得先留着，才知道要哪一个。</em></span></p>
@@ -1179,7 +1167,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- cheat sheet -->
-<section id="page-23" class="slide lay-columns" aria-label="速查卡">
+<section id="page-22" class="slide lay-columns" aria-label="速查卡">
   <h2 class="t r">速查卡</h2>
   <div class="sheet3">
     <div class="r d1"><code>a = [18, 25, 21]</code><span>建一个列表，逗号隔开</span></div>
@@ -1192,7 +1180,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- later -->
-<section id="page-24" class="slide lay-columns" aria-label="后面再学">
+<section id="page-23" class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
   <div class="later">
     <div class="r d1"><code>for x in a</code><span>下节课：一个一个看完整个列表</span></div>
@@ -1204,7 +1192,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- generated for every lesson by tools/build.py -->
-<section id="page-25" class="slide dark thanks" aria-label="谢谢">
+<section id="page-24" class="slide dark thanks" aria-label="谢谢">
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/python-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>python-for-youth</a></div>
