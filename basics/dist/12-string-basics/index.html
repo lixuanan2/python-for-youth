@@ -1096,10 +1096,10 @@ a cat and a dog</pre></div><div><small>输出</small><pre style="line-height:1.2
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:520px;--mid:660px">
     <div class="r d1"><code>word[6]</code><b>word[5] 或 word[-1]</b><span>6 个字，最大下标是 5</span></div>
-    <div class="r d2"><code>word[0] = "J"</code><b>word = "J" + word[1:]</b><span>字符串里的字不能直接换，要拼一个新的</span></div>
+    <div class="r d2"><code>word[-0]</code><b>word[-1]</b><span>-0 就是 0，拿到的是第一个字</span></div>
     <div class="r d3"><code>word[1:3]</code><b>word[1:4]</b><span>想要 yth：终点不算，要多写一个</span></div>
   </div>
-  <p class="say r d3">第三种不报错，只截出 yt。截之前先数：终点减起点，就是截出几个字。</p>
+  <p class="say r d3">后两种不报错：一个拿到 P，一个只截出 yt。截之前先数：终点减起点，就是截出几个字。</p>
   <div class="foot"></div>
 </section>
 

@@ -1136,15 +1136,15 @@ print("b")</pre><p class="res step s2" style="font-size:80px">a a b</p></div>
 </section>
 
 <!-- quiz: runs vs outputs -->
-<section id="page-17" class="slide lay-ask" aria-label="小测：循环几遍，输出几个">
-  <h2 class="t r">小测：输入 4，循环几遍？输出几个数？</h2>
-  <div class="editor r d2" style="--fs:42px"><div class="tab">输入 4</div>
-<pre class="code"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">1</span>, n + <span class="m">1</span>):</span><span class="ln">    <span class="k">if</span> i % <span class="m">2</span> == <span class="m">0</span>:</span><span class="ln">        <span class="f">print</span>(i)</span></pre></div>
-  <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！i 从 1 走到 4，循环 4 遍，每遍都判断一次，只有 2 和 4 输出。"><i>1</i>4 遍，2 个</button>
-    <button type="button" data-fb="只有 2 遍输出了，但 1 和 3 也走过一遍，循环一共 4 遍。"><i>2</i>2 遍，2 个</button>
-    <button type="button" data-fb="4 遍没错，可是 1 和 3 被跳过了，没有输出。"><i>3</i>4 遍，4 个</button>
-    <button type="button" data-fb="再数一遍：i 取了 1、2、3、4，输出的是 2 和 4。"><i>4</i>2 遍，4 个</button>
+<section id="page-17" class="slide lay-ask" aria-label="小测：跳着数循环几遍">
+  <h2 class="t r">小测：输入 8，循环几遍？输出几个数？</h2>
+  <div class="editor r d1" style="--fs:38px"><div class="tab">不用 if，每次加 2</div>
+<pre class="code"><span class="ln">n = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">2</span>, n + <span class="m">1</span>, <span class="m">2</span>):</span><span class="ln">    <span class="f">print</span>(i)</span></pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！i 只拿到 2、4、6、8。用 if 筛的输出一样，却要转 8 遍。"><i>1</i>4 遍，4 个</button>
+    <button type="button" data-fb="这是用 if 筛的：1 到 8 都要看一遍。这里直接跳着数。"><i>2</i>8 遍，4 个</button>
+    <button type="button" data-fb="每次加 2，单数一个也不拿。"><i>3</i>8 遍，8 个</button>
+    <button type="button" data-fb="没有 if，拿到几个就输出几个。"><i>4</i>4 遍，2 个</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>

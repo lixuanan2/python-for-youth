@@ -30,16 +30,6 @@
     "stdout": "8\n9\n"
   },
   {
-    "page": 6,
-    "code": "def cost(price, count):\n    return price * count\nprint(cost(4, 3))",
-    "stdout": "12\n"
-  },
-  {
-    "page": 6,
-    "code": "def cost(price, count):\n    return price * count\nprint(cost(4, 0))",
-    "stdout": "0\n"
-  },
-  {
     "page": 8,
     "code": "def f():\n    print(\"hi\")\n    return 1\nf()",
     "stdout": "hi\n"
@@ -114,5 +104,15 @@
     "page": 16,
     "code": "def total(a):\n    s = 0\n    for x in a:\n        s += x\n        return s\nprint(total([9, 0, 0]))",
     "stdout": "9\n"
+  },
+  {
+    "page": 6,
+    "code": "def share(candy, people):\n    return candy // people\nprint(share(12, 3))",
+    "stdout": "4\n"
+  },
+  {
+    "page": 6,
+    "code": "def share(candy, people):\n    return candy // people\nprint(share(3, 12))",
+    "stdout": "0\n"
   }
 ]

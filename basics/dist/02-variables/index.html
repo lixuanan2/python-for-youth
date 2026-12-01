@@ -1105,15 +1105,15 @@ my-age</pre></div>
 </section>
 
 <!-- quiz: type trap -->
-<section id="page-17" class="slide lay-ask" aria-label="回顾：文字加整数">
-  <h2 class="t r">回顾第 1 课：哪一行会报错？</h2>
-  <div class="editor r d1" style="--fs:48px"><div class="tab">两种 12</div>
-<pre class="code"><span class="ln">a = <span class="s">"12"</span></span><span class="ln">b = <span class="m">12</span></span></pre></div>
-  <div class="quiz r d2" data-right="2">
-    <button type="button" data-fb="两个都是文字，拼在一起，输出 1212。"><i>1</i>print(a + a)</button>
-    <button type="button" data-fb="两个都是整数，输出 24。"><i>2</i>print(b + b)</button>
-    <button type="button" data-fb="答对了！a 是文字，b 是整数，两种不能直接相加。"><i>3</i>print(a + b)</button>
-    <button type="button" data-fb="逗号是分开输出，不是相加，输出 12 12。"><i>4</i>print(a, b)</button>
+<section id="page-17" class="slide lay-ask" aria-label="回顾：输入的先后和引号">
+  <h2 class="t r">回顾第 1 课：依次输入 3 和 5，输出什么？</h2>
+  <div class="editor r d1" style="--fs:48px"><div class="tab">依次输入 3 和 5</div>
+<pre class="code"><span class="ln">a = <span class="f">input</span>()</span><span class="ln">b = <span class="f">input</span>()</span><span class="ln"><span class="f">print</span>(b, <span class="s">"a"</span>)</span></pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！第二个输入的 5 在 b 里；&quot;a&quot; 有引号，原样显示。"><i>1</i>5 a</button>
+    <button type="button" data-fb="有引号的 &quot;a&quot; 是字母 a，不是盒子 a 里的 3。"><i>2</i>5 3</button>
+    <button type="button" data-fb="先输入的 3 在 a 里，print 先写的是 b。"><i>3</i>3 5</button>
+    <button type="button" data-fb="第一行的 input() 先读到 3，放进了 a，b 里是 5。"><i>4</i>3 a</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>

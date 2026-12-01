@@ -51,13 +51,17 @@
 </section>
 
 <!-- quiz: the range -->
-<section class="slide lay-ask" aria-label="小测：2 到 100 的偶数">
-  <h2 class="t r">小测：2 到 100 的偶数，range 怎么写？</h2>
-  <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！从 2 开始，每次加 2，终点写 101，正好试到 100。"><i>1</i>range(2, 101, 2)</button>
-    <button type="button" data-fb="终点 100 不算，漏了 100。"><i>2</i>range(2, 100, 2)</button>
-    <button type="button" data-fb="从 1 开始每次加 2，试的全是奇数。"><i>3</i>range(1, 101, 2)</button>
-    <button type="button" data-fb="多了 0，又漏了 100。"><i>4</i>range(0, 100, 2)</button>
+<section class="slide lay-ask" aria-label="小测：哪个范围会漏">
+  <h2 class="t r">小测：找 11、22 这样的数，哪个范围会漏？</h2>
+  <div class="editor r d1"><div class="tab">same.py</div>
+<pre class="code">for x in range(10, 100):
+    if x // 10 == x % 10:
+        print(x)</pre></div>
+  <div class="quiz r d2" data-right="3">
+    <button type="button" data-fb="10 到 99 都试了，一个不漏。"><i>1</i>range(10, 100)</button>
+    <button type="button" data-fb="只少试了 10，10 的十位和个位不一样，不漏。"><i>2</i>range(11, 100)</button>
+    <button type="button" data-fb="多试了 1 到 9，白试几次，不漏。"><i>3</i>range(1, 100)</button>
+    <button type="button" data-fb="答对了！只试到 98，漏了 99。"><i>4</i>range(10, 99)</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>

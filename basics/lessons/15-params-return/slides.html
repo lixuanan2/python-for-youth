@@ -79,17 +79,17 @@ show(3, 10)</pre></div>
 </section>
 
 <!-- live: change the numbers -->
-<section class="slide lay-walk narrow" aria-label="改单价和数量">
-  <h2 class="t">改单价和数量试试</h2>
-  <div class="editor"><div class="tab">cost.py</div>
-<pre class="code"><span class="ln"><span class="k">def</span> <span class="f">cost</span>(price, count):</span><span class="ln">    <span class="k">return</span> price * count</span><span class="ln"><span class="f">print</span>(<span class="f">cost</span>(<input class="slot" data-var="price" value="4" inputmode="numeric" autocomplete="off" aria-label="单价">, <input class="slot" data-var="count" value="3" inputmode="numeric" autocomplete="off" aria-label="数量">))</span></pre></div>
+<section class="slide lay-walk narrow" aria-label="改颗数和人数">
+  <h2 class="t">改颗数和人数试试</h2>
+  <div class="editor"><div class="tab">share.py</div>
+<pre class="code"><span class="ln"><span class="k">def</span> <span class="f">share</span>(candy, people):</span><span class="ln">    <span class="k">return</span> candy // people</span><span class="ln"><span class="f">print</span>(<span class="f">share</span>(<input class="slot" data-var="candy" value="12" inputmode="numeric" autocomplete="off" aria-label="颗数">, <input class="slot" data-var="people" value="3" inputmode="numeric" autocomplete="off" aria-label="人数">))</span></pre></div>
   <p class="say">函数不用改，只改调用时给的两个数。</p>
   <a class="ide">▶ 带这两个数进 IDE</a>
   <div class="right">
     <div class="live-out">
-    <div><i>第 3 行输出</i><b data-eval="price * count">12</b></div>
+    <div><i>第 3 行输出</i><b data-eval="candy // people">4</b></div>
   </div>
-    <p class="say" style="font-size:38px">先猜再改：数量是 0 呢？两个数对调呢？</p>
+    <p class="say" style="font-size:38px">糖平分，每人几颗？先猜再改：两个数对调呢？</p>
   </div>
   <div class="foot"></div>
 </section>
