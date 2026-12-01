@@ -223,9 +223,10 @@ print(a)</pre></div>
 <!-- errors -->
 <section class="slide lay-ask" aria-label="回顾：换了几次">
   <h2 class="t r">回顾第 9 课：输出哪几个数？</h2>
-  <div class="editor r d1"><div class="tab">review.py</div>
+  <div class="editor r d1"><div class="tab">依次输入 4、7、2、8</div>
 <pre class="code">low = 9
-for x in [4, 7, 2, 8]:
+for i in range(4):
+    x = int(input())
     if x &lt; low:
         low = x
         print(x)</pre></div>

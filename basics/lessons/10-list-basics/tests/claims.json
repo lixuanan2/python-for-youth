@@ -52,8 +52,9 @@
   },
   {
     "page": 15,
-    "code": "low = 9\nfor x in [4, 7, 2, 8]:\n    if x < low:\n        low = x\n        print(x)",
-    "stdout": "4\n2\n"
+    "code": "low = 9\nfor i in range(4):\n    x = int(input())\n    if x < low:\n        low = x\n        print(x)",
+    "stdout": "4\n2\n",
+    "stdin": "4\n7\n2\n8\n"
   },
   {
     "page": 16,

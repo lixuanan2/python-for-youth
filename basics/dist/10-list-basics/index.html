@@ -1083,8 +1083,8 @@ dialog p{color:var(--muted);font-size:15px}
 <!-- errors -->
 <section id="page-15" class="slide lay-ask" aria-label="回顾：换了几次">
   <h2 class="t r">回顾第 9 课：输出哪几个数？</h2>
-  <div class="editor r d1" style="--fs:48px"><div class="tab">review.py</div>
-<pre class="code"><span class="ln">low = <span class="m">9</span></span><span class="ln"><span class="k">for</span> x <span class="k">in</span> [<span class="m">4</span>, <span class="m">7</span>, <span class="m">2</span>, <span class="m">8</span>]:</span><span class="ln">    <span class="k">if</span> x &lt; low:</span><span class="ln">        low = x</span><span class="ln">        <span class="f">print</span>(x)</span></pre></div>
+  <div class="editor r d1" style="--fs:48px"><div class="tab">依次输入 4、7、2、8</div>
+<pre class="code"><span class="ln">low = <span class="m">9</span></span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">4</span>):</span><span class="ln">    x = <span class="f">int</span>(<span class="f">input</span>())</span><span class="ln">    <span class="k">if</span> x &lt; low:</span><span class="ln">        low = x</span><span class="ln">        <span class="f">print</span>(x)</span></pre></div>
   <div class="quiz r d2" data-right="0">
     <button type="button" data-fb="答对了！4 比 9 小换一次，2 比 4 小再换一次，7 和 8 都不换。"><i>1</i>4 和 2</button>
     <button type="button" data-fb="4 比开始的 9 小，也换过一次。"><i>2</i>只有 2</button>
