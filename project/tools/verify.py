@@ -84,7 +84,7 @@ PY_FORBIDDEN = {
     ast.Break: "break（第 27 课）", ast.Continue: "continue", ast.JoinedStr: "f-string（第 28 课）",
     ast.ListComp: "列表推导式", ast.ClassDef: "类", ast.Import: "import", ast.ImportFrom: "import",
     ast.Global: "global", ast.With: "with / 文件", ast.Lambda: "lambda", ast.Try: "try（第 22 课）",
-    ast.Dict: "字典（第 17 课）", ast.Tuple: "元组（第 30 课）",
+    ast.Dict: "字典（第 17 课）", ast.Tuple: "元组（附加课程 2）",
 }
 
 
