@@ -69,11 +69,18 @@ print(json.dumps(events, ensure_ascii=False))
 ''' % MAX_EVENTS
 
 
-def run(code, stdin, lines=False):
+def put(folder, files):
+    """The files a program finds when it starts: {name: text}."""
+    for name, text in (files or {}).items():
+        (Path(folder) / name).write_text(text, encoding='utf-8', newline='\n')
+
+
+def run(code, stdin, lines=False, files=None):
     """Every line the program reaches, in order: [line, values, printed so far]; the last entry is the end (line None).
     With lines, calls count as their def line and a program that stops on an error or loops forever still gives
     the lines it reached."""
     with tempfile.TemporaryDirectory(prefix='lesson-run-') as folder:  # a file the program writes goes away with it
+        put(folder, files)
         result = subprocess.run([sys.executable, '-I', '-X', 'utf8', '-c', TRACER], input=json.dumps([code, stdin, lines]).encode(),
                                 capture_output=True, timeout=20, cwd=folder)
     assert result.returncode == 0, result.stderr.decode(errors='replace')
@@ -289,18 +296,19 @@ def instrument_lines(code):
     return CPP_HELPERS + '\n'.join(out) + '\n'
 
 
-def line_runs(code, stdin, language):
+def line_runs(code, stdin, language, files=None):
     """The lines a program reaches, in order, with the simple values in scope before each (Python only).
 
     For trace pages: the run goes on through an error or an endless loop, and C++ records every function."""
     if language == 'python':
-        events = run(code, stdin, lines=True)
+        events = run(code, stdin, lines=True, files=files)
         return [(e[0], e[1]) for e in events if e[0] is not None]
     with tempfile.TemporaryDirectory() as folder:
         exe = Path(folder) / ('trace.exe' if os.name == 'nt' else 'trace')
         built = subprocess.run([compiler(), '-std=c++11', '-Wno-error=parentheses', '-x', 'c++', '-', '-o', str(exe)], input=instrument_lines(code).encode(),
                                capture_output=True, timeout=60)
         assert built.returncode == 0, 'the traced C++ program does not compile:\n' + built.stderr.decode(errors='replace')
+        put(folder, files)
         try:
             result = subprocess.run([str(exe)], input=stdin.encode(), capture_output=True, timeout=10, cwd=folder)
             text = result.stdout.decode('utf-8', errors='replace')

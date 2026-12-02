@@ -1,0 +1,379 @@
+<!-- cover -->
+<section class="slide lay-cover" aria-label="读写文件" data-chapter="开始">
+  <p class="kicker r"># LESSON 30</p>
+  <div class="cover-row"><b class="r">写下</b><div class="wire r d1"><i></i><span>words.txt</span></div><b class="r d2">读回</b></div>
+  <p class="headline r d3">读写文件：关了，东西还在</p>
+  <p class="say r d3">学完这节课，你能让程序把东西存进文件，关掉再打开，还能接着用。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- the problem -->
+<section class="slide clay lay-notes" aria-label="生词本一刷新全没了">
+  <h2 class="t r">生词本，一刷新全没了</h2>
+  <div class="notes">
+    <div class="slip r d1 short"><small>今天记了</small><pre>apple
+cat</pre></div>
+    <div class="slip r d2 short"><small>列表里</small><pre>2 个词</pre></div>
+    <div class="slip tilt r d3 short"><small>刷新以后</small><pre>空的</pre></div>
+  </div>
+  <p class="say r d3">变量里的东西，程序一结束就没了。想让明天打开还在，要把它写到文件里。<br>文件像一张纸，程序关了，纸上的字还在。</p>
+  <p class="say tip r d3">生活里：游戏存档、通讯录、记账本。先想一想：今天记下的词，怎样让明天打开还在？</p>
+  <div class="foot"></div>
+</section>
+
+<!-- write one word -->
+<section class="slide lay-walk" aria-label="写进文件" data-steps="3" data-at="3" data-chapter="写">
+  <h2 class="t">写进文件</h2>
+  <div class="editor"><div class="tab">write.py</div>
+<pre class="code" data-file="solutions/01_write.py" data-light="1:1 2:2 3:3"></pre></div>
+  <div class="turns">
+    <p class="say only1">open 是“打开”。words.txt 是文件名，"w" 是 write，写。打开的文件叫 f；没有这个文件，就新建一个。</p>
+    <p class="say only2">f.write 把文字写进去。文件里有了 apple。</p>
+    <p class="say only3">缩进的行做完，文件就关好、存好了。最后说一声“存好了”。</p>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="box step longer"><i>打开</i><b>words.txt</b></div>
+    <div class="box step s2 longer"><i>文件里</i><b>apple</b></div>
+    <div class="box out step s3 longer"><i>输出</i><b>存好了</b></div>
+  </div>
+</section>
+
+<!-- predict: two words stick together, then \n -->
+<section class="slide lay-predict" aria-label="猜一猜：再写一个词" data-steps="3" data-at="3">
+  <h2 class="t">猜一猜：再写一个词，文件里是什么样？</h2>
+  <div class="editor"><div class="tab">lines.py</div>
+<pre class="code was">with open("words.txt", "w") as f:
+    f.write("apple")
+    f.write("cat")
+print("存好了")</pre>
+<pre class="code" data-change="3" data-file="solutions/02_lines.py"></pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt only2"><small>文件里</small><pre>applecat</pre></div>
+    <div class="slip tilt step s3"><small>文件里</small><pre>apple
+cat</pre></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">写了两次，是两行，还是一行？</p>
+    <p class="say only2">连成了一行。print 会自动换行，write 不会。</p>
+    <p class="say step s3">\n 就是换行。想一行一个词，每个词后面自己写上 \n；不写，两个词就连成 applecat。</p>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- predict: blank lines, then strip -->
+<section class="slide lay-predict" aria-label="猜一猜：读回来几行" data-steps="3" data-at="3" data-chapter="读">
+  <h2 class="t">猜一猜：读回来，屏幕上几行？</h2>
+  <div class="editor"><div class="tab">read.py</div>
+<pre class="code was">with open("words.txt") as f:
+    for line in f:
+        print(line)</pre>
+<pre class="code" data-change="3" data-file="solutions/03_read.py"></pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt only2 short"><small>屏幕上</small><pre style="line-height:1.15">apple
+&nbsp;
+cat
+&nbsp;</pre></div>
+    <div class="slip tilt step s3 short"><small>屏幕上</small><pre>apple
+cat</pre></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">先运行过上一页的程序，文件里是 apple、cat。不写 "w" 就是读，for 一行一行拿。</p>
+    <p class="say only2">多出了空行。line 拿到的是 apple 加一个换行，print 又换一次。</p>
+    <p class="say step s3">不加 strip() 会多出空行：line 带着换行，print 又换一次。第 13 课的 strip() 去掉两头的空格，换行也去掉。</p>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: every line ends with a newline -->
+<section class="slide lay-ask" aria-label="小测：数 apple">
+  <h2 class="t r">小测：文件里两个 apple，数出几？</h2>
+  <div class="editor r d1"><div class="tab">文件里是 apple、cat、apple</div>
+<pre class="code">count = 0
+with open("notes.txt") as f:
+    for line in f:
+        if line == "apple":
+            count += 1
+print(count)</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！每一行都带着换行，和 &quot;apple&quot; 不一样。"><i>1</i>0</button>
+    <button type="button" data-fb="要先 strip()，去掉换行才数得到。"><i>2</i>2</button>
+    <button type="button" data-fb="最后一行也带着换行，一个也比不上。"><i>3</i>1</button>
+    <button type="button" data-fb="文字可以比，只是不相等。"><i>4</i>报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- still there -->
+<section class="slide lay-columns" aria-label="关了再打开还在" data-chapter="还在">
+  <h2 class="t r">关了再打开，还在</h2>
+  <div class="steps3">
+    <div class="r d1"><i>1</i><b>写</b><span>运行写的程序，存下 apple、cat</span></div>
+    <div class="r d2"><i>2</i><b>刷新</b><span>刷新 IDE，或者关掉再打开</span></div>
+    <div class="r d3"><i>3</i><b>读</b><span>运行读的程序，两个词还在</span></div>
+  </div>
+  <p class="say r d3">第 1 课说过，IDE 不保存你改的代码。程序写出来的文件不一样，会留在<br>这台电脑的这个浏览器里。换一台电脑、换一个浏览器，就没有了。</p>
+  <div class="r d3" style="display:flex;gap:40px"><a class="ide" style="position:static" data-code-file="solutions/02_lines.py">▶ 在 IDE 写</a><a class="ide" style="position:static" data-code-file="solutions/03_read.py">▶ 在 IDE 读</a></div>
+  <div class="foot"></div>
+</section>
+
+<!-- predict: w or a -->
+<section class="slide lay-columns" aria-label="猜一猜：w 和 a" data-steps="2" data-at="2" data-chapter="追加">
+  <h2 class="t">猜一猜："w" 和 "a"，文件里剩什么？</h2>
+  <div class="vs">
+    <div><h3>"w"</h3><pre style="font-size:38px">with open("pets.txt", "w") as f:
+    f.write("fish\n")</pre><p class="res step s2" style="font-size:60px">fish</p></div>
+    <div><h3>"a"</h3><pre style="font-size:38px">with open("pets.txt", "a") as f:
+    f.write("fish\n")</pre><p class="res step s2" style="font-size:60px">cat dog fish</p></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">pets.txt 里原来是 cat、dog，一行一个。两边只差一个字母。</p>
+    <p class="say step s2">"w" 一打开就清空，再从头写。"a" 是追加，接在最后面，像第 10 课的 append。<br>没有这个文件时，两种都会新建。</p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: three runs -->
+<section class="slide lay-ask" aria-label="小测：运行三次">
+  <h2 class="t r">小测：运行 3 次，文件里是什么？</h2>
+  <div class="editor r d1"><div class="tab">log.py</div>
+<pre class="code">with open("log.txt", "w") as f:
+    f.write("a\n")
+with open("log.txt", "a") as f:
+    f.write("b\n")</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！每次运行，第 1 行的 &quot;w&quot; 都先清空。"><i>1</i>a、b 各一行</button>
+    <button type="button" data-fb="第 1 行要是也写 &quot;a&quot;，才会越来越长。"><i>2</i>a b a b a b</button>
+    <button type="button" data-fb="第 1 行每次都把文件清空了。"><i>3</i>a b b b</button>
+    <button type="button" data-fb="第 3 行是 &quot;a&quot;，接在 a 后面，不清空。"><i>4</i>只有 b</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- predict: no file yet -->
+<section class="slide dark lay-predict" aria-label="猜一猜：文件还没有" data-steps="2" data-at="2" data-chapter="还没有">
+  <h2 class="t">猜一猜：文件还没有，就去读</h2>
+  <div class="editor"><div class="tab">none.py</div>
+<pre class="code">with open("new.txt") as f:
+    for line in f:
+        print(line)</pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 longest"><small>屏幕上</small><pre>红字报错
+程序停下
+FileNotFoundError</pre></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">从来没写过 new.txt。读出来是空的，还是报错？</p>
+    <p class="say step s2">报错停下，名字是 FileNotFoundError，意思是“找不到文件”。读不会新建文件。第一次用生词本的人，都会碰上。</p>
+  </div>
+  <a class="ide step s2">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- catch it -->
+<section class="slide lay-walk wide" aria-label="接住找不到文件" data-steps="3" data-at="3">
+  <h2 class="t">第 22 课的办法：接住它</h2>
+  <div class="editor"><div class="tab">catch.py</div>
+<pre class="code" data-file="solutions/04_catch.py" data-light="1-3:1 6-7:2 4-5,8:3"></pre></div>
+  <div class="turns">
+    <p class="say only1">先准备空列表，试着打开文件。</p>
+    <p class="say only2">没有文件，跳到 except，说一声，words 还是空的。想看这一步，把文件名换成 new.txt。</p>
+    <p class="say only3">有文件，一行一行接到 words，except 不运行。</p>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="box step s2 longest" style="display:block"><i style="display:block">没有文件</i><b style="display:block">[]</b></div>
+    <div class="box out step s3 longest" style="display:block"><i style="display:block">有文件</i><b style="display:block">['apple', 'cat']</b></div>
+  </div>
+</section>
+
+<!-- worked example -->
+<section class="slide lay-walk wide" aria-label="例题：生词本" data-steps="4" data-at="4" data-chapter="生词本">
+  <h2 class="t">例题：生词本，有了就不加</h2>
+  <div class="editor"><div class="tab">notebook.py</div>
+<pre class="code" data-file="solutions/05_notebook.py" data-light="4-5:1 8,12-13:2 9-10:3 6-7:4"></pre></div>
+  <div class="right">
+    <div class="turns">
+      <p class="say only1 small">文件里已经有 apple、cat，先读进 words。</p>
+      <p class="say only2 small">输入 dog，不在里面，用 "a" 接在最后。</p>
+      <p class="say only3 small">再运行一次，又输入 dog，这回读到了。</p>
+      <p class="say only4 small">换个没写过文件的浏览器，先说“还没有生词本”，再记下。</p>
+    </div>
+    <div class="box step longest"><i>文件里</i><b>apple cat</b></div>
+    <div class="box step s2 longest"><i>输入 dog</i><b>记下了</b></div>
+    <div class="box out step s3 longest"><i>再输入 dog</i><b>已经有了</b></div>
+    <a class="ide step s3">▶ 在 IDE 多运行几次</a>
+  </div>
+</section>
+
+<!-- quiz: without try -->
+<section class="slide lay-ask" aria-label="小测：去掉 try">
+  <h2 class="t r">小测：没有 try，文件也没有，会怎样？</h2>
+  <div class="editor r d1"><div class="tab">new.txt 还没有</div>
+<pre class="code">words = []
+with open("new.txt") as f:
+    for line in f:
+        words.append(line.strip())
+new = input()
+if new not in words:
+    with open("new.txt", "a") as f:
+        f.write(new + "\n")</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！停在读那一行，没走到写，文件一直建不起来。"><i>1</i>每次都报错</button>
+    <button type="button" data-fb="第一次停在读那一行，没走到写，文件还是没有。"><i>2</i>第一次报错，以后就好</button>
+    <button type="button" data-fb="没有人接住，读不到文件就报错停下。"><i>3</i>不报错，words 是空的</button>
+    <button type="button" data-fb="写的 &quot;w&quot; 和 &quot;a&quot; 才会新建，读不会。"><i>4</i>不报错，自动新建</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- your turn -->
+<section class="slide lay-try" aria-label="删掉一个词">
+  <div class="band r"><b>动手<br>改一改</b><span>"w" 会清空再写，正好用来整个重写。</span></div>
+  <div class="turn">
+    <h2 class="r d1">删掉一个词</h2>
+    <p class="say r d1">在例题上改：输入一个词。生词本里有，就把它从文件里删掉，输出“删掉了”；没有就输出“没有这个词”。别的词顺序不变。</p>
+    <div class="sheet three r d2"><div><small>文件里</small><pre style="line-height:1.25">apple
+cat
+dog</pre></div><div><small>输入 cat</small><pre>删掉了</pre></div><div><small>再运行，输入 cat</small><pre>没有这个词</pre></div></div>
+    <p class="say tip r d3">写回去的是 words 里除了它以外的每一个词。</p>
+  </div>
+  <a class="ide r d3" data-code-file="starter/06_remove.py">▶ 在 IDE 开始改</a>
+</section>
+
+<!-- predict: numbers -->
+<section class="slide lay-predict" aria-label="猜一猜：读回来是数吗" data-steps="2" data-at="2" data-chapter="存数">
+  <h2 class="t">猜一猜：去掉 int()，行不行？</h2>
+  <div class="editor"><div class="tab">文件里是 3000、5200</div>
+<pre class="code">total = 0
+with open("steps.txt") as f:
+    for line in f:
+        total += int(line)
+print(total)</pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short"><small>屏幕上</small><pre>8200</pre></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">写成 total += line，加得起来吗？</p>
+    <p class="say step s2">不行，会报错。文件里全是文字，读回来要 int()，末尾的换行它会自己去掉。写数也一样，先变成文字：f.write(str(n) + "\n")。</p>
+  </div>
+  <a class="ide step s2">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- review quiz -->
+<section class="slide lay-ask" aria-label="回顾：f-string 得到文字">
+  <h2 class="t r">回顾第 28 课：输出什么？</h2>
+  <div class="editor r d1"><div class="tab">review.py</div>
+<pre class="code">price = 2.5
+print(f"{price:.2f}" + "0")</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！:.2f 得到文字 2.50，+ 是接上 0。"><i>1</i>2.500</button>
+    <button type="button" data-fb="后面还接了一个 0。"><i>2</i>2.50</button>
+    <button type="button" data-fb=":.2f 一定显示 2 位小数。"><i>3</i>2.5</button>
+    <button type="button" data-fb="f-string 得到的是文字，能和文字相加。"><i>4</i>报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- common mistakes -->
+<section class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
+  <h2 class="t r">这节课常见的三种错误</h2>
+  <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
+  <div class="ledger" style="--key:540px;--mid:620px">
+    <div class="r d1"><code>f.write(5)</code><b>f.write("5\n")</b><span>写进去的要是文字</span></div>
+    <div class="r d2"><code>open(words.txt)</code><b>open("words.txt")</b><span>文件名是文字，要加引号</span></div>
+    <div class="r d3"><code>f.write(new)</code><b>f.write(new + "\n")</b><span>忘了换行，后面的词会连上</span></div>
+  </div>
+  <p class="say r d3">第三种不报错：先写 cat，再写 dog，文件里是一行 catdog。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- bug hunt -->
+<section class="slide dark lay-ask" aria-label="找错：哪一组会找错">
+  <h2 class="t r">找错：找最多的一天，哪一组会找错？</h2>
+  <div class="editor r d1" style="width:860px"><div class="tab">bug.py（只阅读）：steps.txt 里是右边的数</div>
+<pre class="code pick" data-bug="4" data-yes="找到了！读回来是文字，8 排在 1 后面。写 int(line)。" data-no="这一行没问题。想一想：列表里装的是数，还是文字？"><span class="ln">steps = []</span><span class="ln">with <span class="f">open</span>(<span class="s">"steps.txt"</span>) as f:</span><span class="ln">    <span class="k">for</span> line <span class="k">in</span> f:</span><span class="ln">        steps.<span class="f">append</span>(line.<span class="f">strip</span>())</span><span class="ln"><span class="f">print</span>(<span class="s">"最多"</span>, <span class="f">max</span>(steps))</span></pre></div>
+  <div class="quiz r d2" data-right="2">
+    <button type="button" data-fb="都是 4 位，按文字比也没找错。"><i>1</i>3000、5200</button>
+    <button type="button" data-fb="都是 4 位，1 比 3 小，没找错。"><i>2</i>1200、3400</button>
+    <button type="button" data-fb="答对了！最多是 1200，程序却输出 800。再点出要改的那一行。"><i>3</i>800、1200</button>
+    <button type="button" data-fb="都是 3 位，没找错。"><i>4</i>900、950</button>
+  </div>
+  <p class="fb" data-empty="先选会找错的一组，再点要改的那一行"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- challenge -->
+<section class="slide clay lay-notes challenge" aria-label="记步本" data-chapter="挑战">
+  <p class="kicker r"># 自己挑战</p>
+  <h2 class="big r d1">记步本</h2>
+  <p class="say r d2">第一行输入文件名（写自己的名字，比如 ming.txt），第二行输入今天走了几步。把今天的步数<b>记到文件最后</b>，一行一个。<br>还没有这个文件，先输出“新的记步本”。再输出一共记了几天，最多的一天走了几步，今天也算。</p>
+  <div class="slip tilt2 r d3 longest" style="width:430px"><small>第一次，输入</small><pre style="white-space:pre">ming.txt
+5000</pre><small>输出</small><pre style="white-space:pre">新的记步本
+一共 1 天
+最多 5000 步</pre><small>再运行：ming.txt、800</small><pre style="white-space:pre">一共 2 天
+最多 5000 步</pre></div>
+  <div class="go r d3"><a class="ide" data-code-file="starter/07_steps.py">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="foot"></div>
+</section>
+
+<!-- hints -->
+<section class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+  <h2 class="t">卡住了？一次看一条提示</h2>
+  <div class="hints">
+    <p class="step"><i>提示 1</i><span>先像例题那样读旧的，没有文件就接住。读回来是文字，要变成整数。</span></p>
+    <p class="step s2"><i>提示 2</i><span>今天的步数也放进列表，再数一共几天，用 max 找最多的。</span></p>
+    <p class="step s3"><i>提示 3</i><span>写进文件用 "a"，记得换行。第一次、第二次各运行一遍，看看结果对不对。</span></p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- @answer 02 lines 3-12 | 旧的读进列表，今天的也放进去；写文件用 <code>"a"</code>，旧的不会丢。 -->
+
+<!-- review -->
+<section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+  <h2 class="big">说得清吗？</h2>
+  <div class="hints qa">
+    <p><i>Q1</i><span>读回来为什么常要 strip()？<em class="step s2">　每一行末尾带着换行，不去掉，和 "apple" 比不相等。</em></span></p>
+    <p><i>Q2</i><span>动手题写回去时，"w" 写成 "a" 会怎样？<em class="step s3">　旧的还在，剩下的词又接一遍，想删的也没删掉。</em></span></p>
+    <p><i>Q3</i><span>每天喝几杯水，一行记一个数，怎么写？<em class="step s4">　with open("water.txt", "a") as f: 下面 f.write(str(n) + "\n")。</em></span></p>
+  </div>
+  <p class="say only1">先自己说一说，再翻下一步看答案。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- cheat sheet -->
+<section class="slide lay-columns" aria-label="速查卡">
+  <h2 class="t r">速查卡</h2>
+  <div class="sheet3" style="--key:960px">
+    <div class="r d1"><code>with open("a.txt", "w") as f:</code><span>清空再写；"a" 接在最后</span></div>
+    <div class="r d1"><code>f.write("apple\n")</code><span>写一行，换行自己写</span></div>
+    <div class="r d2"><code>with open("a.txt") as f:</code><span>读</span></div>
+    <div class="r d2"><code>for line in f:</code><span>一行一行拿，line.strip() 去掉换行</span></div>
+    <div class="r d3"><code>except FileNotFoundError:</code><span>文件还没有</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- later -->
+<section class="slide lay-columns" aria-label="后面再学">
+  <h2 class="t r">这些后面再学</h2>
+  <div class="later">
+    <div class="r d1"><code style="font-size:44px">encoding="utf-8"</code><span>在自己电脑上存中文，打开文件时写上它</span></div>
+    <div class="r d2"><code>字典存文件</code><span>一行写一对，读回来再拆开</span></div>
+    <div class="r d3"><code>import</code><span>把自己的程序文件借给另一个程序用</span></div>
+  </div>
+  <p class="say r d3">今天程序学会了记事。关掉再打开，东西还在。</p>
+  <div class="foot"></div>
+</section>

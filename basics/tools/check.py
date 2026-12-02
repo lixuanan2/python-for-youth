@@ -490,7 +490,7 @@ def check_deck(lesson, folder):
     algos = check_algos(text)
     claims = json.loads((folder / 'tests/claims.json').read_text(encoding='utf-8'))
     boxes = check_boxes(text, claims, folder)
-    traced, untraced, wrong = traces.check_deck(text, claims, LANGUAGE)
+    traced, untraced, wrong = traces.check_deck(text, claims, LANGUAGE, folder)
     assert not wrong, f'{folder.name}: a trace page lights lines out of step with a real run\n' + \
         '\n'.join(f'  page {n}: {note}' for n, note in wrong)
     TRACES.append((folder.name, traced, untraced))
