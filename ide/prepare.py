@@ -2,6 +2,8 @@
 
 Run in ide/ before `jupyter lite build`: python prepare.py
 
+- files/: each lesson's lab files from basics/dist/<lesson>/lab/, for the lab interface (contents in jupyter_lite_config.json).
+
 - static/pyodide/: the Pyodide core (interpreter and standard library) plus only the wheels the kernel needs
   to start: micropip, ipython, jedi and what they depend on. The lock file lists only those, so importing a
   package that is not here fails with ModuleNotFoundError instead of a download.
@@ -74,6 +76,12 @@ def main():
     wheels.mkdir()
     for url, sha256 in EXTRA:
         (wheels / url.rsplit('/', 1)[1]).write_bytes(fetch(url, sha256))
+    # The lab interface opens the files a lesson prepared in basics/dist/<lesson>/lab/ (build.py makes them from the starters).
+    files = HERE / 'files'
+    shutil.rmtree(files, ignore_errors=True)
+    for lab in sorted((HERE.parent / 'basics' / 'dist').glob('*/lab')):
+        shutil.copytree(lab, files / lab.parent.name)
+    print('Lab files:', ', '.join(sorted(p.parent.name for p in (HERE.parent / 'basics' / 'dist').glob('*/lab'))) or 'none')
     size = sum(p.stat().st_size for p in out.rglob('*')) >> 20
     print(f'Pyodide {PYODIDE}: {len(CORE_FILES)} core files and {len(keep)} wheels ({size} MB); {len(EXTRA)} wheel for piplite')
 
