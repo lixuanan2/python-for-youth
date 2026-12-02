@@ -81,7 +81,7 @@ def run(code, stdin, lines=False, files=None):
     the lines it reached."""
     with tempfile.TemporaryDirectory(prefix='lesson-run-') as folder:  # a file the program writes goes away with it
         put(folder, files)
-        result = subprocess.run([sys.executable, '-I', '-X', 'utf8', '-c', TRACER], input=json.dumps([code, stdin, lines]).encode(),
+        result = subprocess.run([sys.executable, '-E', '-s', '-X', 'utf8', '-c', TRACER], input=json.dumps([code, stdin, lines]).encode(),
                                 capture_output=True, timeout=20, cwd=folder)
     assert result.returncode == 0, result.stderr.decode(errors='replace')
     return json.loads(result.stdout)

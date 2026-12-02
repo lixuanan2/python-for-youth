@@ -654,9 +654,13 @@ def lab_files(lesson):
     for name, source in (json.loads(plan.read_text(encoding='utf-8')) if plan.is_file() else {}).items():
         text = starter_text(lesson, source)
         if name.endswith('.ipynb'):
-            cell = {'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': text}
+            # Written the way the lab saves it: with a cell id and the language_info the Pyodide kernel reports. Anything
+            # the lab has to add on opening marks the notebook unsaved, and then every close or page change asks first.
+            cell = {'cell_type': 'code', 'execution_count': None, 'id': 'program', 'metadata': {}, 'outputs': [], 'source': text}
+            info = {'codemirror_mode': {'name': 'python', 'version': 3}, 'file_extension': '.py', 'mimetype': 'text/x-python', 'name': 'python',
+                    'nbconvert_exporter': 'python', 'pygments_lexer': 'ipython3', 'version': '3.8'}
             text = json.dumps({'cells': [cell], 'metadata': {'kernelspec': {'display_name': 'Python (Pyodide)', 'language': 'python', 'name': 'python'},
-                                                             'language_info': {'name': 'python'}}, 'nbformat': 4, 'nbformat_minor': 5},
+                                                             'language_info': info}, 'nbformat': 4, 'nbformat_minor': 5},
                               ensure_ascii=False, indent=1) + '\n'
         found[name] = text
     return found
