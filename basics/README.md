@@ -88,6 +88,8 @@ for name in os.listdir():
 | [29](dist/29-mutation/index.html) | 函数改列表和字典 | 23 |
 | [30](dist/30-files/index.html) | 读写文件 | 25 |
 | [31](dist/31-modules/index.html) | 自己的模块 | 21 |
+| [32](dist/32-classes/index.html) | 类（上） | 20 |
+| [33](dist/33-classes-2/index.html) | 类（下） | 19 |
 | [附加 1](dist/x1-sets/index.html) | 集合 | 19 |
 | [附加 2](dist/x2-tuples/index.html) | 元组 | 20 |
 

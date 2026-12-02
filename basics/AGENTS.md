@@ -50,7 +50,7 @@ node tools/check_browser.mjs --changed  # 真实 Chrome 逐页、逐步检查：
 - `--changed`：上次在本机通过后改过的课。改了共用的部分（`template/`、`dist/index.html`、`check_browser.mjs` 本身），不再全跑，只加上 `--sample` 的三节课。
 - `--sample`：三节代表课，最短的、课名最长的（左下角的字最长）、组件最多的（小测、找错、开关、黄色框、代码变化、算法演示），按现在的课自动挑。
 - 写课的编号只查那几节，比如 `node tools/check_browser.mjs 06-for-loop 14-functions`，编号写错会直接报错。
-- 不带参数是全部课（30 节约 15 到 20 分钟）。本机一般不这样跑，交给 CI。
+- 不带参数是全部课（主线 33 节加附加课程，约 20 分钟）。本机一般不这样跑，交给 CI。
 - `--shard 2/4`：只查第 2 份（按顺序轮流分成 4 份），CI 全量时分 4 台机器并行用。
 - `--status`：每节课最近什么时候改过、本机什么时候查过、现在要不要查，最后一行是模板。
 
@@ -64,7 +64,7 @@ node tools/check_browser.mjs --changed  # 真实 Chrome 逐页、逐步检查：
 
 - 只改了 `README.md`、`home/`、`.github/assets/` 或说明文字：不开浏览器，`check.py` 和发布照常。
 - 只改了某几节课（`lessons/<课>/`、`dist/<课>/`）：只查这几节。
-- 改了 `template/`、`vendor/`、`course.json`、`site.json`、`dist/index.html`，`tools/` 里的 `build.py`、`algo.py`、`check_browser.mjs`，或者工作流本身：全部 30 节，分 4 台机器并行。
+- 改了 `template/`、`vendor/`、`course.json`、`site.json`、`dist/index.html`，`tools/` 里的 `build.py`、`algo.py`、`check_browser.mjs`，或者工作流本身：全部课，分 4 台机器并行。
 - 每周一自动全量查一次；在 GitHub 上手动运行也是全量。
 
 ## 版式
