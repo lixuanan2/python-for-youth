@@ -1,0 +1,90 @@
+[
+  {
+    "page": 2,
+    "code": "def eat(pet, n):\n    pet[\"food\"] += n\nb = {\"name\": \"球球\", \"fod\": 0}\neat(b, 3)",
+    "error": "KeyError"
+  },
+  {
+    "page": 3,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n\na = Pet(\"咪咪\")\nprint(a.name, a.food)\n",
+    "stdout": "咪咪 0\n"
+  },
+  {
+    "page": 4,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n\na = Pet(\"咪咪\")\nb = Pet(\"球球\")\na.food = 3\nprint(a.name, a.food)\nprint(b.name, b.food)",
+    "stdout": "咪咪 3\n球球 0\n"
+  },
+  {
+    "page": 5,
+    "code": "class Pet:\n    def __init__(self, name, food):\n        self.name = name\n        self.food = food\n\na = Pet(\"咪咪\", 2)\nb = Pet(\"球球\", a.food + 1)\na.food = 10\nprint(a.food, b.food)",
+    "stdout": "10 3\n"
+  },
+  {
+    "page": 6,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def eat(self, n):\n        self.food += n\n\na = Pet(\"咪咪\")\na.eat(3)\na.eat(2)\nprint(a.food)\n",
+    "stdout": "5\n"
+  },
+  {
+    "page": 6,
+    "code": "def eat(pet, n):\n    pet[\"food\"] += n\ngame = {\"name\": \"咪咪\", \"food\": 0}\neat(game, 3)\neat(game, 2)\nprint(game[\"food\"])",
+    "stdout": "5\n"
+  },
+  {
+    "page": 7,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def eat(self, n):\n        self.food += n\n\na = Pet(\"咪咪\")\nc = a\nc.eat(3)\nprint(a.food)",
+    "ide": true,
+    "stdout": "3\n"
+  },
+  {
+    "page": 8,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def eat(self, n):\n        self.food += n\n\na = Pet(\"咪咪\")\nb = Pet(\"球球\")\nfor i in range(3):\n    two = input().split()\n    a.eat(int(two[0]))\n    b.eat(int(two[1]))\nif a.food > b.food:\n    print(a.name, \"更饱\")\nelif b.food > a.food:\n    print(b.name, \"更饱\")\nelse:\n    print(\"一样饱\")\n",
+    "stdin": "2 1\n0 3\n1 1\n",
+    "stdout": "球球 更饱\n"
+  },
+  {
+    "page": 9,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def eat(self, n):\n        self.food += n\n\na = Pet(\"咪咪\")\nb = Pet(\"球球\")\na.eat(2)\nb.eat(a.food)\na.eat(1)\nprint(a.food, b.food)",
+    "ide": true,
+    "stdout": "3 2\n"
+  },
+  {
+    "page": 10,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def eat(self, n):\n        self.food += n\n    def play(self):\n        if self.food > 0:\n            self.food -= 1\n            return f\"{self.name} 玩得很开心\"\n        return f\"{self.name} 饿了，不想玩\"\n\na = Pet(\"咪咪\")\na.eat(1)\nprint(a.play())\nprint(a.play())\n",
+    "stdout": "咪咪 玩得很开心\n咪咪 饿了，不想玩\n"
+  },
+  {
+    "page": 11,
+    "code": "with open(\"a.txt\", \"w\") as f:\n    f.write(\"3\\n\")\n    f.write(\"4\\n\")\ntotal = 0\nwith open(\"a.txt\") as f:\n    for line in f:\n        total += int(line)\nprint(total)",
+    "stdout": "7\n"
+  },
+  {
+    "page": 12,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.food = 0\n    def eat(n):\n        self.food += n\na = Pet(\"咪咪\")\na.eat(3)",
+    "error": "TypeError"
+  },
+  {
+    "page": 12,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\na = Pet\nprint(a.food)",
+    "error": "AttributeError"
+  },
+  {
+    "page": 12,
+    "code": "class Pet:\n    def _init_(self, name):\n        self.name = name\na = Pet(\"咪咪\")",
+    "error": "TypeError"
+  },
+  {
+    "page": 13,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def eat(self, n):\n        food = self.food + n\na = Pet(\"咪咪\")\na.eat(3)\na.eat(2)\nprint(a.name, \"吃了\", a.food)",
+    "stdout": "咪咪 吃了 0\n"
+  },
+  {
+    "page": 13,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def eat(self, n):\n        self.food = self.food + n\na = Pet(\"咪咪\")\na.eat(3)\na.eat(2)\nprint(a.name, \"吃了\", a.food)",
+    "stdout": "咪咪 吃了 5\n"
+  },
+  {
+    "page": 17,
+    "code": "class Book:\n    def __init__(self, title):\n        self.title = title\n        self.out = False\nb = Book(\"西游记\")\nprint(b.title, b.out)",
+    "stdout": "西游记 False\n"
+  }
+]

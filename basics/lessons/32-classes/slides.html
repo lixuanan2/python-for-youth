@@ -1,0 +1,315 @@
+<!-- cover -->
+<section class="slide lay-cover" aria-label="类（上）" data-chapter="开始">
+  <p class="kicker r"># LESSON 32</p>
+  <div class="cover-row"><b class="r">画图纸</b><div class="wire r d1"><i></i><span>class</span></div><b class="r d2">造几只</b></div>
+  <p class="headline r d3">类（上）：自己造一种东西</p>
+  <p class="say r d3">学完你能画一张宠物的图纸，照着造好几只，每只管自己的数据、做自己的动作。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- the problem -->
+<section class="slide clay lay-notes" aria-label="每只宠物都手抄一本字典">
+  <h2 class="t r">每只宠物，都手抄一本字典</h2>
+  <div class="notes">
+    <div class="slip r d1 long"><small>第一只</small><pre>"food": 0</pre></div>
+    <div class="slip r d2 long"><small>第二只，抄错了</small><pre>"fod": 0</pre></div>
+    <div class="slip tilt r d3 long"><small>eat(b, 3)</small><pre>一喂就出错</pre></div>
+  </div>
+  <p class="say r d3">第 29 课用字典装宠物，eat 写在外面。宠物一多，每只都要手抄一遍字典；抄错一个键，要等喂它的时候才出错。</p>
+  <p class="say tip r d3">生活里：玩具厂先画好一张图纸，照着做出很多个，每个都一样齐全，各是各的。先想一想：能不能先画图纸，再照着造？</p>
+  <div class="foot"></div>
+</section>
+
+<!-- make one -->
+<section class="slide lay-walk" aria-label="照图纸造一只" data-steps="4" data-at="4" data-chapter="图纸">
+  <h2 class="t">照图纸造一只</h2>
+  <div class="editor"><div class="tab">one_pet.py</div>
+<pre class="code" data-file="solutions/01_one_pet.py" data-light="1:1 6:2 2:2 3-4:3 7:4"></pre></div>
+  <div class="turns">
+    <p class="say only1">class Pet: 是一张图纸，名字习惯首字母大写。图纸画好了，还一只都没有。</p>
+    <p class="say only2">Pet("咪咪") 照图纸造一只。造的时候先运行 __init__（前后各两条下划线），“咪咪”交给 name。</p>
+    <p class="say only3">self 就是正在造的这一只。self.name = name、self.food = 0：给这一只放两个盒子。</p>
+    <p class="say only4">造好的这一只放进 a。a.name、a.food 用点取出这一只的盒子。</p>
+  </div>
+  <a class="ide step s4">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="box step longest"><i>图纸</i><b>Pet</b></div>
+    <div class="box step s3 longest"><i>造好的这一只</i><b>咪咪，0</b></div>
+    <div class="box out step s4 longest"><i>输出</i><b>咪咪 0</b></div>
+  </div>
+</section>
+
+<!-- two pets -->
+<section class="slide lay-columns" aria-label="造两只，各管各的" data-steps="2" data-at="2">
+  <h2 class="t">造两只，各管各的</h2>
+  <div class="vs">
+    <div><h3>图纸和第 3 页一样</h3><pre style="font-size:40px">a = Pet("咪咪")
+b = Pet("球球")
+a.food = 3
+print(a.name, a.food)
+print(b.name, b.food)</pre></div>
+    <div><h3>输出</h3><p class="res step s2" style="font-size:60px">咪咪 3<br>球球 0</p></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">同一张图纸，造了两只。只改了 a.food。</p>
+    <p class="say step s2">造 a 的时候，self 是 a；造 b 的时候，self 是 b。两只各有自己的 food 盒子，改 a 的，b 不动。</p>
+  </div>
+  <a class="ide step s2" data-code="class Pet:
+    def __init__(self, name):
+        self.name = name
+        self.food = 0
+
+a = Pet(&quot;咪咪&quot;)
+b = Pet(&quot;球球&quot;)
+a.food = 3
+print(a.name, a.food)
+print(b.name, b.food)">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: two values -->
+<section class="slide lay-ask" aria-label="小测：造的时候给两个数">
+  <h2 class="t r">小测：造的时候给两个数，最后输出什么？</h2>
+  <div class="editor r d1"><div class="tab">pets.py</div>
+<pre class="code">class Pet:
+    def __init__(self, name, food):
+        self.name = name
+        self.food = food
+
+a = Pet("咪咪", 2)
+b = Pet("球球", a.food + 1)
+a.food = 10
+print(a.food, b.food)</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！b.food 是造的时候算好的 3，后来改 a，b 不变。"><i>1</i>10 3</button>
+    <button type="button" data-fb="b.food 是造的时候算好放进去的，不会跟着 a 再算一遍。"><i>2</i>10 11</button>
+    <button type="button" data-fb="第 8 行把 a.food 改成了 10。"><i>3</i>2 3</button>
+    <button type="button" data-fb="__init__ 可以有好几个参数，造的时候按顺序给。"><i>4</i>报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- a method -->
+<section class="slide lay-columns" aria-label="把动作写进图纸" data-steps="3" data-at="3" data-chapter="方法">
+  <h2 class="t">把动作写进图纸</h2>
+  <div class="vs">
+    <div><h3>第 29 课：函数在外面</h3><pre style="font-size:30px">def eat(pet, n):
+    pet["food"] += n
+game = {"name": "咪咪", "food": 0}
+eat(game, 3)
+eat(game, 2)
+print(game["food"])</pre><p class="res step s3" style="font-size:52px">5</p>
+      <div class="turns">
+        <p class="say only1">写在图纸里的函数叫方法，第一个参数也是 self。</p>
+        <p class="say only2">a.eat(3)：让 a 这一只吃 3 份。方法里的 self 就是 a，3 交给 n。调用时不写 self。</p>
+        <p class="say step s3">两边都输出 5。eat(game, 3) 变成 a.eat(3)：括号里的第一个，搬到了点的前面。</p>
+      </div></div>
+    <div><h3>这节课：方法在图纸里</h3><pre style="font-size:30px">class Pet:
+    def __init__(self, name):
+        self.name = name
+        self.food = 0
+    def eat(self, n):
+        self.food += n
+a = Pet("咪咪")
+a.eat(3)
+a.eat(2)
+print(a.food)</pre><p class="res step s3" style="font-size:52px">5</p></div>
+  </div>
+  <a class="ide step s3" data-code-file="solutions/02_eat.py">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- predict: c = a -->
+<section class="slide dark lay-predict" aria-label="猜一猜：c = a" data-steps="2" data-at="2">
+  <h2 class="t">猜一猜：c = a，喂 c，a 变吗？</h2>
+  <div class="editor"><div class="tab">main（图纸是第 6 页的）</div>
+<pre class="code">a = Pet("咪咪")
+c = a
+c.eat(3)
+print(a.food)</pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short"><small>屏幕上</small><pre>3</pre></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">只喂了 c，a 吃没吃？</p>
+    <p class="say step s2">变了。和第 19 课的列表一样，c = a 不会再造一只，c 和 a 找到的是同一只。想要两只，就再写一次 Pet("咪咪")。</p>
+  </div>
+  <a class="ide step s2">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- worked example: who is fuller -->
+<section class="slide lay-columns" aria-label="例题：两只宠物比饱" data-steps="3" data-at="3" data-chapter="比饱">
+  <h2 class="t">例题：两只宠物比饱</h2>
+  <div class="vs">
+    <div><h3>图纸是第 6 页的</h3><pre style="font-size:30px">a = Pet("咪咪")
+b = Pet("球球")
+for i in range(3):
+    two = input().split()
+    a.eat(int(two[0]))
+    b.eat(int(two[1]))
+if a.food &gt; b.food:
+    print(a.name, "更饱")
+elif b.food &gt; a.food:
+    print(b.name, "更饱")
+else:
+    print("一样饱")</pre></div>
+    <div><h3>输入三行</h3><pre style="font-size:40px">2 1
+0 3
+1 1</pre><p class="res step s2" style="font-size:44px">咪咪 3，球球 5</p><p class="res step s3" style="font-size:52px">球球 更饱</p>
+      <div class="turns">
+        <p class="say only1">一张图纸造两只。每行两个数：咪咪吃几份、球球吃几份。</p>
+        <p class="say only2">每行拆开，各喂各的：咪咪 2 + 0 + 1 = 3，球球 1 + 3 + 1 = 5。</p>
+        <p class="say step s3">喂完比 food，谁多谁更饱；一样多就说“一样饱”。</p>
+      </div></div>
+  </div>
+  <a class="ide step s3" data-code-file="solutions/03_fuller.py">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: who ate what -->
+<section class="slide lay-ask" aria-label="小测：各吃了几份">
+  <h2 class="t r">小测：最后各吃了几份？</h2>
+  <div class="editor r d1"><div class="tab">main（图纸是第 6 页的）</div>
+<pre class="code">a = Pet("咪咪")
+b = Pet("球球")
+a.eat(2)
+b.eat(a.food)
+a.eat(1)
+print(a.food, b.food)</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！b 吃的是那时候 a.food 的 2；a 后来又吃 1，变成 3。"><i>1</i>3 2</button>
+    <button type="button" data-fb="b.eat(a.food) 的时候，a 还只吃了 2。"><i>2</i>3 3</button>
+    <button type="button" data-fb="b.eat(a.food) 让 b 也吃了。"><i>3</i>3 0</button>
+    <button type="button" data-fb="a 最后还吃了 1。"><i>4</i>2 2</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- your turn -->
+<section class="slide lay-try" aria-label="加一个 play">
+  <div class="band r"><b>动手<br>改一改</b><span>方法交回一句话，外面 print。</span></div>
+  <div class="turn">
+    <h2 class="r d1">加一个 play</h2>
+    <p class="say r d1">在图纸里加方法 play(self)：吃过东西（food 大于 0）就少一份，交回“咪咪 玩得很开心”；没吃过就交回“咪咪 饿了，不想玩”。</p>
+    <div class="sheet two r d2"><div><small>程序里</small><pre style="font-size:40px">a.eat(1)
+print(a.play())
+print(a.play())</pre></div><div><small>输出</small><pre style="font-size:40px">咪咪 玩得很开心
+咪咪 饿了，不想玩</pre></div></div>
+  </div>
+  <a class="ide r d3" data-code-file="starter/04_play.py">▶ 在 IDE 开始改</a>
+</section>
+
+<!-- review quiz -->
+<section class="slide lay-ask" aria-label="回顾：读出来加起来">
+  <h2 class="t r">回顾第 30 课：输出什么？</h2>
+  <div class="editor r d1"><div class="tab">review.py</div>
+<pre class="code">with open("a.txt", "w") as f:
+    f.write("3\n")
+    f.write("4\n")
+total = 0
+with open("a.txt") as f:
+    for line in f:
+        total += int(line)
+print(total)</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！每行读出 &quot;3\n&quot;、&quot;4\n&quot;，int 会把末尾的换行去掉。"><i>1</i>7</button>
+    <button type="button" data-fb="int(line) 是数，加起来是 7，不是拼起来。"><i>2</i>34</button>
+    <button type="button" data-fb="print 只在最后运行一次。"><i>3</i>3 和 4 两行</button>
+    <button type="button" data-fb="int 能处理末尾的换行。"><i>4</i>报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- common mistakes -->
+<section class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
+  <h2 class="t r">这节课常见的三种错误</h2>
+  <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
+  <div class="ledger" style="--key:560px;--mid:620px">
+    <div class="r d1"><code style="font-size:38px">def eat(n):</code><b style="font-size:38px">def eat(self, n):</b><span>方法的第一个参数是 self：调用时不写，定义时要写</span></div>
+    <div class="r d2"><code style="font-size:38px">a = Pet</code><b style="font-size:38px">a = Pet("咪咪")</b><span>不加括号拿到的是图纸，没有造出一只</span></div>
+    <div class="r d3"><code style="font-size:38px">def _init_(…):</code><b style="font-size:38px">def __init__(…):</b><span>前后各两条下划线，拼错了造的时候不会运行</span></div>
+  </div>
+  <p class="say r d3">三种都会报错。看报错说的是哪一行，再对一对这三样。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- bug hunt -->
+<section class="slide dark lay-ask" aria-label="找错：吃了两次还是 0">
+  <h2 class="t r">找错：吃了两次，怎么还是 0？</h2>
+  <div class="editor r d1"><div class="tab">pet.py（只阅读）</div>
+<pre class="code pick" data-bug="6" data-yes="找到了！food = … 只是方法里一个新名字，用完就没了。写 self.food = self.food + n，才是这一只的盒子。" data-no="这一行没问题。想一想：吃的那一行，改的是谁的 food？"><span class="ln"><span class="k">class</span> Pet:</span><span class="ln">    <span class="k">def</span> <span class="f">__init__</span>(self, name):</span><span class="ln">        self.name = name</span><span class="ln">        self.food = <span class="m">0</span></span><span class="ln">    <span class="k">def</span> <span class="f">eat</span>(self, n):</span><span class="ln">        food = self.food + n</span><span class="ln">a = <span class="f">Pet</span>(<span class="s">"咪咪"</span>)</span><span class="ln">a.<span class="f">eat</span>(<span class="m">3</span>)</span><span class="ln">a.<span class="f">eat</span>(<span class="m">2</span>)</span><span class="ln"><span class="f">print</span>(a.name, <span class="s">"吃了"</span>, a.food)</span></pre></div>
+  <p class="say r d2">应该输出“咪咪 吃了 5”，程序却输出“咪咪 吃了 0”。点出该改的那一行。</p>
+  <p class="fb" data-empty="点代码里的一行"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- challenge -->
+<section class="slide clay lay-notes challenge" aria-label="存钱罐" data-chapter="挑战">
+  <p class="kicker r"># 自己挑战</p>
+  <h2 class="big r d1">存钱罐</h2>
+  <p class="say r d2">写一张存钱罐的图纸 Piggy：造的时候里面 0 元；put(n) 存 n 元；take(n) 取 n 元，<b>钱够才取，交回 True，不够就不取，交回 False</b>。<br>第一行输入几条命令，下面每行一条：存 10 或 取 3。取不到就说“不够，只有 几 元”，做完说“还剩 几 元”。</p>
+  <div class="slip tilt2 r d3 long" style="width:480px"><small>输入</small><pre style="white-space:pre">4
+存 10
+取 3
+取 20
+存 5</pre><small>输出</small><pre style="white-space:pre">不够，只有 7 元
+还剩 12 元</pre></div>
+  <div class="go r d3"><a class="ide" data-code-file="starter/05_piggy.py">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="foot"></div>
+</section>
+
+<!-- hints -->
+<section class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+  <h2 class="t">卡住了？一次看一条提示</h2>
+  <div class="hints">
+    <p class="step"><i>提示 1</i><span>__init__(self) 只有 self 一个参数，里面只要 self.money = 0。</span></p>
+    <p class="step s2"><i>提示 2</i><span>take 里先比较 n 和 self.money：够就减，return True；不够就 return False。方法里不说话。</span></p>
+    <p class="step s3"><i>提示 3</i><span>每行 op = input().split()：op[0] 是“存”或“取”，op[1] 转成 int 交给方法。取钱写 if not p.take(…)，取不到再 print。</span></p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- @answer 02 lines 1-10 | 钱够不够在 take 里判断，交回结果，外面再说话。 -->
+
+<!-- review -->
+<section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+  <h2 class="big">说得清吗？</h2>
+  <div class="hints qa">
+    <p><i>Q1</i><span>方法的第一个参数 self 是什么？调用时为什么不写？<em class="step s2">　self 是点前面的那一只。a.eat(3) 时，Python 自己把 a 放进 self。</em></span></p>
+    <p><i>Q2</i><span>字典加外面的函数，和用图纸造宠物，有什么不同？<em class="step s3">　盒子的名字只在图纸里写一次，每只都一样齐全；动作写在图纸里，跟着宠物走。</em></span></p>
+    <p><i>Q3</i><span>图书馆的书要记书名、借没借出，图纸怎么开头？<em class="step s4">　class Book:，__init__(self, title) 里写 self.title = title、self.out = False。</em></span></p>
+  </div>
+  <p class="say only1">先自己说一说，再翻下一步看答案。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- cheat sheet -->
+<section class="slide lay-columns" aria-label="速查卡">
+  <h2 class="t r">速查卡</h2>
+  <div class="sheet3" style="--key:880px">
+    <div class="r d1"><code>class Pet:</code><span>一张图纸，在 Python 里叫类</span></div>
+    <div class="r d1"><code>def __init__(self, name):</code><span>造的时候先做</span></div>
+    <div class="r d2"><code>self.food = 0</code><span>给这一只放一个盒子</span></div>
+    <div class="r d2"><code>a = Pet("咪咪")</code><span>照图纸造一只</span></div>
+    <div class="r d3"><code>a.eat(3)</code><span>方法：括号里第一个搬到点前面</span></div>
+    <div class="r d3"><code>c = a</code><span>同一只，不是再造一只</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- later -->
+<section class="slide lay-columns" aria-label="后面再学">
+  <h2 class="t r">这些后面再学</h2>
+  <div class="later">
+    <div class="r d1"><code>set_food(n)</code><span>只让方法改数据，改之前先检查（第 33 课）</span></div>
+    <div class="r d2"><code>__str__</code><span>print 一只宠物时，说一句人能看懂的话（第 33 课）</span></div>
+    <div class="r d3"><code>[Pet("咪咪"), …]</code><span>一排宠物放进列表（第 33 课）</span></div>
+  </div>
+  <p class="say r d3">今天学会了画图纸、照着造。一张图纸，造好几只。</p>
+  <div class="foot"></div>
+</section>

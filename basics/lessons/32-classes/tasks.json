@@ -1,0 +1,71 @@
+[
+  {
+    "id": "B",
+    "role": "语法小演示",
+    "page": 3,
+    "starter": "starter/01_one_pet.py",
+    "solution": "solutions/01_one_pet.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "咪咪 0\n",
+    "description": "照图纸造一只宠物。"
+  },
+  {
+    "id": "C",
+    "role": "语法小演示",
+    "page": 6,
+    "starter": "starter/02_eat.py",
+    "solution": "solutions/02_eat.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "5\n",
+    "description": "图纸里的方法：a.eat(3)。"
+  },
+  {
+    "id": "D",
+    "role": "基础例题",
+    "page": 8,
+    "starter": "starter/03_fuller.py",
+    "solution": "solutions/03_fuller.py",
+    "scope": "三行，每行两个整数",
+    "sample_input": "2 1\n0 3\n1 1\n",
+    "sample_output": "球球 更饱\n",
+    "description": "两只宠物各吃各的，比谁更饱。"
+  },
+  {
+    "id": "01",
+    "role": "学生小改写",
+    "page": 10,
+    "starter": "starter/04_play.py",
+    "solution": "solutions/04_play.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "咪咪 玩得很开心\n咪咪 饿了，不想玩\n",
+    "description": "在图纸里加方法 play，交回一句话。",
+    "brief": {
+      "title": "加一个 play",
+      "goal": [
+        "在图纸里加方法 play(self)：吃过东西（food 大于 0）就少一份，交回“咪咪 玩得很开心”；没吃过就交回“咪咪 饿了，不想玩”。"
+      ],
+      "hint": "方法交回一句话，外面 print。"
+    }
+  },
+  {
+    "id": "02",
+    "role": "独立迁移",
+    "page": 14,
+    "starter": "starter/05_piggy.py",
+    "solution": "solutions/05_piggy.py",
+    "scope": "第一行命令条数，下面每行“存 n”或“取 n”",
+    "sample_input": "4\n存 10\n取 3\n取 20\n存 5\n",
+    "sample_output": "不够，只有 7 元\n还剩 12 元\n",
+    "description": "存钱罐的图纸：钱够才取。",
+    "brief": {
+      "title": "存钱罐",
+      "goal": [
+        "写一张存钱罐的图纸 Piggy：造的时候里面 0 元；put(n) 存 n 元；take(n) 取 n 元，钱够才取，交回 True，不够就不取，交回 False。",
+        "第一行输入几条命令，下面每行一条：存 10 或 取 3。取不到就说“不够，只有 几 元”，做完说“还剩 几 元”。"
+      ]
+    }
+  }
+]
