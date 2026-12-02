@@ -290,6 +290,7 @@ pre.code{font:400 var(--fs,62px)/1.55 var(--code);padding:30px 36px 34px 0;white
 .vs h3{font:700 48px var(--text);margin-bottom:12px}
 .vs .res{font:800 130px/1.2 var(--code);color:var(--clay)}
 .vs .f{color:var(--clay)}
+.vs .editor pre.code{font:400 var(--fs,48px)/1.55 var(--code)}  /* a code box in a column keeps its own size and line numbers */
 
 /* === TEXT TO NUMBER === */
 .morph{position:absolute;left:96px;right:96px;top:220px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center}
@@ -747,7 +748,7 @@ dialog p{color:var(--muted);font-size:15px}
 /* Several sentences that stay, one under another (sentences taking turns may be one of them). */
 .slide[class*=" lay-"] .says{display:flex;flex-direction:column;gap:24px}
 /* A part inside a cell (the right column, the answer, sentences taking turns) follows the cell, whatever place it has alone. */
-.slide[class*=" lay-"] :is(.right,.answer,.turns,.says,.go,.mods)>:where(:not(.free)){position:relative;left:auto;right:auto;top:auto;bottom:auto}
+.slide[class*=" lay-"] :is(.right,.answer,.turns,.says,.go,.mods,.vs>div)>:where(:not(.free)){position:relative;left:auto;right:auto;top:auto;bottom:auto}
 .slide[class*=" lay-"] :is(.right,.answer,.turns,.go) :is(.crate,.slip,.ide,.live-out):where(:not(.free)){position:relative;left:auto;right:auto;top:auto;bottom:auto}
 /* A comment in a code box the build coloured. */
 .slide[class*=" lay-"] .code .c{color:#77746b}
@@ -962,29 +963,17 @@ print(b.name, b.food)">▶ 在 IDE 打开</a>
 <section id="page-6" class="slide lay-columns" aria-label="把动作写进图纸" data-steps="3" data-at="3" data-chapter="方法">
   <h2 class="t">把动作写进图纸</h2>
   <div class="vs">
-    <div><h3>第 29 课：函数在外面</h3><pre style="font-size:30px">def eat(pet, n):
-    pet["food"] += n
-game = {"name": "咪咪", "food": 0}
-eat(game, 3)
-eat(game, 2)
-print(game["food"])</pre><p class="res step s3" style="font-size:52px">5</p>
+    <div><div class="editor" style="--fs:30px"><div class="tab">第 29 课：函数在外面</div>
+<pre class="code"><span class="ln"><span class="k">def</span> <span class="f">eat</span>(pet, n):</span><span class="ln">    pet[<span class="s">"food"</span>] += n</span><span class="ln">game = {<span class="s">"name"</span>: <span class="s">"咪咪"</span>, <span class="s">"food"</span>: <span class="m">0</span>}</span><span class="ln"><span class="f">eat</span>(game, <span class="m">3</span>)</span><span class="ln"><span class="f">eat</span>(game, <span class="m">2</span>)</span><span class="ln"><span class="f">print</span>(game[<span class="s">"food"</span>])</span></pre></div><p class="res step s3" style="font-size:52px">5</p>
       <div class="turns">
         <p class="say only1">写在图纸里的函数叫方法，第一个参数也是 self。</p>
         <p class="say only2">a.eat(3)：让 a 这一只吃 3 份。方法里的 self 就是 a，3 交给 n。调用时不写 self。</p>
         <p class="say step s3">两边都输出 5。eat(game, 3) 变成 a.eat(3)：括号里的第一个，搬到了点的前面。</p>
-      </div></div>
-    <div><h3>这节课：方法在图纸里</h3><pre style="font-size:30px">class Pet:
-    def __init__(self, name):
-        self.name = name
-        self.food = 0
-    def eat(self, n):
-        self.food += n
-a = Pet("咪咪")
-a.eat(3)
-a.eat(2)
-print(a.food)</pre><p class="res step s3" style="font-size:52px">5</p></div>
+      </div>
+      <div class="go"><a class="ide step s3" data-code="class Pet:&#10;    def __init__(self, name):&#10;        self.name = name&#10;        self.food = 0&#10;    def eat(self, n):&#10;        self.food += n&#10;&#10;a = Pet(&quot;咪咪&quot;)&#10;a.eat(3)&#10;a.eat(2)&#10;print(a.food)&#10;">▶ 在 IDE 打开</a></div></div>
+    <div><div class="editor" style="--fs:30px"><div class="tab">这节课：方法在图纸里</div>
+<pre class="code"><span class="ln">class Pet:</span><span class="ln">    <span class="k">def</span> <span class="f">__init__</span>(self, name):</span><span class="ln">        self.name = name</span><span class="ln">        self.food = <span class="m">0</span></span><span class="ln">    <span class="k">def</span> <span class="f">eat</span>(self, n):</span><span class="ln">        self.food += n</span><span class="ln">a = <span class="f">Pet</span>(<span class="s">"咪咪"</span>)</span><span class="ln">a.<span class="f">eat</span>(<span class="m">3</span>)</span><span class="ln">a.<span class="f">eat</span>(<span class="m">2</span>)</span><span class="ln"><span class="f">print</span>(a.food)</span></pre></div><p class="res step s3" style="font-size:52px">5</p></div>
   </div>
-  <a class="ide step s3" data-code="class Pet:&#10;    def __init__(self, name):&#10;        self.name = name&#10;        self.food = 0&#10;    def eat(self, n):&#10;        self.food += n&#10;&#10;a = Pet(&quot;咪咪&quot;)&#10;a.eat(3)&#10;a.eat(2)&#10;print(a.food)&#10;">▶ 在 IDE 打开</a>
   <div class="foot"></div>
 </section>
 
@@ -1009,18 +998,8 @@ print(a.food)</pre><p class="res step s3" style="font-size:52px">5</p></div>
 <section id="page-8" class="slide lay-columns" aria-label="例题：两只宠物比饱" data-steps="3" data-at="3" data-chapter="比饱">
   <h2 class="t">例题：两只宠物比饱</h2>
   <div class="vs">
-    <div><h3>图纸是第 6 页的</h3><pre style="font-size:30px">a = Pet("咪咪")
-b = Pet("球球")
-for i in range(3):
-    two = input().split()
-    a.eat(int(two[0]))
-    b.eat(int(two[1]))
-if a.food &gt; b.food:
-    print(a.name, "更饱")
-elif b.food &gt; a.food:
-    print(b.name, "更饱")
-else:
-    print("一样饱")</pre></div>
+    <div><div class="editor" style="--fs:30px"><div class="tab">图纸是第 6 页的</div>
+<pre class="code"><span class="ln">a = <span class="f">Pet</span>(<span class="s">"咪咪"</span>)</span><span class="ln">b = <span class="f">Pet</span>(<span class="s">"球球"</span>)</span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">3</span>):</span><span class="ln">    two = <span class="f">input</span>().<span class="f">split</span>()</span><span class="ln">    a.<span class="f">eat</span>(<span class="f">int</span>(two[<span class="m">0</span>]))</span><span class="ln">    b.<span class="f">eat</span>(<span class="f">int</span>(two[<span class="m">1</span>]))</span><span class="ln"><span class="k">if</span> a.food &gt; b.food:</span><span class="ln">    <span class="f">print</span>(a.name, <span class="s">"更饱"</span>)</span><span class="ln"><span class="k">elif</span> b.food &gt; a.food:</span><span class="ln">    <span class="f">print</span>(b.name, <span class="s">"更饱"</span>)</span><span class="ln"><span class="k">else</span>:</span><span class="ln">    <span class="f">print</span>(<span class="s">"一样饱"</span>)</span></pre></div></div>
     <div><h3>输入三行</h3><pre style="font-size:40px">2 1
 0 3
 1 1</pre><p class="res step s2" style="font-size:44px">咪咪 3，球球 5</p><p class="res step s3" style="font-size:52px">球球 更饱</p>
@@ -1028,9 +1007,9 @@ else:
         <p class="say only1">一张图纸造两只。每行两个数：咪咪吃几份、球球吃几份。</p>
         <p class="say only2">每行拆开，各喂各的：咪咪 2 + 0 + 1 = 3，球球 1 + 3 + 1 = 5。</p>
         <p class="say step s3">喂完比 food，谁多谁更饱；一样多就说“一样饱”。</p>
-      </div></div>
+      </div>
+      <div class="go"><a class="ide step s3" data-code="class Pet:&#10;    def __init__(self, name):&#10;        self.name = name&#10;        self.food = 0&#10;    def eat(self, n):&#10;        self.food += n&#10;&#10;a = Pet(&quot;咪咪&quot;)&#10;b = Pet(&quot;球球&quot;)&#10;for i in range(3):&#10;    two = input().split()&#10;    a.eat(int(two[0]))&#10;    b.eat(int(two[1]))&#10;if a.food &gt; b.food:&#10;    print(a.name, &quot;更饱&quot;)&#10;elif b.food &gt; a.food:&#10;    print(b.name, &quot;更饱&quot;)&#10;else:&#10;    print(&quot;一样饱&quot;)&#10;">▶ 在 IDE 打开</a></div></div>
   </div>
-  <a class="ide step s3" data-code="class Pet:&#10;    def __init__(self, name):&#10;        self.name = name&#10;        self.food = 0&#10;    def eat(self, n):&#10;        self.food += n&#10;&#10;a = Pet(&quot;咪咪&quot;)&#10;b = Pet(&quot;球球&quot;)&#10;for i in range(3):&#10;    two = input().split()&#10;    a.eat(int(two[0]))&#10;    b.eat(int(two[1]))&#10;if a.food &gt; b.food:&#10;    print(a.name, &quot;更饱&quot;)&#10;elif b.food &gt; a.food:&#10;    print(b.name, &quot;更饱&quot;)&#10;else:&#10;    print(&quot;一样饱&quot;)&#10;">▶ 在 IDE 打开</a>
   <div class="foot"></div>
 </section>
 
@@ -1083,9 +1062,9 @@ print(a.play())</pre></div><div><small>输出</small><pre style="font-size:40px"
   <h2 class="t r">这节课常见的三种错误</h2>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:560px;--mid:620px">
-    <div class="r d1"><code style="font-size:38px">def eat(n):</code><b style="font-size:38px">def eat(self, n):</b><span>方法的第一个参数是 self：调用时不写，定义时要写</span></div>
-    <div class="r d2"><code style="font-size:38px">a = Pet</code><b style="font-size:38px">a = Pet("咪咪")</b><span>不加括号拿到的是图纸，没有造出一只</span></div>
-    <div class="r d3"><code style="font-size:38px">def _init_(…):</code><b style="font-size:38px">def __init__(…):</b><span>前后各两条下划线，拼错了造的时候不会运行</span></div>
+    <div class="r d1"><code style="font-size:38px">def eat(n):</code><b style="font-size:38px">def eat(self, n):</b><span>定义时第一个写 self，调用时不写</span></div>
+    <div class="r d2"><code style="font-size:38px">a = Pet</code><b style="font-size:38px">a = Pet("咪咪")</b><span>不加括号是图纸，没造出一只</span></div>
+    <div class="r d3"><code style="font-size:38px">def _init_(…):</code><b style="font-size:38px">def __init__(…):</b><span>前后各两条下划线，拼错不会运行</span></div>
   </div>
   <p class="say r d3">三种都会报错。看报错说的是哪一行，再对一对这三样。</p>
   <div class="foot"></div>

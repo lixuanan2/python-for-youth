@@ -94,18 +94,21 @@ print(a.food, b.food)</pre></div>
 <section class="slide lay-columns" aria-label="把动作写进图纸" data-steps="3" data-at="3" data-chapter="方法">
   <h2 class="t">把动作写进图纸</h2>
   <div class="vs">
-    <div><h3>第 29 课：函数在外面</h3><pre style="font-size:30px">def eat(pet, n):
+    <div><div class="editor" style="--fs:30px"><div class="tab">第 29 课：函数在外面</div>
+<pre class="code">def eat(pet, n):
     pet["food"] += n
 game = {"name": "咪咪", "food": 0}
 eat(game, 3)
 eat(game, 2)
-print(game["food"])</pre><p class="res step s3" style="font-size:52px">5</p>
+print(game["food"])</pre></div><p class="res step s3" style="font-size:52px">5</p>
       <div class="turns">
         <p class="say only1">写在图纸里的函数叫方法，第一个参数也是 self。</p>
         <p class="say only2">a.eat(3)：让 a 这一只吃 3 份。方法里的 self 就是 a，3 交给 n。调用时不写 self。</p>
         <p class="say step s3">两边都输出 5。eat(game, 3) 变成 a.eat(3)：括号里的第一个，搬到了点的前面。</p>
-      </div></div>
-    <div><h3>这节课：方法在图纸里</h3><pre style="font-size:30px">class Pet:
+      </div>
+      <div class="go"><a class="ide step s3" data-code-file="solutions/02_eat.py">▶ 在 IDE 打开</a></div></div>
+    <div><div class="editor" style="--fs:30px"><div class="tab">这节课：方法在图纸里</div>
+<pre class="code">class Pet:
     def __init__(self, name):
         self.name = name
         self.food = 0
@@ -114,9 +117,8 @@ print(game["food"])</pre><p class="res step s3" style="font-size:52px">5</p>
 a = Pet("咪咪")
 a.eat(3)
 a.eat(2)
-print(a.food)</pre><p class="res step s3" style="font-size:52px">5</p></div>
+print(a.food)</pre></div><p class="res step s3" style="font-size:52px">5</p></div>
   </div>
-  <a class="ide step s3" data-code-file="solutions/02_eat.py">▶ 在 IDE 打开</a>
   <div class="foot"></div>
 </section>
 
@@ -144,7 +146,8 @@ print(a.food)</pre></div>
 <section class="slide lay-columns" aria-label="例题：两只宠物比饱" data-steps="3" data-at="3" data-chapter="比饱">
   <h2 class="t">例题：两只宠物比饱</h2>
   <div class="vs">
-    <div><h3>图纸是第 6 页的</h3><pre style="font-size:30px">a = Pet("咪咪")
+    <div><div class="editor" style="--fs:30px"><div class="tab">图纸是第 6 页的</div>
+<pre class="code">a = Pet("咪咪")
 b = Pet("球球")
 for i in range(3):
     two = input().split()
@@ -155,7 +158,7 @@ if a.food &gt; b.food:
 elif b.food &gt; a.food:
     print(b.name, "更饱")
 else:
-    print("一样饱")</pre></div>
+    print("一样饱")</pre></div></div>
     <div><h3>输入三行</h3><pre style="font-size:40px">2 1
 0 3
 1 1</pre><p class="res step s2" style="font-size:44px">咪咪 3，球球 5</p><p class="res step s3" style="font-size:52px">球球 更饱</p>
@@ -163,9 +166,9 @@ else:
         <p class="say only1">一张图纸造两只。每行两个数：咪咪吃几份、球球吃几份。</p>
         <p class="say only2">每行拆开，各喂各的：咪咪 2 + 0 + 1 = 3，球球 1 + 3 + 1 = 5。</p>
         <p class="say step s3">喂完比 food，谁多谁更饱；一样多就说“一样饱”。</p>
-      </div></div>
+      </div>
+      <div class="go"><a class="ide step s3" data-code-file="solutions/03_fuller.py">▶ 在 IDE 打开</a></div></div>
   </div>
-  <a class="ide step s3" data-code-file="solutions/03_fuller.py">▶ 在 IDE 打开</a>
   <div class="foot"></div>
 </section>
 
@@ -230,9 +233,9 @@ print(total)</pre></div>
   <h2 class="t r">这节课常见的三种错误</h2>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:560px;--mid:620px">
-    <div class="r d1"><code style="font-size:38px">def eat(n):</code><b style="font-size:38px">def eat(self, n):</b><span>方法的第一个参数是 self：调用时不写，定义时要写</span></div>
-    <div class="r d2"><code style="font-size:38px">a = Pet</code><b style="font-size:38px">a = Pet("咪咪")</b><span>不加括号拿到的是图纸，没有造出一只</span></div>
-    <div class="r d3"><code style="font-size:38px">def _init_(…):</code><b style="font-size:38px">def __init__(…):</b><span>前后各两条下划线，拼错了造的时候不会运行</span></div>
+    <div class="r d1"><code style="font-size:38px">def eat(n):</code><b style="font-size:38px">def eat(self, n):</b><span>定义时第一个写 self，调用时不写</span></div>
+    <div class="r d2"><code style="font-size:38px">a = Pet</code><b style="font-size:38px">a = Pet("咪咪")</b><span>不加括号是图纸，没造出一只</span></div>
+    <div class="r d3"><code style="font-size:38px">def _init_(…):</code><b style="font-size:38px">def __init__(…):</b><span>前后各两条下划线，拼错不会运行</span></div>
   </div>
   <p class="say r d3">三种都会报错。看报错说的是哪一行，再对一对这三样。</p>
   <div class="foot"></div>

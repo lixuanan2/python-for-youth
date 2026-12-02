@@ -290,6 +290,7 @@ pre.code{font:400 var(--fs,62px)/1.55 var(--code);padding:30px 36px 34px 0;white
 .vs h3{font:700 48px var(--text);margin-bottom:12px}
 .vs .res{font:800 130px/1.2 var(--code);color:var(--clay)}
 .vs .f{color:var(--clay)}
+.vs .editor pre.code{font:400 var(--fs,48px)/1.55 var(--code)}  /* a code box in a column keeps its own size and line numbers */
 
 /* === TEXT TO NUMBER === */
 .morph{position:absolute;left:96px;right:96px;top:220px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center}
@@ -747,7 +748,7 @@ dialog p{color:var(--muted);font-size:15px}
 /* Several sentences that stay, one under another (sentences taking turns may be one of them). */
 .slide[class*=" lay-"] .says{display:flex;flex-direction:column;gap:24px}
 /* A part inside a cell (the right column, the answer, sentences taking turns) follows the cell, whatever place it has alone. */
-.slide[class*=" lay-"] :is(.right,.answer,.turns,.says,.go,.mods)>:where(:not(.free)){position:relative;left:auto;right:auto;top:auto;bottom:auto}
+.slide[class*=" lay-"] :is(.right,.answer,.turns,.says,.go,.mods,.vs>div)>:where(:not(.free)){position:relative;left:auto;right:auto;top:auto;bottom:auto}
 .slide[class*=" lay-"] :is(.right,.answer,.turns,.go) :is(.crate,.slip,.ide,.live-out):where(:not(.free)){position:relative;left:auto;right:auto;top:auto;bottom:auto}
 /* A comment in a code box the build coloured. */
 .slide[class*=" lay-"] .code .c{color:#77746b}
@@ -884,7 +885,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- the problem -->
-<section id="page-2" class="slide clay lay-notes" aria-label="要写一百行吗">
+<section id="page-2" class="slide clay lay-notes" aria-label="要写一百行吗" style="gap:40px">
   <h2 class="t r">从 1 数到 100，要写几行？</h2>
   <div class="notes">
     <div class="slip r d1 long"><small>不用循环，要写 100 行</small><pre>print(1)

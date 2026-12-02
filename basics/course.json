@@ -245,5 +245,10 @@
     "stage": "附加课程",
     "extra": 2,
     "structured": true
+  },
+  {
+    "title": "排行榜",
+    "stage": "附加课程",
+    "extra": 3
   }
 ]
