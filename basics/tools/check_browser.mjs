@@ -465,7 +465,9 @@ const INTERACT = `(async () => {
   return {
     shell,
     font: [400, 700, 800].every(w => document.fonts.check(w + ' 40px "JetBrains Mono"')),
-    badLinks: links.filter(a => !a.href.startsWith('https://') || a.target !== '_blank' || !new URL(a.href).searchParams.get(IDE.config.codeParam)).length,
+    badLinks: links.filter(a => !a.href.startsWith('https://') || a.target !== '_blank' || (a.dataset.lab
+      ? a.href !== IDE.lab(a.dataset.lab) || new URL(a.href).searchParams.getAll('path').join(' ') !== a.dataset.lab.trim().split(/\s+/).join(' ')
+      : !new URL(a.href).searchParams.get(IDE.config.codeParam))).length,
     links: links.length, quizzes, picks, gates, live, changed
   };
 })()`;

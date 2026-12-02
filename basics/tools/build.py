@@ -645,6 +645,23 @@ def file_encoding(path):
     return site().get('starter_encoding', 'utf-8') if starter else 'utf-8'
 
 
+def lab_files(lesson):
+    """The files the lab interface of the IDE opens for this lesson, from lessons/<id>/lab.json: {"main.ipynb":
+    "starter/main.py", "word_tools.py": "starter/word_tools.py"}. Each is a starter as students get it; a .ipynb holds it
+    as its one code cell. ide/prepare.py copies dist/<id>/lab/ into the IDE, so these are the only copies."""
+    plan = ROOT / 'lessons' / lesson['id'] / 'lab.json'
+    found = {}
+    for name, source in (json.loads(plan.read_text(encoding='utf-8')) if plan.is_file() else {}).items():
+        text = starter_text(lesson, source)
+        if name.endswith('.ipynb'):
+            cell = {'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': text}
+            text = json.dumps({'cells': [cell], 'metadata': {'kernelspec': {'display_name': 'Python (Pyodide)', 'language': 'python', 'name': 'python'},
+                                                             'language_info': {'name': 'python'}}, 'nbformat': 4, 'nbformat_minor': 5},
+                              ensure_ascii=False, indent=1) + '\n'
+        found[name] = text
+    return found
+
+
 def outputs():
     """Everything in dist/ that comes from a template, as {path: text}."""
     files = {DIST / 'index.html': render_index(course())}
@@ -654,6 +671,8 @@ def outputs():
         for file, _ in starters(lesson):
             name = file.relative_to(ROOT / 'lessons' / lesson['id']).as_posix()
             files[DIST / lesson['id'] / name] = starter_text(lesson, name)
+        for name, text in lab_files(lesson).items():
+            files[DIST / lesson['id'] / 'lab' / name] = text
     return files
 
 

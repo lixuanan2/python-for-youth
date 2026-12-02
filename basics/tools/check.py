@@ -567,6 +567,15 @@ def check_dist():
         assert said and int(said.group(1)) == pages, f'dist/index.html says {said and said.group(1)} pages for {lesson["id"]}, its deck has {pages}'
         page = builder.DIST / lesson['id'] / 'starter' / 'index.html'
         assert page.is_file() and page.read_text(encoding='utf-8') == builder.render_starter(lesson), f'Rebuild dist starter page: {lesson["id"]}'
+        lab = builder.lab_files(lesson)
+        for name, text in lab.items():
+            built = builder.DIST / lesson['id'] / 'lab' / name
+            assert built.is_file() and built.read_text(encoding='utf-8') == text, f'Rebuild dist: {lesson["id"]}/lab/{name}'
+        deck = (builder.DIST / lesson['id'] / 'index.html').read_text(encoding='utf-8')
+        for paths in re.findall(r'data-lab="([^"]*)"', deck):
+            for path in paths.split():
+                folder, _, name = path.partition('/')
+                assert folder == lesson['id'] and name in lab, f'{lesson["id"]}: a lab button opens {path}, but lab.json makes no such file for this lesson'
         stale = builder.stale_starters(lesson)
         assert not stale, f'Rebuild dist: {lesson["id"]} still has starters the lesson took out: {[f.name for f in stale]}'
         links += local_links(page)
