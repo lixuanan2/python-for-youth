@@ -84,6 +84,7 @@ for name in os.listdir():
 | [26](dist/26-binary-search/index.html) | 二分查找 | 19 |
 | [27](dist/27-break-continue/index.html) | break 和 continue | 19 |
 | [28](dist/28-f-strings/index.html) | f-string 格式化输出 | 19 |
+| [29](dist/29-mutation/index.html) | 函数改列表和字典 | 23 |
 | [30](dist/30-files/index.html) | 读写文件 | 25 |
 | [31](dist/31-modules/index.html) | 自己的模块 | 21 |
 | [附加 1](dist/x1-sets/index.html) | 集合 | 19 |
