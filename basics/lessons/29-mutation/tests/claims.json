@@ -1,0 +1,95 @@
+[
+  {
+    "page": 3,
+    "code": "def add_five(scores):\n    for i in range(len(scores)):\n        scores[i] += 5\na = [80, 95]\nadd_five(a)\nprint(a)\n",
+    "stdout": "[85, 100]\n"
+  },
+  {
+    "page": 4,
+    "code": "def plus(n):\n    n += 5\nx = 80\nplus(x)\nprint(x)\n",
+    "ide": true,
+    "stdout": "80\n"
+  },
+  {
+    "page": 5,
+    "code": "def clear(a):\n    a = []\nmarks = [80, 95]\nclear(marks)\nprint(marks)",
+    "stdout": "[80, 95]\n"
+  },
+  {
+    "page": 6,
+    "code": "def f(a):\n    a.append(1)\n    a = [9]\n    a.append(2)\nx = []\nf(x)\nprint(x)",
+    "stdout": "[1]\n"
+  },
+  {
+    "page": 7,
+    "code": "def eat(pet, n):\n    pet[\"food\"] += n\ngame = {\"name\": \"豆豆\", \"food\": 0}\neat(game, 3)\neat(game, 2)\nprint(game[\"food\"])\n",
+    "stdout": "5\n"
+  },
+  {
+    "page": 8,
+    "code": "def eat(pet, n):\n    pet[\"food\"] += n\n    pet[\"mood\"] += 1\ndef play(pet):\n    if pet[\"food\"] > 0:\n        pet[\"food\"] -= 1\n        pet[\"mood\"] += 2\n    else:\n        print(pet[\"name\"], \"饿了\")\ngame = {\"name\": \"豆豆\", \"food\": 0, \"mood\": 0}\nplay(game)\neat(game, 2)\nplay(game)\nprint(game)\n",
+    "stdout": "豆豆 饿了\n{'name': '豆豆', 'food': 1, 'mood': 3}\n"
+  },
+  {
+    "page": 9,
+    "code": "def rename(pet):\n    pet = {\"name\": \"球球\"}\ngame = {\"name\": \"豆豆\"}\nrename(game)\nprint(game[\"name\"])",
+    "stdout": "豆豆\n"
+  },
+  {
+    "page": 10,
+    "code": "def add_five_copy(scores):\n    b = scores[:]\n    for i in range(len(b)):\n        b[i] += 5\n    return b\na = [80, 95]\nc = add_five_copy(a)\nprint(a, c)\n",
+    "stdout": "[80, 95] [85, 100]\n"
+  },
+  {
+    "page": 12,
+    "code": "def add_five(scores):\n    for i in range(len(scores)):\n        scores[i] += 5\na = [80, 95]\na = add_five(a)\nprint(a)",
+    "stdout": "None\n"
+  },
+  {
+    "page": 13,
+    "code": "def doubled(nums):\n    b = nums[:]\n    for i in range(len(b)):\n        b[i] *= 2\n    return b\nx = []\nfor w in input().split():\n    x.append(int(w))\nprint(x)\nprint(doubled(x))\n",
+    "stdin": "1 5\n",
+    "stdout": "[1, 5]\n[2, 10]\n"
+  },
+  {
+    "page": 14,
+    "code": "name = \"豆豆\"\nfood = 3\nprint(f\"{name}吃了{food:02d}份\")",
+    "stdout": "豆豆吃了03份\n"
+  },
+  {
+    "page": 15,
+    "code": "def add_five(scores):\n    for s in scores:\n        s += 5\na = [80, 95]\nadd_five(a)\nprint(a)",
+    "stdout": "[80, 95]\n"
+  },
+  {
+    "page": 15,
+    "code": "def add(scores):\n    for i in range(len(scores)):\n        scores[i] += 5\n    return scores\na = [80, 95]\nb = add(a)\nprint(a, b)",
+    "stdout": "[85, 100] [85, 100]\n"
+  },
+  {
+    "page": 16,
+    "code": "def add_five_copy(scores):\n    b = scores\n    for i in range(len(b)):\n        b[i] += 5\n    return b\na = [80, 95]\nc = add_five_copy(a)\nprint(a, c)",
+    "stdout": "[85, 100] [85, 100]\n"
+  },
+  {
+    "page": 16,
+    "code": "def add_five_copy(scores):\n    b = scores[:]\n    for i in range(len(b)):\n        b[i] += 5\n    return b\na = [80, 95]\nc = add_five_copy(a)\nprint(a, c)",
+    "stdout": "[80, 95] [85, 100]\n"
+  },
+  {
+    "page": 17,
+    "code": "def push_right(road):\n    p = 0\n    for i in range(len(road)):\n        if road[i] == \"人\":\n            p = i\n    if p + 1 < len(road) and road[p + 1] == \"空\":\n        road[p], road[p + 1] = \"空\", \"人\"\n    elif p + 2 < len(road) and road[p + 1] == \"箱\" and road[p + 2] == \"空\":\n        road[p], road[p + 1], road[p + 2] = \"空\", \"人\", \"箱\"\nroad = input().split()\nk = int(input())\nfor i in range(k):\n    push_right(road)\nprint(\" \".join(road))\n",
+    "stdin": "人 空 箱 空\n2\n",
+    "stdout": "空 空 人 箱\n"
+  },
+  {
+    "page": 20,
+    "code": "def add_five_copy(scores):\n    b = scores\n    for i in range(len(b)):\n        b[i] += 5\n    return b\na = [80, 95]\nc = add_five_copy(a)\nprint(a, c)",
+    "stdout": "[85, 100] [85, 100]\n"
+  },
+  {
+    "page": 20,
+    "code": "def rename(pet, new):\n    pet[\"name\"] = new\ngame = {\"name\": \"豆豆\"}\nrename(game, \"球球\")\nprint(game[\"name\"])",
+    "stdout": "球球\n"
+  }
+]

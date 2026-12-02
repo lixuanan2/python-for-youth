@@ -1,0 +1,82 @@
+[
+  {
+    "id": "A",
+    "role": "语法小演示",
+    "page": 3,
+    "starter": "starter/01_add_five.py",
+    "solution": "solutions/01_add_five.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "[85, 100]\n",
+    "description": "函数改外面的列表。"
+  },
+  {
+    "id": "B",
+    "role": "语法小演示",
+    "page": 7,
+    "starter": "starter/02_eat.py",
+    "solution": "solutions/02_eat.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "5\n",
+    "description": "函数改外面的字典。"
+  },
+  {
+    "id": "C",
+    "role": "基础例题",
+    "page": 8,
+    "starter": "starter/03_pet.py",
+    "solution": "solutions/03_pet.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "豆豆 饿了\n{'name': '豆豆', 'food': 1, 'mood': 3}\n",
+    "description": "班级宠物：eat、play 改同一本字典。"
+  },
+  {
+    "id": "D",
+    "role": "语法小演示",
+    "page": 10,
+    "starter": "starter/04_copy.py",
+    "solution": "solutions/04_copy.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "[80, 95] [85, 100]\n",
+    "description": "先抄一份，改完交回新的。"
+  },
+  {
+    "id": "01",
+    "role": "学生小改写",
+    "page": 13,
+    "starter": "starter/05_doubled.py",
+    "solution": "solutions/05_doubled.py",
+    "scope": "一行整数，用空格隔开",
+    "sample_input": "1 5\n",
+    "sample_output": "[1, 5]\n[2, 10]\n",
+    "description": "交回翻倍的新列表，原来的不变。",
+    "brief": {
+      "title": "交回翻倍的新列表",
+      "goal": [
+        "写 doubled(nums)：交回每个数乘 2 的新列表，原来的列表不变。输入一行整数，用空格隔开，输出两行：原来的列表、新的列表。"
+      ],
+      "hint": "先抄一份，改完交回去。"
+    }
+  },
+  {
+    "id": "02",
+    "role": "独立迁移",
+    "page": 17,
+    "starter": "starter/06_push.py",
+    "solution": "solutions/06_push.py",
+    "scope": "第一行一条路，格子用空格隔开，正好有一个人；第二行走几步",
+    "sample_input": "人 空 箱 空\n2\n",
+    "sample_output": "空 空 人 箱\n",
+    "description": "推箱子的一条路：函数改外面那一排。",
+    "brief": {
+      "title": "推箱子的一条路",
+      "goal": [
+        "一条路存在列表里，每格是“人”“空”或“箱”，路上正好有一个人。写 push_right(road)，让人往右走一步：前面是空，就走过去；前面是箱子、箱子后面是空，就把箱子推过去；推不动或到头了，就不动。",
+        "第一行输入路，格子用空格隔开；第二行输入走几步。输出走完的路。"
+      ]
+    }
+  }
+]
