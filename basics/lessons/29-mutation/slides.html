@@ -1,0 +1,318 @@
+<!-- cover -->
+<section class="slide lay-cover" aria-label="函数改列表和字典" data-chapter="开始">
+  <p class="kicker r"># LESSON 29</p>
+  <div class="cover-row"><b class="r">交给</b><div class="wire r d1"><i></i><span>add_five(a)</span></div><b class="r d2">也变</b></div>
+  <p class="headline r d3">函数改列表和字典</p>
+  <p class="say r d3">学完你能写出修改列表、字典的函数，也知道外面什么时候跟着变、什么时候不变。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- the problem -->
+<section class="slide clay lay-notes" aria-label="没写 return 列表也变了">
+  <h2 class="t r">补分函数没写 return，列表怎么变了？</h2>
+  <div class="notes">
+    <div class="slip r d1 long"><small>调用前</small><pre>[80, 95]</pre></div>
+    <div class="slip r d2 long"><small>函数里</small><pre>没有 return</pre></div>
+    <div class="slip tilt r d3 long"><small>调用后</small><pre>[85, 100]</pre></div>
+  </div>
+  <p class="say r d3">第 15 课说，函数要交回结果得写 return。可这个函数没写，外面的列表还是变了。<br>换成一个数，会不会也这样？</p>
+  <p class="say tip r d3">生活里：老师在同一张成绩单上改分，大家看到的都是改过的。先想一想：函数里改的，是抄的一份，还是外面那一排？</p>
+  <div class="foot"></div>
+</section>
+
+<!-- a function changes the list -->
+<section class="slide lay-walk" aria-label="补 5 分" data-steps="3" data-at="3" data-chapter="列表">
+  <h2 class="t">交给函数的，是同一排</h2>
+  <div class="editor"><div class="tab">add_five.py</div>
+<pre class="code" data-file="solutions/01_add_five.py" data-light="5:1 2-3:2 6:3"></pre></div>
+  <div class="turns">
+    <p class="say only1">第 11 课的每人加 5 分，这回装进函数。调用时把盒子 a 里的东西放进 scores：列表一整排太长，盒子里放的是“这一排在哪儿”，scores 拿到的也是它。</p>
+    <p class="say only2">scores[0]、scores[1] 各加 5，改的就是外面那一排。</p>
+    <p class="say only3">函数没有 return，回来以后 a 已经变了。</p>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="box step longest"><i>放进函数</i><b>那一排</b></div>
+    <div class="box step s2 longest"><i>改了</i><b>[85, 100]</b></div>
+    <div class="box out step s3 longest"><i>输出</i><b>[85, 100]</b></div>
+  </div>
+</section>
+
+<!-- predict: a number -->
+<section class="slide lay-columns" aria-label="猜一猜：数也会变吗" data-steps="2" data-at="2">
+  <h2 class="t">猜一猜：换成一个数，外面也变吗？</h2>
+  <div class="vs">
+    <div><h3>交给函数一个数</h3><pre style="font-size:40px">def plus(n):
+    n += 5
+x = 80
+plus(x)
+print(x)</pre><p class="res step s2" style="font-size:60px">80</p></div>
+    <div><h3>交给函数一个列表</h3><pre style="font-size:40px">def add_five(scores):
+    ……每个加 5
+a = [80, 95]
+add_five(a)
+print(a)</pre><p class="res step s2" style="font-size:60px">[85, 100]</p></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">两个函数都没有 return。</p>
+    <p class="say step s2">放进 n 的是 80 这个数本身，n += 5 是 n 自己变成 85，x 还是 80。<br>放进 scores 的是“这一排在哪儿”，scores[i] 改的是那一排里的盒子。</p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- predict: a = [] inside -->
+<section class="slide dark lay-predict" aria-label="猜一猜：函数里换一排" data-steps="2" data-at="2">
+  <h2 class="t">猜一猜：函数里写 a = []，外面变空吗？</h2>
+  <div class="editor"><div class="tab">clear.py</div>
+<pre class="code">def clear(a):
+    a = []
+marks = [80, 95]
+clear(marks)
+print(marks)</pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short"><small>屏幕上</small><pre>[80, 95]</pre></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">函数里把 a 换成空列表，外面的 marks 也空了吗？</p>
+    <p class="say step s2">没变空。a = [] 是让 a 换一排新的，marks 还找到原来那一排。改 a[i] 才是改那一排。<br>和第 19 课“写 b = [1, 2]，才是让 b 换一排”同一个道理。</p>
+  </div>
+  <a class="ide step s2">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: append, then another row -->
+<section class="slide lay-ask" aria-label="小测：先接一个，再换一排">
+  <h2 class="t r">小测：先接一个，再换一排，x 是什么？</h2>
+  <div class="editor r d1"><div class="tab">f.py</div>
+<pre class="code">def f(a):
+    a.append(1)
+    a = [9]
+    a.append(2)
+x = []
+f(x)
+print(x)</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！1 接在外面那一排上；a = [9] 以后，2 接在新的那排。"><i>1</i>[1]</button>
+    <button type="button" data-fb="a = [9] 只换了 a 自己，外面的 x 没换。"><i>2</i>[9, 2]</button>
+    <button type="button" data-fb="a = [9] 不是接上去，是换一排。"><i>3</i>[1, 9, 2]</button>
+    <button type="button" data-fb="第 2 行时 a 还是外面那一排，1 接上去了。"><i>4</i>[]</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- dictionaries too -->
+<section class="slide lay-walk" aria-label="字典也一样" data-steps="2" data-at="2" data-chapter="字典">
+  <h2 class="t">字典也一样</h2>
+  <div class="editor"><div class="tab">eat.py</div>
+<pre class="code" data-file="solutions/02_eat.py" data-light="4:1 5-6:2"></pre></div>
+  <div class="turns">
+    <p class="say only1">字典也是这样：盒子 game 里放的是“这一本在哪儿”，pet 找到的是同一本。吃了 3 份。</p>
+    <p class="say only2">又吃 2 份。两次都改在外面那一本上，food 是 5。</p>
+  </div>
+  <a class="ide step s2">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="box step longest"><i>吃 3 份以后</i><b>food 3</b></div>
+    <div class="box out step s2 longest"><i>输出</i><b>5</b></div>
+  </div>
+</section>
+
+<!-- worked example: a class pet -->
+<section class="slide lay-walk wide" aria-label="例题：班级宠物" data-steps="4" data-at="4" data-chapter="宠物">
+  <h2 class="t">例题：班级宠物</h2>
+  <div class="editor"><div class="tab">pet.py</div>
+<pre class="code" data-file="solutions/03_pet.py" data-light="11:1 12:2 13:3 14:4"></pre></div>
+  <div class="right">
+    <div class="turns">
+      <p class="say only1 small">还什么都没吃，play 说“豆豆 饿了”。</p>
+      <p class="say only2 small">eat 吃 2 份：food 2，mood 1。</p>
+      <p class="say only3 small">再 play：food 1，mood 3。</p>
+      <p class="say only4 small">两个函数都没 return，改的都是外面那一本。</p>
+    </div>
+    <div class="box step longest"><i>play</i><b>豆豆 饿了</b></div>
+    <div class="box step s2 longest"><i>eat 以后</i><b>food 2<br>mood 1</b></div>
+    <div class="box out step s3 longest"><i>play 以后</i><b>food 1<br>mood 3</b></div>
+    <a class="ide step s4">▶ 在 IDE 打开</a>
+  </div>
+</section>
+
+<!-- quiz: rename -->
+<section class="slide lay-ask" aria-label="小测：改个名">
+  <h2 class="t r">小测：改个名，外面变了吗？</h2>
+  <div class="editor r d1"><div class="tab">rename.py</div>
+<pre class="code">def rename(pet):
+    pet = {"name": "球球"}
+game = {"name": "豆豆"}
+rename(game)
+print(game["name"])</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！pet 换成新的一本，game 没换。改名要写 pet[&quot;name&quot;] = &quot;球球&quot;。"><i>1</i>豆豆</button>
+    <button type="button" data-fb="整个重新赋值，只换了 pet 自己。"><i>2</i>球球</button>
+    <button type="button" data-fb="pet 换成新的一本，不会报错。"><i>3</i>报错</button>
+    <button type="button" data-fb="print 的是 game[&quot;name&quot;]，还是豆豆。"><i>4</i>{'name': '球球'}</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- keep the original -->
+<section class="slide lay-walk" aria-label="先抄一份" data-steps="3" data-at="3" data-chapter="留原样">
+  <h2 class="t">想留原样：先抄一份</h2>
+  <div class="editor"><div class="tab">copy.py</div>
+<pre class="code" data-file="solutions/04_copy.py" data-light="2:1 3-4:2 5,7-8:3"></pre></div>
+  <div class="turns">
+    <p class="say only1">第 19 课的 [:] 截出一整份，是另一排。</p>
+    <p class="say only2">改的是 b 那一排，外面的 a 不动。</p>
+    <p class="say only3">改完把新的这一排交回去，放进 c。</p>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="box step longest"><i>抄一份</i><b>另一排</b></div>
+    <div class="box out step s3 longest"><i>输出</i><b>[80, 95] [85, 100]</b></div>
+  </div>
+</section>
+
+<!-- two kinds of functions -->
+<section class="slide lay-columns" aria-label="两种函数">
+  <h2 class="t r">两种函数，一个只做一样</h2>
+  <div class="vs">
+    <div class="r d1"><h3>改外面的</h3><pre style="font-size:40px">add_five(a)</pre><p class="say" style="margin-top:24px">不写 return，调用完 a 就变了。</p></div>
+    <div class="r d2"><h3>交回新的</h3><pre style="font-size:40px">c = add_five_copy(a)</pre><p class="say" style="margin-top:24px">先抄一份，改完 return，a 不动。</p></div>
+  </div>
+  <p class="say r d3">改外面的，就别再 return；交回新的，就别改外面。两样都做，用的人就分不清了。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: a = add_five(a) -->
+<section class="slide lay-ask" aria-label="小测：等号又放回了什么">
+  <h2 class="t r">小测：写成 a = add_five(a)，a 是什么？</h2>
+  <div class="editor r d1"><div class="tab">最后两行改了</div>
+<pre class="code" data-mod="5:原来是 add_five(a)">def add_five(scores):
+    for i in range(len(scores)):
+        scores[i] += 5
+a = [80, 95]
+a = add_five(a)
+print(a)</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！a 先被改成 [85, 100]，可没有 return，交回 None，又放回了 a。"><i>1</i>None</button>
+    <button type="button" data-fb="列表是改了，但等号又把 None 放进 a。"><i>2</i>[85, 100]</button>
+    <button type="button" data-fb="函数里确实改了那一排。"><i>3</i>[80, 95]</button>
+    <button type="button" data-fb="没有 return 的函数交回 None，不会报错。"><i>4</i>报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- your turn -->
+<section class="slide lay-try" aria-label="交回翻倍的新列表">
+  <div class="band r"><b>动手<br>改一改</b><span>先抄一份，改完交回去。</span></div>
+  <div class="turn">
+    <h2 class="r d1">交回翻倍的新列表</h2>
+    <p class="say r d1">写 doubled(nums)：交回每个数乘 2 的新列表，原来的列表不变。输入一行整数，用空格隔开。程序先算 y = doubled(x)，再输出 x 和 y：x 还是原来的才对。</p>
+    <div class="sheet two r d2"><div><small>输入</small><pre>1 5</pre></div><div><small>输出</small><pre style="line-height:1.25">[1, 5]
+[2, 10]</pre></div></div>
+  </div>
+  <a class="ide r d3" data-code-file="starter/05_doubled.py">▶ 在 IDE 开始改</a>
+</section>
+
+<!-- review quiz -->
+<section class="slide lay-ask" aria-label="回顾：补零">
+  <h2 class="t r">回顾第 28 课：输出什么？</h2>
+  <div class="editor r d1"><div class="tab">review.py</div>
+<pre class="code">name = "豆豆"
+food = 3
+print(f"{name}吃了{food:02d}份")</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！:02d 至少 2 位，不够前面补 0。"><i>1</i>豆豆吃了03份</button>
+    <button type="button" data-fb=":02d 不够两位要在前面补 0。"><i>2</i>豆豆吃了3份</button>
+    <button type="button" data-fb="f-string 不加空格。"><i>3</i>豆豆 吃了 03 份</button>
+    <button type="button" data-fb="有 f，大括号会换成值。"><i>4</i>{name}吃了{food:02d}份</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- common mistakes -->
+<section class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
+  <h2 class="t r">这节课常见的三种错误</h2>
+  <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
+  <div class="ledger" style="--key:600px;--mid:640px">
+    <div class="r d1"><code style="font-size:36px">for s in scores:<br>&nbsp;&nbsp;&nbsp;&nbsp;s += 5</code><b style="font-size:36px">for i in range(len(scores)):<br>&nbsp;&nbsp;&nbsp;&nbsp;scores[i] += 5</b><span>s 只是拿出来的数，改它不改那一排</span></div>
+    <div class="r d2"><code style="font-size:36px">改了外面又 return scores</code><b style="font-size:36px">只做一样</b><span>b = add(a) 以后，a 和 b 是同一排</span></div>
+    <div class="r d3"><code style="font-size:36px">函数里 scores = []</code><b style="font-size:36px">在外面写 a = []</b><span>只换了参数自己那一排</span></div>
+  </div>
+  <p class="say r d3">三种都不报错，结果悄悄不对。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- bug hunt -->
+<section class="slide dark lay-ask" aria-label="找错：原来的也变了">
+  <h2 class="t r">找错：原来的分数怎么也变了？</h2>
+  <div class="editor r d1"><div class="tab">bug.py（只阅读）</div>
+<pre class="code pick" data-bug="2" data-yes="找到了！b = scores 还是同一排，改 b 就是改 a。写 b = scores[:]，先抄一份。" data-no="这一行没问题。想一想：b 和 scores 是不是同一排？"><span class="ln"><span class="k">def</span> <span class="f">add_five_copy</span>(scores):</span><span class="ln">    b = scores</span><span class="ln">    <span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="f">len</span>(b)):</span><span class="ln">        b[i] += <span class="m">5</span></span><span class="ln">    <span class="k">return</span> b</span><span class="ln">a = [<span class="m">80</span>, <span class="m">95</span>]</span><span class="ln">c = <span class="f">add_five_copy</span>(a)</span><span class="ln"><span class="f">print</span>(a, c)</span></pre></div>
+  <p class="say r d2">想交回加分后的新列表，原来的 a 不变。<br>程序却输出 [85, 100] [85, 100]。点出该改的那一行。</p>
+  <p class="fb" data-empty="点代码里的一行"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- challenge -->
+<section class="slide clay lay-notes challenge" aria-label="推箱子的一条路" data-chapter="挑战">
+  <p class="kicker r"># 自己挑战</p>
+  <h2 class="big r d1" style="font-size:150px">推箱子的一条路</h2>
+  <p class="say r d2">一条路存在列表里，每格是“人”“空”或“箱”，<b>路上正好有一个人</b>。写 push_right(road)，让人往右走一步：前面是空，就走过去；前面是箱子、箱子后面是空，就把箱子推过去；推不动或到头了，就不动。<br>第一行输入路，格子用空格隔开；第二行输入走几步。输出走完的路。</p>
+  <div class="slip tilt2 r d3" style="width:480px"><small>输入</small><pre style="white-space:pre">人 空 箱 空
+2</pre><small>输出</small><pre style="white-space:pre">空 空 人 箱</pre></div>
+  <div class="go r d3"><a class="ide" data-code-file="starter/06_push.py">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="foot"></div>
+</section>
+
+<!-- hints -->
+<section class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+  <h2 class="t">卡住了？一次看一条提示</h2>
+  <div class="hints">
+    <p class="step"><i>提示 1</i><span>先用 for 找到“人”在第几格，记成 p。</span></p>
+    <p class="step s2"><i>提示 2</i><span>看 road[p + 1]：是空，就和人换位置；是箱子，再看 road[p + 2] 是不是空，三格一起改。</span></p>
+    <p class="step s3"><i>提示 3</i><span>下标不能超过 len(road) - 1：人或箱子在最后一格，都不动。函数改的是外面那一排，不用 return。</span></p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- @answer 02 lines 1-9 | 找到人，看前面两格，直接改外面那一排。 -->
+
+<!-- review -->
+<section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+  <h2 class="big">说得清吗？</h2>
+  <div class="hints qa">
+    <p><i>Q1</i><span>add_five 没写 return，外面的列表为什么还是变了？<em class="step s2">　放进参数的是“这一排在哪儿”，改 scores[i] 就是改外面那一排。</em></span></p>
+    <p><i>Q2</i><span>把 add_five_copy 的 b = scores[:] 写成 b = scores，会怎样？<em class="step s3">　原来的也被改了，两个列表一模一样。</em></span></p>
+    <p><i>Q3</i><span>写一个函数，给宠物改名，怎么写？<em class="step s4">　def rename(pet, new): 下面 pet["name"] = new，不用 return。</em></span></p>
+  </div>
+  <p class="say only1">先自己说一说，再翻下一步看答案。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- cheat sheet -->
+<section class="slide lay-columns" aria-label="速查卡">
+  <h2 class="t r">速查卡</h2>
+  <div class="sheet3" style="--key:880px">
+    <div class="r d1"><code>scores[i] += 5</code><span>函数里改外面那一排，不用 return</span></div>
+    <div class="r d1"><code>pet["food"] += n</code><span>字典也一样</span></div>
+    <div class="r d2"><code>a = []（函数里）</code><span>只换参数自己，外面不变</span></div>
+    <div class="r d2"><code>b = scores[:] … return b</code><span>留原样，交回新的</span></div>
+    <div class="r d3"><code class="plain">一个函数只做一样</code><span>改外面，或者交回新的</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- later -->
+<section class="slide lay-columns" aria-label="后面再学">
+  <h2 class="t r">这些后面再学</h2>
+  <div class="later">
+    <div class="r d1"><code>类</code><span>把宠物的数据和 eat、play 装在一起（第 32 课）</span></div>
+    <div class="r d2"><code>列表里放字典</code><span>一个班好几只宠物，一起存</span></div>
+    <div class="r d3"><code>推箱子</code><span>一张二维的图，上下左右走</span></div>
+  </div>
+  <p class="say r d3">今天学会了让函数直接改列表和字典。改外面，还是交回新的，写之前先想好。</p>
+  <div class="foot"></div>
+</section>

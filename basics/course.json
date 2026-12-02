@@ -196,8 +196,11 @@
     "structured": true
   },
   {
+    "id": "29-mutation",
+    "tag": "LESSON 29",
     "title": "函数改列表和字典",
-    "stage": "语法进阶"
+    "stage": "语法进阶",
+    "structured": true
   },
   {
     "id": "30-files",

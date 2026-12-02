@@ -108,8 +108,12 @@
     "pdf": "00e065a7eb46200a4bab66cc4014c814277d074caf7492b1bb545067ec0ef84a"
   },
   "28-f-strings": {
-    "deck": "f1bd0be810a18502d9acfc3b08eaa874728e90a677e47999e424fc3a240f2311",
-    "pdf": "ef27d22670a2b2ada52d870834a802be873098f680b3a394002fbc2a7722cbb8"
+    "deck": "7611bdba9f7511c6fe8fae932c2ba658d4cbc00aa1745ceb22eaf1bae14786eb",
+    "pdf": "c28efed6079dc8de198dfcf2576c4666b1db40271fd6776836a678be54abc2cb"
+  },
+  "29-mutation": {
+    "deck": "c6c9f4e6542b4dbed6efd183ca361129d09f7956a8825a9a152d1f24bf6bb04f",
+    "pdf": "f9b405002c3ba5ac3fe7e98aee72019b056d082f227e6d8c1df7ab5afc0596a4"
   },
   "30-files": {
     "deck": "7384633d3e5284371edd828ce655a8a2f994aa3e35fc4bdda29b0a57f7548741",
