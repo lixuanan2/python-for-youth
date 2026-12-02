@@ -1,0 +1,323 @@
+[
+  {
+    "page": 3,
+    "code": "with open(\"words.txt\", \"w\") as f:\n    f.write(\"apple\")\nprint(\"存好了\")\n",
+    "stdout": "存好了\n",
+    "then": [
+      {
+        "code": "with open(\"words.txt\") as f:\n    for line in f:\n        print(line.strip())",
+        "stdout": "apple\n"
+      }
+    ]
+  },
+  {
+    "page": 4,
+    "code": "with open(\"words.txt\", \"w\") as f:\n    f.write(\"apple\")\n    f.write(\"cat\")\nprint(\"存好了\")",
+    "stdout": "存好了\n",
+    "then": [
+      {
+        "code": "with open(\"words.txt\") as f:\n    for line in f:\n        print(line.strip())",
+        "stdout": "applecat\n"
+      }
+    ]
+  },
+  {
+    "page": 4,
+    "code": "with open(\"words.txt\", \"w\") as f:\n    f.write(\"apple\\n\")\n    f.write(\"cat\\n\")\nprint(\"存好了\")\n",
+    "stdout": "存好了\n",
+    "then": [
+      {
+        "code": "with open(\"words.txt\") as f:\n    for line in f:\n        print(line.strip())",
+        "stdout": "apple\ncat\n"
+      }
+    ]
+  },
+  {
+    "page": 5,
+    "code": "with open(\"words.txt\") as f:\n    for line in f:\n        print(line)",
+    "stdout": "apple\n\ncat\n\n",
+    "files": {
+      "words.txt": "tests/words-2.in"
+    }
+  },
+  {
+    "page": 5,
+    "code": "with open(\"words.txt\") as f:\n    for line in f:\n        print(line.strip())\n",
+    "stdout": "apple\ncat\n",
+    "files": {
+      "words.txt": "tests/words-2.in"
+    }
+  },
+  {
+    "page": 6,
+    "code": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"apple\\ncat\\napple\\n\")\ncount = 0\nwith open(\"notes.txt\") as f:\n    for line in f:\n        if line == \"apple\":\n            count += 1\nprint(count)\n",
+    "ide": true,
+    "stdout": "0\n"
+  },
+  {
+    "page": 6,
+    "code": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"apple\\ncat\\napple\\n\")\ncount = 0\nwith open(\"notes.txt\") as f:\n    for line in f:\n        if line.strip() == \"apple\":\n            count += 1\nprint(count)\n",
+    "stdout": "2\n"
+  },
+  {
+    "page": 7,
+    "code": "with open(\"words.txt\", \"w\") as f:\n    f.write(\"apple\\n\")\n    f.write(\"cat\\n\")\nprint(\"存好了\")\n",
+    "stdout": "存好了\n",
+    "then": [
+      {
+        "code": "with open(\"words.txt\") as f:\n    for line in f:\n        print(line.strip())\n",
+        "stdout": "apple\ncat\n"
+      }
+    ]
+  },
+  {
+    "page": 8,
+    "code": "with open(\"pets.txt\", \"w\") as f:\n    f.write(\"cat\\ndog\\n\")\nwith open(\"pets.txt\", \"a\") as f:\n    f.write(\"fish\\n\")\nwith open(\"pets.txt\") as f:\n    for line in f:\n        print(line.strip())\n",
+    "ide": true,
+    "stdout": "cat\ndog\nfish\n"
+  },
+  {
+    "page": 8,
+    "code": "with open(\"pets.txt\", \"w\") as f:\n    f.write(\"cat\\ndog\\n\")\nwith open(\"pets.txt\", \"w\") as f:\n    f.write(\"fish\\n\")\nwith open(\"pets.txt\") as f:\n    for line in f:\n        print(line.strip())\n",
+    "stdout": "fish\n"
+  },
+  {
+    "page": 8,
+    "code": "with open(\"x.txt\", \"a\") as f:\n    f.write(\"fish\\n\")\n",
+    "stdout": "",
+    "then": [
+      {
+        "code": "with open(\"x.txt\") as f:\n    for line in f:\n        print(line.strip())",
+        "stdout": "fish\n"
+      }
+    ]
+  },
+  {
+    "page": 9,
+    "code": "with open(\"log.txt\", \"w\") as f:\n    f.write(\"a\\n\")\nwith open(\"log.txt\", \"a\") as f:\n    f.write(\"b\\n\")",
+    "stdout": "",
+    "then": [
+      {
+        "stdout": ""
+      },
+      {
+        "stdout": ""
+      },
+      {
+        "code": "with open(\"log.txt\") as f:\n    for line in f:\n        print(line.strip())",
+        "stdout": "a\nb\n"
+      }
+    ]
+  },
+  {
+    "page": 9,
+    "code": "with open(\"log.txt\", \"a\") as f:\n    f.write(\"a\\n\")\nwith open(\"log.txt\", \"a\") as f:\n    f.write(\"b\\n\")",
+    "stdout": "",
+    "then": [
+      {
+        "stdout": ""
+      },
+      {
+        "stdout": ""
+      },
+      {
+        "code": "with open(\"log.txt\") as f:\n    for line in f:\n        print(line.strip())",
+        "stdout": "a\nb\na\nb\na\nb\n"
+      }
+    ]
+  },
+  {
+    "page": 10,
+    "code": "with open(\"new.txt\") as f:\n    for line in f:\n        print(line)",
+    "error": "FileNotFoundError"
+  },
+  {
+    "page": 11,
+    "code": "words = []\ntry:\n    with open(\"words.txt\") as f:\n        for line in f:\n            words.append(line.strip())\nexcept FileNotFoundError:\n    print(\"还没有生词本\")\nprint(words)\n",
+    "stdout": "还没有生词本\n[]\n"
+  },
+  {
+    "page": 11,
+    "code": "words = []\ntry:\n    with open(\"words.txt\") as f:\n        for line in f:\n            words.append(line.strip())\nexcept FileNotFoundError:\n    print(\"还没有生词本\")\nprint(words)\n",
+    "stdout": "['apple', 'cat']\n",
+    "files": {
+      "words.txt": "tests/words-2.in"
+    }
+  },
+  {
+    "page": 12,
+    "code": "words = []\ntry:\n    with open(\"words.txt\") as f:\n        for line in f:\n            words.append(line.strip())\nexcept FileNotFoundError:\n    print(\"还没有生词本\")\nnew = input()\nif new in words:\n    print(\"已经有了\")\nelse:\n    with open(\"words.txt\", \"a\") as f:\n        f.write(new + \"\\n\")\n    print(\"记下了\")\n",
+    "stdin": "dog\n",
+    "stdout": "记下了\n",
+    "files": {
+      "words.txt": "tests/words-2.in"
+    },
+    "then": [
+      {
+        "stdin": "dog\n",
+        "stdout": "已经有了\n"
+      },
+      {
+        "code": "with open(\"words.txt\") as f:\n    for line in f:\n        print(line.strip())\n",
+        "stdout": "apple\ncat\ndog\n"
+      }
+    ]
+  },
+  {
+    "page": 12,
+    "code": "words = []\ntry:\n    with open(\"words.txt\") as f:\n        for line in f:\n            words.append(line.strip())\nexcept FileNotFoundError:\n    print(\"还没有生词本\")\nnew = input()\nif new in words:\n    print(\"已经有了\")\nelse:\n    with open(\"words.txt\", \"a\") as f:\n        f.write(new + \"\\n\")\n    print(\"记下了\")\n",
+    "stdin": "dog\n",
+    "stdout": "已经有了\n",
+    "files": {
+      "words.txt": "tests/words-3.in"
+    }
+  },
+  {
+    "page": 12,
+    "code": "words = []\ntry:\n    with open(\"words.txt\") as f:\n        for line in f:\n            words.append(line.strip())\nexcept FileNotFoundError:\n    print(\"还没有生词本\")\nnew = input()\nif new in words:\n    print(\"已经有了\")\nelse:\n    with open(\"words.txt\", \"a\") as f:\n        f.write(new + \"\\n\")\n    print(\"记下了\")\n",
+    "stdin": "apple\n",
+    "stdout": "还没有生词本\n记下了\n"
+  },
+  {
+    "page": 13,
+    "code": "words = []\nwith open(\"new.txt\") as f:\n    for line in f:\n        words.append(line.strip())\nnew = input()\nif new not in words:\n    with open(\"new.txt\", \"a\") as f:\n        f.write(new + \"\\n\")",
+    "stdin": "apple\n",
+    "error": "FileNotFoundError",
+    "then": [
+      {
+        "stdin": "apple\n",
+        "error": "FileNotFoundError"
+      }
+    ]
+  },
+  {
+    "page": 14,
+    "code": "words = []\ntry:\n    with open(\"words.txt\") as f:\n        for line in f:\n            words.append(line.strip())\nexcept FileNotFoundError:\n    print(\"还没有生词本\")\nold = input()\nif old in words:\n    with open(\"words.txt\", \"w\") as f:\n        for word in words:\n            if word != old:\n                f.write(word + \"\\n\")\n    print(\"删掉了\")\nelse:\n    print(\"没有这个词\")\n",
+    "stdin": "cat\n",
+    "stdout": "删掉了\n",
+    "files": {
+      "words.txt": "tests/words-3.in"
+    },
+    "then": [
+      {
+        "stdin": "cat\n",
+        "stdout": "没有这个词\n"
+      },
+      {
+        "code": "with open(\"words.txt\") as f:\n    for line in f:\n        print(line.strip())\n",
+        "stdout": "apple\ndog\n"
+      }
+    ]
+  },
+  {
+    "page": 15,
+    "code": "with open(\"steps.txt\", \"w\") as f:\n    f.write(\"3000\\n5200\\n\")\ntotal = 0\nwith open(\"steps.txt\") as f:\n    for line in f:\n        total += int(line)\nprint(total)\n",
+    "ide": true,
+    "stdout": "8200\n"
+  },
+  {
+    "page": 15,
+    "code": "with open(\"steps.txt\", \"w\") as f:\n    f.write(\"3000\\n5200\\n\")\ntotal = 0\nwith open(\"steps.txt\") as f:\n    for line in f:\n        total += line\nprint(total)\n",
+    "error": "TypeError"
+  },
+  {
+    "page": 15,
+    "code": "n = 5\nwith open(\"n.txt\", \"w\") as f:\n    f.write(str(n) + \"\\n\")\n",
+    "stdout": "",
+    "then": [
+      {
+        "code": "with open(\"n.txt\") as f:\n    for line in f:\n        print(line.strip())",
+        "stdout": "5\n"
+      }
+    ]
+  },
+  {
+    "page": 16,
+    "code": "price = 2.5\nprint(f\"{price:.2f}\" + \"0\")",
+    "stdout": "2.500\n"
+  },
+  {
+    "page": 17,
+    "code": "with open(\"a.txt\", \"w\") as f:\n    f.write(5)",
+    "error": "TypeError"
+  },
+  {
+    "page": 17,
+    "code": "with open(words.txt) as f:\n    print(1)",
+    "error": "NameError"
+  },
+  {
+    "page": 17,
+    "code": "for new in [\"cat\", \"dog\"]:\n    with open(\"a.txt\", \"a\") as f:\n        f.write(new)\nwith open(\"a.txt\") as f:\n    for line in f:\n        print(line)",
+    "stdout": "catdog\n"
+  },
+  {
+    "page": 18,
+    "code": "with open(\"steps.txt\", \"w\") as f:\n    f.write(\"800\\n1200\\n\")\nsteps = []\nwith open(\"steps.txt\") as f:\n    for line in f:\n        steps.append(line.strip())\nprint(\"最多\", max(steps))\n",
+    "ide": true,
+    "stdout": "最多 800\n"
+  },
+  {
+    "page": 18,
+    "code": "with open(\"steps.txt\", \"w\") as f:\n    f.write(\"3000\\n5200\\n\")\nsteps = []\nwith open(\"steps.txt\") as f:\n    for line in f:\n        steps.append(line.strip())\nprint(\"最多\", max(steps))\n",
+    "stdout": "最多 5200\n"
+  },
+  {
+    "page": 18,
+    "code": "with open(\"steps.txt\", \"w\") as f:\n    f.write(\"1200\\n3400\\n\")\nsteps = []\nwith open(\"steps.txt\") as f:\n    for line in f:\n        steps.append(line.strip())\nprint(\"最多\", max(steps))\n",
+    "stdout": "最多 3400\n"
+  },
+  {
+    "page": 18,
+    "code": "with open(\"steps.txt\", \"w\") as f:\n    f.write(\"900\\n950\\n\")\nsteps = []\nwith open(\"steps.txt\") as f:\n    for line in f:\n        steps.append(line.strip())\nprint(\"最多\", max(steps))\n",
+    "stdout": "最多 950\n"
+  },
+  {
+    "page": 18,
+    "code": "with open(\"steps.txt\", \"w\") as f:\n    f.write(\"800\\n1200\\n\")\nsteps = []\nwith open(\"steps.txt\") as f:\n    for line in f:\n        steps.append(int(line))\nprint(\"最多\", max(steps))\n",
+    "stdout": "最多 1200\n"
+  },
+  {
+    "page": 19,
+    "code": "name = input()\ntoday = input()\nsteps = []\ntry:\n    with open(name) as f:\n        for line in f:\n            steps.append(int(line))\nexcept FileNotFoundError:\n    print(\"新的记步本\")\nsteps.append(int(today))\nwith open(name, \"a\") as f:\n    f.write(today + \"\\n\")\nprint(\"一共\", len(steps), \"天\")\nprint(\"最多\", max(steps), \"步\")\n",
+    "stdin": "ming.txt\n5000\n",
+    "stdout": "新的记步本\n一共 1 天\n最多 5000 步\n",
+    "then": [
+      {
+        "stdin": "ming.txt\n800\n",
+        "stdout": "一共 2 天\n最多 5000 步\n"
+      }
+    ]
+  },
+  {
+    "page": 22,
+    "code": "words = []\ntry:\n    with open(\"words.txt\") as f:\n        for line in f:\n            words.append(line.strip())\nexcept FileNotFoundError:\n    print(\"还没有生词本\")\nold = input()\nif old in words:\n    with open(\"words.txt\", \"a\") as f:\n        for word in words:\n            if word != old:\n                f.write(word + \"\\n\")\n    print(\"删掉了\")\nelse:\n    print(\"没有这个词\")\n",
+    "stdin": "cat\n",
+    "stdout": "删掉了\n",
+    "files": {
+      "words.txt": "tests/words-3.in"
+    },
+    "then": [
+      {
+        "code": "with open(\"words.txt\") as f:\n    for line in f:\n        print(line.strip())\n",
+        "stdout": "apple\ncat\ndog\napple\ndog\n"
+      }
+    ]
+  },
+  {
+    "page": 22,
+    "code": "n = int(input())\nwith open(\"water.txt\", \"a\") as f:\n    f.write(str(n) + \"\\n\")\n",
+    "stdin": "6\n",
+    "stdout": "",
+    "then": [
+      {
+        "stdin": "8\n",
+        "stdout": ""
+      },
+      {
+        "code": "with open(\"water.txt\") as f:\n    for line in f:\n        print(line.strip())",
+        "stdout": "6\n8\n"
+      }
+    ]
+  }
+]

@@ -196,17 +196,42 @@
     "structured": true
   },
   {
-    "id": "29-sets",
-    "tag": "LESSON 29",
-    "title": "集合",
+    "title": "函数改列表和字典",
+    "stage": "语法进阶"
+  },
+  {
+    "id": "30-files",
+    "tag": "LESSON 30",
+    "title": "读写文件",
     "stage": "语法进阶",
     "structured": true
   },
   {
-    "id": "30-tuples",
-    "tag": "LESSON 30",
+    "title": "自己的模块",
+    "stage": "语法进阶"
+  },
+  {
+    "title": "类（上）",
+    "stage": "语法进阶"
+  },
+  {
+    "title": "类（下）",
+    "stage": "语法进阶"
+  },
+  {
+    "id": "x1-sets",
+    "tag": "EXTRA 01",
+    "title": "集合",
+    "stage": "附加课程",
+    "extra": 1,
+    "structured": true
+  },
+  {
+    "id": "x2-tuples",
+    "tag": "EXTRA 02",
     "title": "元组",
-    "stage": "语法进阶",
+    "stage": "附加课程",
+    "extra": 2,
     "structured": true
   }
 ]

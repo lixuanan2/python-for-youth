@@ -10,7 +10,8 @@ step means. Values are checked for Python only.
 The program is the whole one even when the page shows a few lines: data-full (from data-file and data-lines),
 the page's data-ide, or the page's own lines. Its input comes from data-stdin on the pre.code, or else from the
 claims of that page that run the same program; with several inputs, a page may move on to the next input
-partway, as a page that first types 12 and then types 十二 does.
+partway, as a page that first types 12 and then types 十二 does. A claim's "files" are in the folder when its run starts,
+so a page may also show a program first without a file and then with one.
 Standard library only.
 """
 from html.parser import HTMLParser
@@ -220,7 +221,7 @@ def follow(steps, runs):
     return steps[blame[0][0]][0], blame[0][1]
 
 
-def check(section, number, claims, language):
+def check(section, number, claims, language, folder=None):
     """('checked' | 'skipped' | 'wrong', note) for one page."""
     head = section.split('>', 1)[0]
     total = re.search(r'data-steps="(\d+)"', head)
@@ -240,13 +241,16 @@ def check(section, number, claims, language):
         if first is None:
             notes.append('the lines on the page are not part of a whole program it can run')
             continue
-        stdins = [pre['attrs']['data-stdin']] if pre['attrs'].get('data-stdin') is not None else \
-            [c.get('stdin', '') for c in claims if c['page'] == number and c['code'].strip() == code.strip()]
+        same = [c for c in claims if c['page'] == number and c['code'].strip() == code.strip()]
+        typed = pre['attrs'].get('data-stdin')
+        if typed is not None:  # the claims for this input say which files are there
+            same = [c for c in same if c.get('stdin', '') == typed] or [{'stdin': typed}]
+        stdins = [(c.get('stdin', ''), tuple(sorted(c.get('files', {}).items()))) for c in same]
         if not stdins:
             if reads_input(code, language):
                 notes.append('the program reads input: add data-stdin to the pre.code, or a claim with stdin')
                 continue
-            stdins = ['']
+            stdins = [('', ())]
         lines = code.split('\n')
         functions = bodies(code, language)
         steps = []
@@ -269,7 +273,8 @@ def check(section, number, claims, language):
         # following the run; their lines only have to run somewhere.
         pointing = {int(n) for n in re.findall(r'\d+', pre['attrs'].get('data-point') or '')}
         try:
-            runs = [algo.line_runs(code, stdin, language) for stdin in dict.fromkeys(stdins)]
+            runs = [algo.line_runs(code, stdin, language, {name: (folder / source).read_text(encoding='utf-8') for name, source in files})
+                    for stdin, files in dict.fromkeys(stdins)]
         except AssertionError as failed:
             notes.append('the traced copy of the program does not build: ' + str(failed).split('\n')[1:2][0][:120])
             continue
@@ -298,11 +303,11 @@ def check(section, number, claims, language):
     return 'skipped', '; '.join(dict.fromkeys(notes)) or 'nothing to check'
 
 
-def check_deck(text, claims, language):
+def check_deck(text, claims, language, folder=None):
     """Every trace page of a built deck: (checked count, [(page, note)] skipped, [(page, note)] wrong)."""
     checked, skipped, wrong = 0, [], []
     for number, section in enumerate(re.findall(r'<section id="page-\d+".*?</section>', text, re.S), 1):
-        result = check(section, number, claims, language)
+        result = check(section, number, claims, language, folder)
         if result is None:
             continue
         kind, note = result

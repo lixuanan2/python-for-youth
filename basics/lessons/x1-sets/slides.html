@@ -1,0 +1,224 @@
+<!-- cover -->
+<section class="slide lay-cover" aria-label="集合" data-chapter="开始">
+  <p class="kicker r"># EXTRA 01</p>
+  <div class="cover-row"><b class="r">去重</b><div class="wire r d1"><i></i><span>set(names)</span></div><b class="r d2">找同</b></div>
+  <p class="headline r d3">集合：去掉重复，找出相同</p>
+  <p class="say r d3">学完你能一下子去掉重复的名字，找出两份名单里都有的、只有一边有的。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- the problem -->
+<section class="slide clay lay-notes" aria-label="签到表上有重复">
+  <h2 class="t r">签到表上，有人签了三次</h2>
+  <div class="notes">
+    <div class="slip r d1 short"><small>签到表</small><pre>小明 小红 小明 小明</pre></div>
+    <div class="slip tilt r d2 short"><small>到底来了几个人？</small><pre>2 个，不是 4 个</pre></div>
+  </div>
+  <p class="say r d3">列表会把每一次都记下来，重复的也算。想知道“有哪些人”，就要把重复的去掉。<br>Python 的集合（set）专门干这个：同样的东西只留一个。它还能找出两份名单里都有的人。</p>
+  <p class="say tip r d3">生活里：签到表去掉重复、找两人共同的爱好。先想一想：有人签了三次，怎样数出到底来了几个人？</p>
+  <div class="foot"></div>
+</section>
+
+<!-- the first set -->
+<section class="slide lay-walk" aria-label="第一个集合" data-steps="2" data-at="2" data-chapter="集合">
+  <h2 class="t">集合：同样的只留一个</h2>
+  <div class="editor"><div class="tab">set.py</div>
+<pre class="code" data-file="solutions/01_set.py" data-light="1-2:1 3-4:2"></pre></div>
+  <div class="turns">
+      <p class="say only1">集合用大括号写。像一个袋子：放进去 5 个数，重复的 3 和 1 只留一个，袋子里只有 3 个。</p>
+      <p class="say only2">袋子里的东西没有先后，不能用下标拿。要看清楚，就用 sorted 排好；用 in 问在不在；想再放一个 5，写 s.add(5)。</p>
+    </div>
+  <a class="ide step s2">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="text-mid" style="line-height:1.5">3<br><span class="step s2 out">[1, 2, 3]<br>True</span></div>
+  </div>
+</section>
+
+<!-- predict: dedupe a list -->
+<section class="slide dark lay-predict" aria-label="猜一猜：列表变集合" data-steps="2" data-at="2">
+  <h2 class="t">猜一猜：两行分别输出几？</h2>
+  <div class="editor"><div class="tab">names.py</div>
+<pre class="code" data-file="solutions/02_dedupe.py" data-light="3:2"></pre></div>
+  <div class="answer">
+    <p class="step s2 text-large soft" style="line-height:1.3">4<br>2</p>
+  </div>
+  <div class="turns">
+      <p class="say only1">列表里有 4 个名字。set(names) 把列表变成集合，会剩几个？</p>
+      <p class="say step s2">列表 4 个，集合只剩小明、小红 2 个。<br>set( ) 能把列表变成集合，一下子去掉重复的。len 数的就是“有几个不同的”。</p>
+    </div>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: empty braces -->
+<section class="slide lay-ask" aria-label="小测：哪个是 3">
+  <h2 class="t r">小测：哪一个算出来是 3？</h2>
+  <div class="quiz r d1" data-right="0">
+    <button type="button" data-fb="答对了！文字变集合，一个字一个字放进去，重复的只留一个：b、a、n。"><i>1</i>len(set("banana"))</button>
+    <button type="button" data-fb="大括号里只放了一个词，集合里只有 1 个。"><i>2</i>len({"banana"})</button>
+    <button type="button" data-fb="split() 切出来只有一个词，集合里只有 1 个。"><i>3</i>len(set("banana".split()))</button>
+    <button type="button" data-fb="这是数字母，一共 6 个，重复的也算。"><i>4</i>len("banana")</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- & | - -->
+<section class="slide lay-walk" aria-label="都有、合起来、只有一边有" data-steps="3" data-at="3" data-chapter="交并差">
+  <h2 class="t">都有、合起来、只有一边有</h2>
+  <div class="editor"><div class="tab">ops.py</div>
+<pre class="code" data-file="solutions/03_ops.py" data-light="3:1 4:2 5:3"></pre></div>
+  <div class="turns">
+      <p class="say only1">a &amp; b：两边都有的，叫交集。3 和 4 两个袋子里都有。</p>
+      <p class="say only2">a | b：两个袋子倒在一起，叫并集。重复的 3、4 还是只留一个。</p>
+      <p class="say only3">a - b：a 里有、b 里没有的，叫差集。从 a 里拿掉 b 也有的。</p>
+    </div>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div style="font:700 52px/1.9 var(--code)"><span class="out">[3, 4]</span><br><span class="step s2">[1, 2, 3, 4, 5]</span><br><span class="step s3">[1, 2]</span></div>
+  </div>
+</section>
+
+<!-- quiz: difference -->
+<section class="slide lay-ask top" aria-label="小测：只有一边有的">
+  <h2 class="t r">小测：最后输出什么？</h2>
+  <div class="editor r d1"><div class="tab">代码</div>
+<pre class="code">a = {1, 2, 3}
+b = {2, 3, 4}
+print(sorted((a | b) - (a &amp; b)))</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！合起来是 1 到 4，再去掉两边都有的 2 和 3，剩下只有一边有的。"><i>1</i>[1, 4]</button>
+    <button type="button" data-fb="这是两边都有的，被减掉了。"><i>2</i>[2, 3]</button>
+    <button type="button" data-fb="还要减去 a &amp; b。"><i>3</i>[1, 2, 3, 4]</button>
+    <button type="button" data-fb="1 和 4 只在一边，减不掉。"><i>4</i>[]</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- worked example: distinct words -->
+<section class="slide lay-walk wide" aria-label="例题：有几个不同的词" data-steps="2" data-at="2" data-chapter="数不同的词">
+  <h2 class="t">例题：一句话里有几个不同的词</h2>
+  <div class="editor"><div class="tab">words.py</div>
+<pre class="code" data-file="solutions/04_words.py" data-light="1-2:1 3:2"></pre></div>
+  <div class="turns">
+      <p class="say only1">输入 i like cats i like dogs。第 13 课的 split() 按空格切开，得到 6 个词的列表。</p>
+      <p class="say only2">变成集合，重复的 i 和 like 各留一个，剩 i、like、cats、dogs 4 个。</p>
+    </div>
+  <div class="right">
+    <div class="out" style="font:400 52px/1.7 var(--text)">6 个词<br><span class="step s2">4 个不同的词</span></div>
+    <a class="ide step s2">▶ 在 IDE 打开</a>
+  </div>
+</section>
+
+<!-- your turn -->
+<section class="slide lay-try" aria-label="把不同的词列出来">
+  <div class="band r"><b>动手<br>改一改</b><span>再加一行输出。</span></div>
+  <div class="turn">
+    <h2 class="r d1">把不同的词列出来</h2>
+    <p class="say r d1">在例题上改：最后再输出一行，把不同的词从小到大排好，用一个空格连起来。输入一行英文，词和词之间用空格隔开。</p>
+    <div class="sheet two r d2"><div><small>例题那句，第三行</small><pre>cats dogs i like</pre></div><div><small>b a b，第三行</small><pre>a b</pre></div></div>
+    <p class="say tip r d3">第 13 课的 join 能把列表连成一行。</p>
+  </div>
+  <a class="ide r d3" data-code-file="starter/05_repeat.py">▶ 在 IDE 开始改</a>
+</section>
+
+<!-- errors -->
+<section class="slide lay-ask" aria-label="回顾：补 0">
+  <h2 class="t r">回顾第 28 课：输出什么？</h2>
+  <div class="editor r d1"><div class="tab">review.py</div>
+<pre class="code">m = 3
+s = 7
+print(f"{m:02d}:{s * 10:02d}")</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！3 补成 03；s * 10 是 70，已经两位，不用补。"><i>1</i>03:70</button>
+    <button type="button" data-fb=":02d 不够两位要在前面补 0。"><i>2</i>3:70</button>
+    <button type="button" data-fb="大括号里先算 s * 10，是 70。"><i>3</i>03:07</button>
+    <button type="button" data-fb="乘的是 10，不是 100。"><i>4</i>03:700</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<section class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
+  <h2 class="t r">这节课常见的三种错误</h2>
+  <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
+  <div class="ledger" style="--key:520px;--mid:560px">
+    <div class="r d1"><code>s = {}<br>s.add(3)</code><b>s = set()<br>s.add(3)</b><span>空的 {} 是字典，没有 add</span></div>
+    <div class="r d2"><code>s[0]</code><b>sorted(s)[0]</b><span>集合没有下标，排好成列表再拿</span></div>
+    <div class="r d3"><code>print(s)</code><b>print(sorted(s))</b><span>集合的顺序说不准，排好再看</span></div>
+  </div>
+  <p class="say r d3">第三种不报错，只是每次顺序可能不一样。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- bug hunt -->
+<section class="slide dark lay-ask" aria-label="找错：数成了 3 个">
+  <h2 class="t r">找错：a b a 怎么有 3 个不同的词？</h2>
+  <div class="editor r d1"><div class="tab">bug.py（只阅读）</div>
+<pre class="code pick" data-bug="3" data-yes="找到了！数的是 words，重复的也算进去了。要数 unique：len(unique)。" data-no="这一行没问题。重复的 a 去掉了没有？最后数的是哪一个？"><span class="ln">words = <span class="f">input</span>().<span class="f">split</span>()</span><span class="ln">unique = <span class="f">set</span>(words)</span><span class="ln"><span class="f">print</span>(<span class="f">len</span>(words), <span class="s">"个不同的词"</span>)</span></pre></div>
+  <p class="say r d2">输入 a b a，应该是 2 个不同的词，程序却说 3 个。<br>点出该改的那一行。</p>
+  <p class="fb" data-empty="点代码里的一行"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- challenge -->
+<section class="slide clay lay-notes challenge" aria-label="谁没来" data-chapter="挑战">
+  <p class="kicker r"># 自己挑战</p>
+  <h2 class="big r d1" style="font-size:160px">谁没来？</h2>
+  <p class="say r d2">第一行是全班名单，第二行是签到记录，名字都用空格隔开。<b>有人签了好几次</b>，也可能没人签。<br>输出两行：第一行“到了 几 人”；第二行把没到的人从小到大排好（和 sorted 排的一样），写成“没到：A B”，都到了就写“全到了”。</p>
+  <div class="slip tilt2 r d3 long" style="width:520px"><small>依次输入</small><pre style="white-space:pre">Amy Bob Cat Dan
+Bob Amy Bob</pre><small>输出</small><pre style="white-space:pre">到了 2 人
+没到：Cat Dan</pre></div>
+  <div class="go r d3"><a class="ide" data-code-file="starter/06_attendance.py">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="foot"></div>
+</section>
+
+<!-- hints -->
+<section class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+  <h2 class="t">卡住了？一次看一条提示</h2>
+  <div class="hints">
+    <p class="step"><i>提示 1</i><span>两行都先 split()，再 set()：签了好几次的，只留一个。</span></p>
+    <p class="step s2"><i>提示 2</i><span>到了的人两边都有，用 &amp;；没到的人在名单里、不在签到里，用 -。</span></p>
+    <p class="step s3"><i>提示 3</i><span>没到的用 sorted 排好，再用 " ".join() 连起来。没到的集合是空的，len 是 0，就说全到了。</span></p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- @answer 02 | 名单和签到都变成集合：交集 &amp; 是到了的，差集 - 是没到的；签好几次也只算一次。 -->
+
+<!-- review -->
+<section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+  <h2 class="big">说得清吗？</h2>
+  <div class="hints qa">
+    <p><i>Q1</i><span>签到表为什么要变成集合再数？<em class="step s2">　列表里重复的也算；集合同一个名字只留一个。</em></span></p>
+    <p><i>Q2</i><span>谁没来写成 signed - everyone，结果有什么不同？<em class="step s3">　算出的是签到里有、名单里没有的人，通常是空的，就成了“全到了”。</em></span></p>
+    <p><i>Q3</i><span>两个人的爱好各写一行，找出两人都喜欢的，怎么写？<em class="step s4">　set(a.split()) &amp; set(b.split())</em></span></p>
+  </div>
+  <p class="say only1">先自己说一说，再翻下一步看答案。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- cheat sheet -->
+<section class="slide lay-columns" aria-label="速查卡">
+  <h2 class="t r">速查卡</h2>
+  <div class="sheet3" style="--key:860px">
+    <div class="r d1"><code>set(names)</code><span>列表变集合，去掉重复</span></div>
+    <div class="r d1"><code>s.add(x)   x in s</code><span>放进去；问在不在</span></div>
+    <div class="r d2"><code>a &amp; b   a | b   a - b</code><span>都有、合起来、只在 a 里</span></div>
+    <div class="r d2"><code>sorted(s)</code><span>排好成列表再看</span></div>
+    <div class="r d3"><code>set()</code><span>空集合；{} 是空字典</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- later -->
+<section class="slide lay-columns" aria-label="后面再学">
+  <h2 class="t r">这些后面再学</h2>
+  <div class="later">
+    <div class="r d1"><code>元组</code><span>用圆括号，像不能改的列表</span></div>
+    <div class="r d2"><code>找得更快</code><span>东西很多时，在集合里用 in 比在列表里快得多</span></div>
+    <div class="r d3"><code>^</code><span>只有一边有的，两边合在一起</span></div>
+  </div>
+  <p class="say r d3">今天学会了用集合去掉重复、找出相同。名单、单词、爱好，都能这样比一比。</p>
+  <div class="foot"></div>
+</section>
