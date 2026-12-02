@@ -6,5 +6,6 @@ def doubled(nums):
 x = []
 for w in input().split():
     x.append(int(w))
+y = doubled(x)
 print(x)
-print(doubled(x))
+print(y)

@@ -47,7 +47,7 @@
   },
   {
     "page": 13,
-    "code": "def doubled(nums):\n    b = nums[:]\n    for i in range(len(b)):\n        b[i] *= 2\n    return b\nx = []\nfor w in input().split():\n    x.append(int(w))\nprint(x)\nprint(doubled(x))\n",
+    "code": "def doubled(nums):\n    b = nums[:]\n    for i in range(len(b)):\n        b[i] *= 2\n    return b\nx = []\nfor w in input().split():\n    x.append(int(w))\ny = doubled(x)\nprint(x)\nprint(y)\n",
     "stdin": "1 5\n",
     "stdout": "[1, 5]\n[2, 10]\n"
   },

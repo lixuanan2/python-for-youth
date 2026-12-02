@@ -993,8 +993,8 @@ print(a)</pre><p class="res step s2" style="font-size:60px">[85, 100]</p></div>
       <p class="say only4 small">两个函数都没 return，改的都是外面那一本。</p>
     </div>
     <div class="box step longest"><i>play</i><b>豆豆 饿了</b></div>
-    <div class="box step s2 longest"><i>eat 以后</i><b>food 2，mood 1</b></div>
-    <div class="box out step s3 longest"><i>play 以后</i><b>food 1，mood 3</b></div>
+    <div class="box step s2 longest"><i>eat 以后</i><b>food 2<br>mood 1</b></div>
+    <div class="box out step s3 longest"><i>play 以后</i><b>food 1<br>mood 3</b></div>
     <a class="ide step s4">▶ 在 IDE 打开</a>
   </div>
 </section>
@@ -1062,11 +1062,11 @@ print(a)</pre><p class="res step s2" style="font-size:60px">[85, 100]</p></div>
   <div class="band r"><b>动手<br>改一改</b><span>先抄一份，改完交回去。</span></div>
   <div class="turn">
     <h2 class="r d1">交回翻倍的新列表</h2>
-    <p class="say r d1">写 doubled(nums)：交回每个数乘 2 的新列表，原来的列表不变。输入一行整数，用空格隔开，输出两行：原来的列表、新的列表。</p>
+    <p class="say r d1">写 doubled(nums)：交回每个数乘 2 的新列表，原来的列表不变。输入一行整数，用空格隔开。程序先算 y = doubled(x)，再输出 x 和 y：x 还是原来的才对。</p>
     <div class="sheet two r d2"><div><small>输入</small><pre>1 5</pre></div><div><small>输出</small><pre style="line-height:1.25">[1, 5]
 [2, 10]</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="# 【交回翻倍的新列表】&#10;# 写 doubled(nums)：交回每个数乘 2 的新列表，原来的列表不变。&#10;#   输入一行整数，用空格隔开，输出两行：原来的列表、新的列表。&#10;# 例如输入：1 5&#10;# 应该输出（每个一行）：[1, 5] / [2, 10]&#10;# 提示：先抄一份，改完交回去。&#10;# ↓ 在下面这段程序上改&#10;&#10;def doubled(nums):&#10;    b = nums&#10;    return b&#10;x = []&#10;for w in input().split():&#10;    x.append(int(w))&#10;print(x)&#10;print(doubled(x))&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="# 【交回翻倍的新列表】&#10;# 写 doubled(nums)：交回每个数乘 2 的新列表，原来的列表不变。&#10;#   输入一行整数，用空格隔开。程序先算 y = doubled(x)，&#10;#   再输出 x 和 y：x 还是原来的才对。&#10;# 例如输入：1 5&#10;# 应该输出（每个一行）：[1, 5] / [2, 10]&#10;# 提示：先抄一份，改完交回去。&#10;# ↓ 在下面这段程序上改&#10;&#10;def doubled(nums):&#10;    # 交回每个数乘 2 的新列表，原来的列表不变&#10;    return []&#10;&#10;&#10;x = []&#10;for w in input().split():&#10;    x.append(int(w))&#10;y = doubled(x)&#10;print(x)&#10;print(y)&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- review quiz -->
@@ -1114,7 +1114,7 @@ print(a)</pre><p class="res step s2" style="font-size:60px">[85, 100]</p></div>
   <p class="say r d2">一条路存在列表里，每格是“人”“空”或“箱”，<b>路上正好有一个人</b>。写 push_right(road)，让人往右走一步：前面是空，就走过去；前面是箱子、箱子后面是空，就把箱子推过去；推不动或到头了，就不动。<br>第一行输入路，格子用空格隔开；第二行输入走几步。输出走完的路。</p>
   <div class="slip tilt2 r d3" style="width:480px"><small>输入</small><pre style="white-space:pre">人 空 箱 空
 2</pre><small>输出</small><pre style="white-space:pre">空 空 人 箱</pre></div>
-  <div class="go r d3"><a class="ide" data-code="# 【推箱子的一条路】&#10;# 一条路存在列表里，每格是“人”“空”或“箱”，路上正好有一个人。&#10;#   写 push_right(road)，让人往右走一步：前面是空，就走过去；&#10;#   前面是箱子、箱子后面是空，就把箱子推过去；推不动或到头了，&#10;#   就不动。&#10;# 第一行输入路，格子用空格隔开；第二行输入走几步。输出走完的路。&#10;# 例如输入（每个一行）：人 空 箱 空、2&#10;# 应该输出：空 空 人 箱&#10;# ↓ 从这里开始写&#10;&#10;road = input().split()&#10;k = int(input())&#10;for i in range(k):&#10;    push_right(road)&#10;print(&quot; &quot;.join(road))&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="go r d3"><a class="ide" data-code="# 【推箱子的一条路】&#10;# 一条路存在列表里，每格是“人”“空”或“箱”，路上正好有一个人。&#10;#   写 push_right(road)，让人往右走一步：前面是空，就走过去；&#10;#   前面是箱子、箱子后面是空，就把箱子推过去；推不动或到头了，&#10;#   就不动。&#10;# 第一行输入路，格子用空格隔开；第二行输入走几步。输出走完的路。&#10;# 例如输入（每个一行）：人 空 箱 空、2&#10;# 应该输出：空 空 人 箱&#10;# ↓ 从这里开始写&#10;&#10;def push_right(road):&#10;    # 让人往右走一步：前面是空就走过去，前面是箱子、箱子后面是空就推过去&#10;    return&#10;&#10;&#10;road = input().split()&#10;k = int(input())&#10;for i in range(k):&#10;    push_right(road)&#10;print(&quot; &quot;.join(road))&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
   <div class="foot"></div>
 </section>
 
