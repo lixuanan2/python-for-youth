@@ -747,7 +747,7 @@ dialog p{color:var(--muted);font-size:15px}
 /* Several sentences that stay, one under another (sentences taking turns may be one of them). */
 .slide[class*=" lay-"] .says{display:flex;flex-direction:column;gap:24px}
 /* A part inside a cell (the right column, the answer, sentences taking turns) follows the cell, whatever place it has alone. */
-.slide[class*=" lay-"] :is(.right,.answer,.turns,.says,.go)>:where(:not(.free)){position:relative;left:auto;right:auto;top:auto;bottom:auto}
+.slide[class*=" lay-"] :is(.right,.answer,.turns,.says,.go,.mods)>:where(:not(.free)){position:relative;left:auto;right:auto;top:auto;bottom:auto}
 .slide[class*=" lay-"] :is(.right,.answer,.turns,.go) :is(.crate,.slip,.ide,.live-out):where(:not(.free)){position:relative;left:auto;right:auto;top:auto;bottom:auto}
 /* A comment in a code box the build coloured. */
 .slide[class*=" lay-"] .code .c{color:#77746b}
@@ -851,6 +851,10 @@ dialog p{color:var(--muted);font-size:15px}
 .lay-ask.top{grid-template-columns:1fr;grid-template-rows:max-content auto 1fr;grid-template-areas:"code" "pick" "fb"}
 .lay-ask.top>.editor{width:auto}
 .lay-ask.top>.editor~.quiz{grid-template-columns:1fr 1fr;gap:26px 40px}
+/* .mods: the files a program imports, side by side across the top; the program and its choices under them. */
+.lay-ask:has(>.mods){grid-template-rows:auto auto 1fr;grid-template-areas:"mods mods" "code pick" "code fb";padding-top:200px;row-gap:32px}
+.lay-ask>.mods{grid-area:mods;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:40px;align-items:start}
+.lay-ask:has(>.mods)>.editor~.quiz{grid-template-columns:1fr 1fr;gap:20px 24px}
 
 /* 8 hints: lines shown one at a time: hints for a challenge (.hints on clay), or questions with their answers (olive). */
 .lay-hints>h2.big{position:absolute;left:96px;top:90px;font:800 130px/1.2 var(--text)}
@@ -1021,14 +1025,16 @@ print(word_tools.count_long(words, 3))</pre><p class="res" style="font-size:60px
 </section>
 
 <!-- quiz: two modules, one name -->
-<section id="page-11" class="slide lay-ask top" aria-label="小测：两个模块都有 count">
+<section id="page-11" class="slide lay-ask" aria-label="小测：两个模块都有 count">
   <h2 class="t r">小测：两个模块里都有 count，输出什么？</h2>
-  <div class="editor r d1" style="--fs:36px"><div class="tab">main</div>
-<pre class="code"><span class="ln"><span class="k">import</span> word_tools</span><span class="ln"><span class="k">import</span> num_tools</span><span class="ln"><span class="f">print</span>(word_tools.<span class="f">count</span>([<span class="s">"hi"</span>, <span class="s">"cat"</span>]), num_tools.<span class="f">count</span>([<span class="m">3</span>, <span class="m">4</span>, <span class="m">5</span>, <span class="m">6</span>]))</span></pre></div>
+  <div class="mods r d1"><div class="editor" style="--fs:32px"><div class="tab">word_tools.py</div>
+<pre class="code"><span class="ln"><span class="k">def</span> <span class="f">count</span>(words):</span><span class="ln">    <span class="k">return</span> <span class="f">len</span>(words)</span></pre></div><div class="editor" style="--fs:32px"><div class="tab">num_tools.py</div>
+<pre class="code"><span class="ln"><span class="k">def</span> <span class="f">count</span>(nums):</span><span class="ln">    <span class="k">return</span> nums.<span class="f">count</span>(<span class="m">0</span>)</span></pre></div></div><div class="editor r d1" style="--fs:30px"><div class="tab">main</div>
+<pre class="code"><span class="ln"><span class="k">import</span> word_tools</span><span class="ln"><span class="k">import</span> num_tools</span><span class="ln">a = word_tools.<span class="f">count</span>([<span class="s">"hi"</span>, <span class="s">"cat"</span>])</span><span class="ln">b = num_tools.<span class="f">count</span>([<span class="m">0</span>, <span class="m">5</span>, <span class="m">0</span>, <span class="m">0</span>])</span><span class="ln"><span class="f">print</span>(a, b)</span></pre></div>
   <div class="quiz r d2" data-right="0">
-    <button type="button" data-fb="答对了！模块名加点，各找各的：两个词；比 3 大的有 4、5、6。"><i>1</i>2 3</button>
-    <button type="button" data-fb="num_tools.count 用的是 num_tools 里那一个。"><i>2</i>2 2</button>
-    <button type="button" data-fb="word_tools.count 数的是有几个词。"><i>3</i>3 3</button>
+    <button type="button" data-fb="答对了！模块名加点，各找各的：两个词；三个 0。"><i>1</i>2 3</button>
+    <button type="button" data-fb="那是 word_tools 的数法。num_tools.count 数的是有几个 0。"><i>2</i>2 4</button>
+    <button type="button" data-fb="再数一数 [0, 5, 0, 0] 里有几个 0。"><i>3</i>2 2</button>
     <button type="button" data-fb="名字一样也不打架，前面写着模块名。"><i>4</i>报错</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
@@ -1083,7 +1089,7 @@ cat
 apple</pre><small>输出</small><pre style="white-space:pre">记下了，一共 1 个
 记下了，一共 2 个
 已经有了</pre></div>
-  <div class="go r d3"><a class="ide" data-lab="31-modules/notebook.py 31-modules/challenge.ipynb">▶ 在文件栏里开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="go r d3"><a class="ide" data-lab="31-modules/notebook.py 31-modules/challenge.ipynb">▶ 在文件栏里开始写</a><p class="say">先自己写，卡住了再翻下一页。用不到的标签可以关掉。</p></div>
   <div class="foot"></div>
 </section>
 

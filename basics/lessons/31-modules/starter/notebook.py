@@ -5,4 +5,4 @@ def load(name):
 
 def add(name, word):
     # 把 word 接在文件最后，一行一个
-    return
+    return None

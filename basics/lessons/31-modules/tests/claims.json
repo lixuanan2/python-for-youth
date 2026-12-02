@@ -73,7 +73,7 @@
   },
   {
     "page": 11,
-    "code": "import word_tools\nimport num_tools\nprint(word_tools.count([\"hi\", \"cat\"]), num_tools.count([3, 4, 5, 6]))",
+    "code": "import word_tools\nimport num_tools\na = word_tools.count([\"hi\", \"cat\"])\nb = num_tools.count([0, 5, 0, 0])\nprint(a, b)",
     "stdout": "2 3\n",
     "files": {
       "word_tools.py": "tests/count_word_tools.py.txt",

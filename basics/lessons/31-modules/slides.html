@@ -155,16 +155,22 @@ print(count_long(["apple", "cat"], n))</pre></div>
 </section>
 
 <!-- quiz: two modules, one name -->
-<section class="slide lay-ask top" aria-label="小测：两个模块都有 count">
+<section class="slide lay-ask" aria-label="小测：两个模块都有 count">
   <h2 class="t r">小测：两个模块里都有 count，输出什么？</h2>
-  <div class="editor r d1"><div class="tab">main</div>
+  <div class="mods r d1"><div class="editor" style="--fs:32px"><div class="tab">word_tools.py</div>
+<pre class="code">def count(words):
+    return len(words)</pre></div><div class="editor" style="--fs:32px"><div class="tab">num_tools.py</div>
+<pre class="code">def count(nums):
+    return nums.count(0)</pre></div></div><div class="editor r d1"><div class="tab">main</div>
 <pre class="code">import word_tools
 import num_tools
-print(word_tools.count(["hi", "cat"]), num_tools.count([3, 4, 5, 6]))</pre></div>
+a = word_tools.count(["hi", "cat"])
+b = num_tools.count([0, 5, 0, 0])
+print(a, b)</pre></div>
   <div class="quiz r d2" data-right="0">
-    <button type="button" data-fb="答对了！模块名加点，各找各的：两个词；比 3 大的有 4、5、6。"><i>1</i>2 3</button>
-    <button type="button" data-fb="num_tools.count 用的是 num_tools 里那一个。"><i>2</i>2 2</button>
-    <button type="button" data-fb="word_tools.count 数的是有几个词。"><i>3</i>3 3</button>
+    <button type="button" data-fb="答对了！模块名加点，各找各的：两个词；三个 0。"><i>1</i>2 3</button>
+    <button type="button" data-fb="那是 word_tools 的数法。num_tools.count 数的是有几个 0。"><i>2</i>2 4</button>
+    <button type="button" data-fb="再数一数 [0, 5, 0, 0] 里有几个 0。"><i>3</i>2 2</button>
     <button type="button" data-fb="名字一样也不打架，前面写着模块名。"><i>4</i>报错</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
@@ -225,7 +231,7 @@ cat
 apple</pre><small>输出</small><pre style="white-space:pre">记下了，一共 1 个
 记下了，一共 2 个
 已经有了</pre></div>
-  <div class="go r d3"><a class="ide" data-lab="31-modules/notebook.py 31-modules/challenge.ipynb">▶ 在文件栏里开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="go r d3"><a class="ide" data-lab="31-modules/notebook.py 31-modules/challenge.ipynb">▶ 在文件栏里开始写</a><p class="say">先自己写，卡住了再翻下一页。用不到的标签可以关掉。</p></div>
   <div class="foot"></div>
 </section>
 
