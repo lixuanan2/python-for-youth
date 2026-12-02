@@ -50,7 +50,7 @@ node tools/check_browser.mjs --changed  # 真实 Chrome 逐页、逐步检查：
 - `--changed`：上次在本机通过后改过的课。改了共用的部分（`template/`、`dist/index.html`、`check_browser.mjs` 本身），不再全跑，只加上 `--sample` 的三节课。
 - `--sample`：三节代表课，最短的、课名最长的（左下角的字最长）、组件最多的（小测、找错、开关、黄色框、代码变化、算法演示），按现在的课自动挑。
 - 写课的编号只查那几节，比如 `node tools/check_browser.mjs 06-for-loop 14-functions`，编号写错会直接报错。
-- 不带参数是全部课（30 节约 15 到 20 分钟）。本机一般不这样跑，交给 CI。
+- 不带参数是全部课（主线 33 节加附加课程，约 20 分钟）。本机一般不这样跑，交给 CI。
 - `--shard 2/4`：只查第 2 份（按顺序轮流分成 4 份），CI 全量时分 4 台机器并行用。
 - `--status`：每节课最近什么时候改过、本机什么时候查过、现在要不要查，最后一行是模板。
 
@@ -64,7 +64,7 @@ node tools/check_browser.mjs --changed  # 真实 Chrome 逐页、逐步检查：
 
 - 只改了 `README.md`、`home/`、`.github/assets/` 或说明文字：不开浏览器，`check.py` 和发布照常。
 - 只改了某几节课（`lessons/<课>/`、`dist/<课>/`）：只查这几节。
-- 改了 `template/`、`vendor/`、`course.json`、`site.json`、`dist/index.html`，`tools/` 里的 `build.py`、`algo.py`、`check_browser.mjs`，或者工作流本身：全部 30 节，分 4 台机器并行。
+- 改了 `template/`、`vendor/`、`course.json`、`site.json`、`dist/index.html`，`tools/` 里的 `build.py`、`algo.py`、`check_browser.mjs`，或者工作流本身：全部课，分 4 台机器并行。
 - 每周一自动全量查一次；在 GitHub 上手动运行也是全量。
 
 ## 版式
@@ -74,6 +74,7 @@ node tools/check_browser.mjs --changed  # 真实 Chrome 逐页、逐步检查：
 ## 规则
 
 - 改课只改 `lessons/` 和 `template/`，再用 `--pdf` 重建，让 PDF 跟上页面。
+- 改了共用的 `template/`（包括 `deck.js`、`theme.css`、`template/tool/`），项目课的课件嵌着它们：顺手在 `project/` 里运行 `python3 tools/build.py` 和 `python3 tools/check.py`，把重建出来的 `project/dist/` 一起提交。只提交构建产物，项目课的源文件不动；不然 CI 的 project 检查会报“Rebuild”。
 - 课件离线可用：样式、脚本和字体都内联，不用 CDN 和在线字体。只有 IDE 和官方文档链接需要联网。
 - IDE 地址只写在 `site.json` 的 `ide` 里，换平台只改这一处。现在用的是本仓库自己发布的 JupyterLite（仓库最外层的 `ide/`，网址 `https://lixuanan2.github.io/python-for-youth/ide/repl/index.html`）。它出问题时，把 `ide.base` 换回公开演示站 `https://jupyterlite.github.io/demo/repl/index.html`，重新构建就行。
 - 程序、页面说法和答案都要过 `tools/check.py`。页面上新写的输出或报错要加进 `claims.json`。

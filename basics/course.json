@@ -217,12 +217,18 @@
     "structured": true
   },
   {
+    "id": "32-classes",
+    "tag": "LESSON 32",
     "title": "类（上）",
-    "stage": "语法进阶"
+    "stage": "语法进阶",
+    "structured": true
   },
   {
+    "id": "33-classes-2",
+    "tag": "LESSON 33",
     "title": "类（下）",
-    "stage": "语法进阶"
+    "stage": "语法进阶",
+    "structured": true
   },
   {
     "id": "x1-sets",
@@ -239,5 +245,10 @@
     "stage": "附加课程",
     "extra": 2,
     "structured": true
+  },
+  {
+    "title": "排行榜",
+    "stage": "附加课程",
+    "extra": 3
   }
 ]

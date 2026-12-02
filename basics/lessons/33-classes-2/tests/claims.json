@@ -1,0 +1,88 @@
+[
+  {
+    "page": 2,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\na = Pet(\"咪咪\")\na.food = -100\nprint(a.food)",
+    "stdout": "-100\n"
+  },
+  {
+    "page": 3,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def set_food(self, n):\n        if n >= 0 and n <= 10:\n            self.food = n\n    def get_food(self):\n        return self.food\na = Pet(\"咪咪\")\na.set_food(5)\na.set_food(-3)\na.set_food(12)\nprint(a.get_food())\n",
+    "stdout": "5\n"
+  },
+  {
+    "page": 4,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def set_food(self, n):\n        if n >= 0 and n <= 10:\n            self.food = n\n    def get_food(self):\n        return self.food\na = Pet(\"咪咪\")\na.food = 12\nprint(a.get_food())\n",
+    "stdout": "12\n"
+  },
+  {
+    "page": 4,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def set_food(self, n):\n        if n >= 0 and n <= 10:\n            self.food = n\n    def get_food(self):\n        return self.food\na = Pet(\"咪咪\")\na.set_food(12)\nprint(a.get_food())\n",
+    "stdout": "0\n"
+  },
+  {
+    "page": 5,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def set_food(self, n):\n        if n >= 0 and n <= 10:\n            self.food = n\n    def get_food(self):\n        return self.food\n    def eat(self, n):\n        self.set_food(self.food + n)\na = Pet(\"咪咪\")\na.set_food(8)\na.eat(5)\na.eat(2)\nprint(a.get_food())\n",
+    "ide": true,
+    "stdout": "10\n"
+  },
+  {
+    "page": 6,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def set_food(self, n):\n        if n >= 0 and n <= 10:\n            self.food = n\n    def get_food(self):\n        return self.food\n    def eat(self, n):\n        self.set_food(self.food + n)\n    def __str__(self):\n        if self.food == 0:\n            return f\"{self.name}（饿了）\"\n        if self.food == 10:\n            return f\"{self.name}（饱了）\"\n        return f\"{self.name}（吃过了）\"\na = Pet(\"咪咪\")\nprint(a)\na.eat(3)\nprint(a)\na.eat(7)\nprint(a)\n",
+    "stdout": "咪咪（饿了）\n咪咪（吃过了）\n咪咪（饱了）\n"
+  },
+  {
+    "page": 6,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def set_food(self, n):\n        if n >= 0 and n <= 10:\n            self.food = n\n    def get_food(self):\n        return self.food\n    def eat(self, n):\n        self.set_food(self.food + n)\n    def __str__(self):\n        if self.food == 0:\n            return f\"{self.name}（饿了）\"\n        if self.food == 10:\n            return f\"{self.name}（饱了）\"\n        return f\"{self.name}（吃过了）\"\na = Pet(\"咪咪\")\nprint(str(a))\n",
+    "stdout": "咪咪（饿了）\n"
+  },
+  {
+    "page": 7,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def set_food(self, n):\n        if n >= 0 and n <= 10:\n            self.food = n\n    def get_food(self):\n        return self.food\n    def eat(self, n):\n        self.set_food(self.food + n)\n    def __str__(self):\n        if self.food == 0:\n            return f\"{self.name}（饿了）\"\n        if self.food == 10:\n            return f\"{self.name}（饱了）\"\n        return f\"{self.name}（吃过了）\"\npets = [Pet(\"咪咪\"), Pet(\"球球\"), Pet(\"豆豆\")]\nk = int(input())\nfor i in range(k):\n    op = input().split()\n    for p in pets:\n        if p.name == op[0]:\n            p.eat(int(op[1]))\nfor p in pets:\n    print(p)\n",
+    "stdin": "4\n球球 2\n咪咪 4\n球球 20\n咪咪 6\n",
+    "stdout": "咪咪（饱了）\n球球（吃过了）\n豆豆（饿了）\n"
+  },
+  {
+    "page": 8,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def set_food(self, n):\n        if n >= 0 and n <= 10:\n            self.food = n\n    def get_food(self):\n        return self.food\npets = [Pet(\"咪咪\"), Pet(\"球球\")]\np = pets[0]\np.set_food(4)\npets[1].set_food(p.get_food() * 3)\nfor q in pets:\n    print(q.get_food())\n",
+    "ide": true,
+    "stdout": "4\n0\n"
+  },
+  {
+    "page": 9,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def set_food(self, n):\n        if n >= 0 and n <= 10:\n            self.food = n\n    def get_food(self):\n        return self.food\n    def eat(self, n):\n        self.set_food(self.food + n)\n    def __str__(self):\n        return self.name + \" \" + \"*\" * self.food\na = Pet(\"咪咪\")\na.eat(3)\nprint(a)\n",
+    "stdout": "咪咪 ***\n"
+  },
+  {
+    "page": 10,
+    "code": "import pets\na = pets.Pet(\"咪咪\")\nb = pets.Pet(\"球球\")\na.eat(2)\nprint(a.food, b.food)",
+    "stdout": "2 0\n",
+    "files": {
+      "pets.py": "tests/pets.py.txt"
+    }
+  },
+  {
+    "page": 11,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def __str__(self):\n        print(self.name)\na = Pet(\"咪咪\")\nprint(a)",
+    "error": "TypeError"
+  },
+  {
+    "page": 11,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def set_food(self, n):\n        if n >= 0 and n <= 10:\n            self.food = n\n    def get_food(self):\n        return self.food\na = Pet(\"咪咪\")\na.food = 12\nprint(a.get_food())\n",
+    "stdout": "12\n"
+  },
+  {
+    "page": 12,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def set_food(self, n):\n        if self.food >= 0 and self.food <= 10:\n            self.food = n\n    def get_food(self):\n        return self.food\na = Pet(\"咪咪\")\na.set_food(5)\na.set_food(-3)\nprint(a.get_food())",
+    "stdout": "-3\n"
+  },
+  {
+    "page": 12,
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.food = 0\n    def set_food(self, n):\n        if n >= 0 and n <= 10:\n            self.food = n\n    def get_food(self):\n        return self.food\na = Pet(\"咪咪\")\na.set_food(5)\na.set_food(-3)\nprint(a.get_food())",
+    "stdout": "5\n"
+  },
+  {
+    "page": 16,
+    "code": "class Piggy:\n    def __init__(self):\n        self.money = 0\n    def put(self, n):\n        if n > 0:\n            self.money += n\n    def get_money(self):\n        return self.money\n    def __str__(self):\n        return f\"存钱罐：{self.money} 元\"\np = Piggy()\np.put(5)\np.put(-2)\nprint(p.get_money())\nprint(p)",
+    "stdout": "5\n存钱罐：5 元\n"
+  }
+]
