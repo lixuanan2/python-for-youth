@@ -207,8 +207,11 @@
     "structured": true
   },
   {
+    "id": "31-modules",
+    "tag": "LESSON 31",
     "title": "自己的模块",
-    "stage": "语法进阶"
+    "stage": "语法进阶",
+    "structured": true
   },
   {
     "title": "类（上）",

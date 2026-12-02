@@ -1,0 +1,146 @@
+[
+  {
+    "page": 4,
+    "code": "import word_tools\nwords = [\"apple\", \"cat\", \"banana\"]\nprint(word_tools.count_long(words, 4))\n",
+    "stdout": "2\n",
+    "files": {
+      "word_tools.py": "solutions/word_tools.py"
+    }
+  },
+  {
+    "page": 5,
+    "code": "import word_tools\nprint(word_tools.count_long([\"hi\", \"hello\", \"hey\"], 3))",
+    "stdout": "2\n",
+    "files": {
+      "word_tools.py": "solutions/word_tools.py"
+    }
+  },
+  {
+    "page": 6,
+    "code": "import word_tools\nimport word_tools\nprint(word_tools.count_long([\"apple\"], 4))",
+    "stdout": "top\n1\n",
+    "files": {
+      "word_tools.py": "tests/top_word_tools.py.txt"
+    }
+  },
+  {
+    "page": 8,
+    "code": "import word_tools\nwords = [\"apple\", \"ant\", \"cat\"]\nprint(word_tools.count_start(words, \"a\"))",
+    "stdout": "2\n",
+    "files": {
+      "word_tools.py": "solutions/practice_tools.py"
+    }
+  },
+  {
+    "page": 9,
+    "code": "import word_tools\nwords = [\"apple\", \"cat\", \"banana\"]\nprint(word_tools.count_long(words, 4))\n",
+    "stdout": "2\n",
+    "files": {
+      "word_tools.py": "solutions/word_tools.py"
+    }
+  },
+  {
+    "page": 9,
+    "code": "import word_tools\nwords = [\"hi\", \"hello\"]\nprint(word_tools.count_long(words, 3))",
+    "stdout": "1\n",
+    "files": {
+      "word_tools.py": "solutions/word_tools.py"
+    }
+  },
+  {
+    "page": 10,
+    "code": "import word_tools\nwords = [\"apple\", \"cat\", \"banana\"]\nprint(word_tools.count_long(words, 4))\n",
+    "error": "EOFError",
+    "files": {
+      "word_tools.py": "tests/ask_word_tools.py.txt"
+    }
+  },
+  {
+    "page": 10,
+    "code": "import word_tools\nwords = [\"apple\", \"cat\", \"banana\"]\nprint(word_tools.count_long(words, 4))\n",
+    "stdin": "2\n",
+    "stdout": "2\n2\n",
+    "files": {
+      "word_tools.py": "tests/ask_word_tools.py.txt"
+    }
+  },
+  {
+    "page": 10,
+    "code": "def count_long(words, n):\n    count = 0\n    for w in words:\n        if len(w) >= n:\n            count += 1\n    return count\nn = int(input())\nprint(count_long([\"apple\", \"cat\"], n))\n",
+    "ide": true,
+    "stdin": "2\n",
+    "stdout": "2\n"
+  },
+  {
+    "page": 11,
+    "code": "import word_tools\nimport num_tools\nprint(word_tools.count([\"hi\", \"cat\"]), num_tools.count([3, 4, 5, 6]))",
+    "stdout": "2 3\n",
+    "files": {
+      "word_tools.py": "tests/count_word_tools.py.txt",
+      "num_tools.py": "tests/count_num_tools.py.txt"
+    }
+  },
+  {
+    "page": 12,
+    "code": "with open(\"a.txt\", \"w\") as f:\n    f.write(\"x\\n\")\nwith open(\"a.txt\", \"a\") as f:\n    f.write(\"y\\n\")\nwith open(\"a.txt\") as f:\n    for line in f:\n        print(line.strip())",
+    "stdout": "x\ny\n"
+  },
+  {
+    "page": 13,
+    "code": "import word_tools.py",
+    "error": "ModuleNotFoundError",
+    "files": {
+      "word_tools.py": "solutions/word_tools.py"
+    }
+  },
+  {
+    "page": 13,
+    "code": "words = [\"apple\"]\nimport word_tools\nprint(count_long(words, 4))",
+    "error": "NameError",
+    "files": {
+      "word_tools.py": "solutions/word_tools.py"
+    }
+  },
+  {
+    "page": 13,
+    "code": "import word-tools",
+    "error": "SyntaxError"
+  },
+  {
+    "page": 14,
+    "code": "import word_tools\ndef count_long(words, n):\n    count = 0\n    for w in words:\n        if len(w) >= n:\n            count += 1\n    return count\nwords = [\"apple\", \"cat\", \"banana\", \"pear\"]\nprint(count_long(words, 4))",
+    "stdout": "3\n",
+    "files": {
+      "word_tools.py": "tests/newer_word_tools.py.txt"
+    }
+  },
+  {
+    "page": 14,
+    "code": "import word_tools\ndef count_long(words, n):\n    count = 0\n    for w in words:\n        if len(w) >= n:\n            count += 1\n    return count\nwords = [\"apple\", \"cat\", \"banana\", \"pear\"]\nprint(word_tools.count_long(words, 4))",
+    "stdout": "2\n",
+    "files": {
+      "word_tools.py": "tests/newer_word_tools.py.txt"
+    }
+  },
+  {
+    "page": 18,
+    "code": "def bigger(a, b):\n    if a > b:\n        return a\n    return b\n",
+    "stdout": ""
+  },
+  {
+    "page": 18,
+    "code": "import my_math\nprint(my_math.bigger(3, 8))",
+    "stdout": "8\n",
+    "files": {
+      "my_math.py": "tests/my_math.py.txt"
+    }
+  },
+  {
+    "page": 20,
+    "code": "from word_tools import count_long\nprint(count_long([\"apple\"], 4))",
+    "stdout": "1\n",
+    "files": {
+      "word_tools.py": "solutions/word_tools.py"
+    }
+  }
+]

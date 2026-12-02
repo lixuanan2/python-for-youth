@@ -1,0 +1,280 @@
+<!-- cover -->
+<section class="slide lay-cover" aria-label="自己的模块" data-chapter="开始">
+  <p class="kicker r"># LESSON 31</p>
+  <div class="cover-row"><b class="r">写一次</b><div class="wire r d1"><i></i><span>import</span></div><b class="r d2">到处用</b></div>
+  <p class="headline r d3">自己的模块：把函数放进自己的文件</p>
+  <p class="say r d3">学完你能把常用的函数放进自己的文件，别的程序 import 一下就能用。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- the problem -->
+<section class="slide clay lay-notes" aria-label="同一个函数抄了三遍">
+  <h2 class="t r">同一个函数，抄了三遍</h2>
+  <div class="notes">
+    <div class="slip r d1"><small>生词本</small><pre>抄一遍
+count_long</pre></div>
+    <div class="slip r d2"><small>拼写游戏</small><pre>又抄一遍</pre></div>
+    <div class="slip tilt r d3"><small>背单词</small><pre>再抄一遍</pre></div>
+  </div>
+  <p class="say r d3">第 16 课写过 import math，math 是 Python 带来的一个文件，里面放着 sqrt 这些函数。<br>我们也能把自己的函数放进一个文件，别的程序借来用。改一处，用到的地方都跟着变。</p>
+  <p class="say tip r d3">生活里：全班共用一本字典，谁要查都去那一本，不用每人抄一本。先想一想：函数写在哪里，别的程序才找得到？</p>
+  <div class="foot"></div>
+</section>
+
+<!-- a module -->
+<section class="slide lay-walk" aria-label="写一个模块" data-steps="2" data-at="2" data-chapter="模块">
+  <h2 class="t">写一个模块</h2>
+  <div class="editor"><div class="tab">word_tools.py</div>
+<pre class="code" data-file="solutions/word_tools.py" data-light="1-6:1-2"></pre></div>
+  <div class="turns">
+    <p class="say only1">这个文件叫 word_tools.py，里面只有一个函数，数一数有几个词不短于 n 个字母。它不问输入，也不输出。</p>
+    <p class="say only2">只放函数、给别的程序用的文件，叫“模块”。文件名就是模块名，用的时候不写 .py。</p>
+  </div>
+  <a class="ide step s2" data-lab="31-modules/word_tools.py 31-modules/main.ipynb">▶ 在文件栏里打开</a>
+  <div class="right">
+    <div class="box step longest"><i>文件名</i><b>word_tools.py</b></div>
+    <div class="box out step s2 longest"><i>模块名</i><b>word_tools</b></div>
+  </div>
+</section>
+
+<!-- import it -->
+<section class="slide lay-walk" aria-label="在别的程序里用它" data-steps="3" data-at="3">
+  <h2 class="t">在别的程序里用它</h2>
+  <div class="editor"><div class="tab">main</div>
+<pre class="code" data-file="solutions/main.py" data-light="1:1 3:2-3"></pre></div>
+  <div class="turns">
+    <p class="say only1">import word_tools：在同一个文件夹里找 word_tools.py，借来用。</p>
+    <p class="say only2">用的时候写“模块名.函数名”，和第 16 课的 math.sqrt 一样。</p>
+    <p class="say only3">点按钮，两个文件都打开。在 main 那一页点工具栏的 ⏩，输出 2。看到 ModuleNotFoundError，告诉老师。</p>
+  </div>
+  <a class="ide step s3" data-lab="31-modules/word_tools.py 31-modules/main.ipynb">▶ 在文件栏里打开</a>
+  <div class="right">
+    <div class="box step longest"><i>借来</i><b>word_tools</b></div>
+    <div class="box out step s3 longest"><i>输出</i><b>2</b></div>
+  </div>
+</section>
+
+<!-- quiz: how many -->
+<section class="slide lay-ask top" aria-label="小测：数到几">
+  <h2 class="t r">小测：这一行输出几？</h2>
+  <div class="editor r d1"><div class="tab">main</div>
+<pre class="code">import word_tools
+print(word_tools.count_long(["hi", "hello", "hey"], 3))</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！hello 和 hey 都不短于 3 个字母，hi 只有 2 个。"><i>1</i>2</button>
+    <button type="button" data-fb="&gt;= 3，hey 刚好 3 个字母也算。"><i>2</i>1</button>
+    <button type="button" data-fb="hi 只有 2 个字母，不算。"><i>3</i>3</button>
+    <button type="button" data-fb="模块里的函数，import 以后就能这样用。"><i>4</i>报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- predict: import twice -->
+<section class="slide dark lay-predict" aria-label="猜一猜：import 两次" data-steps="2" data-at="2">
+  <h2 class="t">猜一猜：import 两次，top 说几次？</h2>
+  <div class="editor"><div class="tab">main（模块第一行加了 print("top")）</div>
+<pre class="code">import word_tools
+import word_tools
+print(word_tools.count_long(["apple"], 4))</pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short"><small>屏幕上</small><pre>top
+1</pre></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">word_tools.py 第一行加了一句 print("top")。main 里 import 了两次。</p>
+    <p class="say step s2">只说一次。一个程序里，同一个模块只读一次，第二次 import 直接用读过的。</p>
+  </div>
+  <a class="ide step s2" data-lab="31-modules/word_tools.py 31-modules/main.ipynb">▶ 在文件栏里打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- change the module, run again -->
+<section class="slide lay-columns" aria-label="改了模块要重新运行" data-steps="3" data-at="3" data-chapter="改模块">
+  <h2 class="t">改了模块，要从头再运行</h2>
+  <div class="steps3">
+    <div><i>1</i><b>改模块</b><span>在 word_tools.py 那一页改，按 Ctrl+S 保存</span></div>
+    <div class="step s2"><i>2</i><b>直接再运行</b><span>还是旧的结果：模块已经读过了</span></div>
+    <div class="step s3"><i>3</i><b>点 ⏩</b><span>重启并全部运行，拿到新的结果</span></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">刚学过，一个程序里模块只读一次。改了它，会怎样？</p>
+    <p class="say only2">程序还记着刚才读过的那一份，新改的没读到。</p>
+    <p class="say step s3">点工具栏的 ⏩，程序从头来过，重新读模块。以后改了模块，就保存，再点 ⏩。</p>
+  </div>
+  <a class="ide step s3" data-lab="31-modules/word_tools.py 31-modules/main.ipynb">▶ 在文件栏里打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- your turn -->
+<section class="slide lay-try" aria-label="再加一个工具">
+  <div class="band r"><b>动手<br>改一改</b><span>改了模块，保存，再点 ⏩。</span></div>
+  <div class="turn">
+    <h2 class="r d1">再加一个工具</h2>
+    <p class="say r d1">在 word_tools.py 里再写 count_start(words, ch)：数一数有几个词是 ch 开头的。第 12 课学过，w[0] 是第一个字。practice 里已经写好了用它的一行。</p>
+    <div class="sheet two r d2"><div><small>practice 里</small><pre style="font-size:40px">words = ["apple", "ant", "cat"]
+word_tools.count_start(words, "a")</pre></div><div><small>输出</small><pre>2</pre></div></div>
+  </div>
+  <a class="ide r d3" data-lab="31-modules/word_tools.py 31-modules/practice.ipynb">▶ 在文件栏里开始改</a>
+</section>
+
+<!-- two programs, one module -->
+<section class="slide lay-columns" aria-label="两个程序用同一个模块">
+  <h2 class="t r">两个程序，用同一个模块</h2>
+  <div class="vs">
+    <div class="r d1"><h3>生词本</h3><pre style="font-size:34px">import word_tools
+words = ["apple", "cat", "banana"]
+print(word_tools.count_long(words, 4))</pre><p class="res" style="font-size:60px">2</p></div>
+    <div class="r d2"><h3>拼写游戏</h3><pre style="font-size:34px">import word_tools
+words = ["hi", "hello"]
+print(word_tools.count_long(words, 3))</pre><p class="res" style="font-size:60px">1</p></div>
+  </div>
+  <p class="say r d3">两个程序都 import 同一个 word_tools。哪天改了 count_long，两个程序都跟着变，不用改两处。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- predict: input in a module -->
+<section class="slide dark lay-predict" aria-label="猜一猜：模块里问了一句" data-steps="2" data-at="2" data-chapter="别在模块里问">
+  <h2 class="t">猜一猜：模块里问了一句 input()，会怎样？</h2>
+  <div class="editor"><div class="tab">word_tools.py（最后多了两行）</div>
+<pre class="code">def count_long(words, n):
+    ……（和原来一样）
+n = int(input())
+print(count_long(["apple", "cat"], n))</pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short"><small>main 一运行</small><pre>先等你打字
+多输出一行</pre></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">main 只写了 import word_tools，再用 count_long。</p>
+    <p class="say step s2">import 的时候，模块里的每一行都会运行：停下来等你打字，还多输出一行。<br>模块只放函数：给参数、交回结果，别在里面问，也别在里面输出。</p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: two modules, one name -->
+<section class="slide lay-ask top" aria-label="小测：两个模块都有 count">
+  <h2 class="t r">小测：两个模块里都有 count，输出什么？</h2>
+  <div class="editor r d1"><div class="tab">main</div>
+<pre class="code">import word_tools
+import num_tools
+print(word_tools.count(["hi", "cat"]), num_tools.count([3, 4, 5, 6]))</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！模块名加点，各找各的：两个词；比 3 大的有 4、5、6。"><i>1</i>2 3</button>
+    <button type="button" data-fb="num_tools.count 用的是 num_tools 里那一个。"><i>2</i>2 2</button>
+    <button type="button" data-fb="word_tools.count 数的是有几个词。"><i>3</i>3 3</button>
+    <button type="button" data-fb="名字一样也不打架，前面写着模块名。"><i>4</i>报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- review quiz -->
+<section class="slide lay-ask" aria-label="回顾：先写再追加">
+  <h2 class="t r">回顾第 30 课：屏幕上是什么？</h2>
+  <div class="editor r d1"><div class="tab">review.py</div>
+<pre class="code">with open("a.txt", "w") as f:
+    f.write("x\n")
+with open("a.txt", "a") as f:
+    f.write("y\n")
+with open("a.txt") as f:
+    for line in f:
+        print(line.strip())</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！先 &quot;w&quot; 写 x，再 &quot;a&quot; 接上 y。"><i>1</i>x 和 y 两行</button>
+    <button type="button" data-fb="&quot;a&quot; 是接在最后，不会先清空。"><i>2</i>只有 y</button>
+    <button type="button" data-fb="&quot;a&quot; 接在最后面，x 在前。"><i>3</i>y 和 x 两行</button>
+    <button type="button" data-fb="&quot;a&quot; 打开已有的文件，接着写。"><i>4</i>报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- common mistakes -->
+<section class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
+  <h2 class="t r">这节课常见的三种错误</h2>
+  <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
+  <div class="ledger" style="--key:600px;--mid:620px">
+    <div class="r d1"><code style="font-size:38px">import word_tools.py</code><b style="font-size:38px">import word_tools</b><span>模块名不带 .py</span></div>
+    <div class="r d2"><code style="font-size:38px">count_long(words, 4)</code><b style="font-size:38px">word_tools.count_long(…)</b><span>用的时候写模块名加点</span></div>
+    <div class="r d3"><code style="font-size:38px">import word-tools</code><b style="font-size:38px">import word_tools</b><span>文件名用下划线，减号会被当成减法</span></div>
+  </div>
+  <p class="say r d3">三种都会报错。先看报错说的是哪个名字，再对一对文件名。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- bug hunt -->
+<section class="slide dark lay-ask" aria-label="找错：模块改了结果没变">
+  <h2 class="t r">找错：模块改成了 &gt; n，结果怎么没变？</h2>
+  <div class="editor r d1"><div class="tab">main（只阅读）</div>
+<pre class="code pick" data-bug="9" data-yes="找到了！这里用的是 main 里抄的旧 count_long。写成 word_tools.count_long(words, 4)，就是 2。" data-no="这一行没问题。想一想：最后用的是哪一个 count_long？"><span class="ln"><span class="k">import</span> word_tools</span><span class="ln"><span class="k">def</span> <span class="f">count_long</span>(words, n):</span><span class="ln">    count = <span class="m">0</span></span><span class="ln">    <span class="k">for</span> w <span class="k">in</span> words:</span><span class="ln">        <span class="k">if</span> <span class="f">len</span>(w) &gt;= n:</span><span class="ln">            count += <span class="m">1</span></span><span class="ln">    <span class="k">return</span> count</span><span class="ln">words = [<span class="s">"apple"</span>, <span class="s">"cat"</span>, <span class="s">"banana"</span>, <span class="s">"pear"</span>]</span><span class="ln"><span class="f">print</span>(<span class="f">count_long</span>(words, <span class="m">4</span>))</span></pre></div>
+  <p class="say r d2">word_tools 已经改成“比 n 长才算”（&gt; n），保存了，也点了 ⏩。<br>apple、banana 比 4 长，应该是 2，程序却输出 3。点出该改的那一行。</p>
+  <p class="fb" data-empty="点代码里的一行"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- challenge -->
+<section class="slide clay lay-notes challenge" aria-label="把生词本拆成模块" data-chapter="挑战">
+  <p class="kicker r"># 自己挑战</p>
+  <h2 class="big r d1" style="font-size:150px">生词本模块</h2>
+  <p class="say r d2">把生词本的读和写，放进 notebook.py 的两个函数：load(name) 交回文件里的词，<b>还没有文件就交回空列表</b>；add(name, word) 把一个词接在文件最后。<br>challenge 只管问和说：输入一个词，有了就说“已经有了”，没有就记下，说“记下了，一共 几 个”。</p>
+  <div class="slip tilt2 r d3 long" style="width:480px"><small>运行三次，依次输入</small><pre style="white-space:pre">apple
+cat
+apple</pre><small>输出</small><pre style="white-space:pre">记下了，一共 1 个
+记下了，一共 2 个
+已经有了</pre></div>
+  <div class="go r d3"><a class="ide" data-lab="31-modules/notebook.py 31-modules/challenge.ipynb">▶ 在文件栏里开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="foot"></div>
+</section>
+
+<!-- hints -->
+<section class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+  <h2 class="t">卡住了？一次看一条提示</h2>
+  <div class="hints">
+    <p class="step"><i>提示 1</i><span>load 里写第 30 课读文件的那几行，用 try 接住没有文件，最后 return words。</span></p>
+    <p class="step s2"><i>提示 2</i><span>add 里只做一件事：用 "a" 打开，写这个词和换行。</span></p>
+    <p class="step s3"><i>提示 3</i><span>challenge 里：if new in words 说已经有了；else 里 notebook.add("words.txt", new)，再说 len(words) + 1 个。改了 notebook.py 记得保存，再点 ⏩。</span></p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- @answer 02 | 两个函数只读写文件，问和说都在 challenge 里。 -->
+
+<!-- review -->
+<section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+  <h2 class="big">说得清吗？</h2>
+  <div class="hints qa">
+    <p><i>Q1</i><span>改了模块，为什么要点 ⏩ 再运行？<em class="step s2">　一个程序里模块只读一次，不从头运行，用的还是旧的那份。</em></span></p>
+    <p><i>Q2</i><span>函数写在 main 里，和放进模块里，有什么不同？<em class="step s3">　放进模块，别的程序也能 import 来用；改一处，用到的地方都跟着变。</em></span></p>
+    <p><i>Q3</i><span>想把第 15 课的 bigger(a, b) 给别的程序用，怎么做？<em class="step s4">　存进 my_math.py，用的地方 import my_math，写 my_math.bigger(3, 8)。</em></span></p>
+  </div>
+  <p class="say only1">先自己说一说，再翻下一步看答案。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- cheat sheet -->
+<section class="slide lay-columns" aria-label="速查卡">
+  <h2 class="t r">速查卡</h2>
+  <div class="sheet3" style="--key:880px">
+    <div class="r d1"><code>word_tools.py</code><span>只放函数的文件，叫模块</span></div>
+    <div class="r d1"><code>import word_tools</code><span>同一个文件夹里找，不写 .py</span></div>
+    <div class="r d2"><code>word_tools.count_long(…)</code><span>模块名加点，再写函数名</span></div>
+    <div class="r d2"><code class="plain">改了模块</code><span>保存，再点 ⏩ 从头运行</span></div>
+    <div class="r d3"><code class="plain">模块里不问不说</code><span>给参数、交回结果</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- later -->
+<section class="slide lay-columns" aria-label="后面再学">
+  <h2 class="t r">这些后面再学</h2>
+  <div class="later">
+    <div class="r d1"><code style="font-size:36px">if __name__ == "__main__":</code><span>只在自己运行时才做的试用代码</span></div>
+    <div class="r d2"><code style="font-size:36px">from word_tools import count_long</code><span>借来以后不用写模块名</span></div>
+    <div class="r d3"><code>类</code><span>把数据和函数装在一起（第 32 课）</span></div>
+  </div>
+  <p class="say r d3">今天学会了把函数放进自己的文件。写一次，到处都能用。</p>
+  <div class="foot"></div>
+</section>

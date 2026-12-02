@@ -1,0 +1,54 @@
+[
+  {
+    "id": "B",
+    "role": "基础例题",
+    "page": 4,
+    "starter": "starter/main.py",
+    "solution": "solutions/main.py",
+    "scope": "无输入；同一个文件夹里有 word_tools.py",
+    "sample_input": "",
+    "sample_output": "2\n",
+    "description": "import 自己的模块，用里面的函数。",
+    "files": {
+      "word_tools.py": "solutions/word_tools.py"
+    }
+  },
+  {
+    "id": "01",
+    "role": "学生小改写",
+    "page": 8,
+    "starter": "starter/practice_tools.py",
+    "solution": "solutions/practice_tools.py",
+    "scope": "模块，没有输入",
+    "sample_input": "",
+    "sample_output": "",
+    "description": "在模块里再加一个函数 count_start。",
+    "brief": {
+      "title": "再加一个工具",
+      "goal": [
+        "在 word_tools.py 里再写 count_start(words, ch)：数一数有几个词是 ch 开头的。第 12 课学过，w[0] 是第一个字。practice 里已经写好了用它的一行。"
+      ],
+      "hint": "改了模块，保存，再点 ⏩。",
+      "sample": false
+    }
+  },
+  {
+    "id": "02",
+    "role": "独立迁移",
+    "page": 15,
+    "starter": "starter/notebook.py",
+    "solution": "solutions/notebook.py",
+    "scope": "模块，没有输入",
+    "sample_input": "",
+    "sample_output": "",
+    "description": "生词本的读和写做成模块，challenge 只管问和说。",
+    "brief": {
+      "title": "生词本模块",
+      "goal": [
+        "把生词本的读和写，放进 notebook.py 的两个函数：load(name) 交回文件里的词，还没有文件就交回空列表；add(name, word) 把一个词接在文件最后。",
+        "challenge 只管问和说：输入一个词，有了就说“已经有了”，没有就记下，说“记下了，一共 几 个”。"
+      ],
+      "sample": false
+    }
+  }
+]

@@ -85,6 +85,7 @@ for name in os.listdir():
 | [27](dist/27-break-continue/index.html) | break 和 continue | 19 |
 | [28](dist/28-f-strings/index.html) | f-string 格式化输出 | 19 |
 | [30](dist/30-files/index.html) | 读写文件 | 25 |
+| [31](dist/31-modules/index.html) | 自己的模块 | 21 |
 | [附加 1](dist/x1-sets/index.html) | 集合 | 19 |
 | [附加 2](dist/x2-tuples/index.html) | 元组 | 20 |
 
