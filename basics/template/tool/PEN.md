@@ -72,7 +72,7 @@
 命令都在 `python-for-youth/basics/` 里运行（从仓库最外层先 `cd basics`）：
 
 ```sh
-python3 tools/build.py --pdf            # 重建 30 节课的页面，重新打印 PDF
+python3 tools/build.py --pdf            # 重建全部课的页面，重新打印 PDF
 python3 tools/check.py                  # 程序、页面、链接、PDF 是否跟上
 node tools/check_browser.mjs --sample   # 真实 Chrome 里查三节代表课，每页每步有没有溢出、重叠
 ```
@@ -104,5 +104,5 @@ node tools/check_browser.mjs
 
 - 从最新的 `main` 拉一个新分支，在分支上改，开 PR。不要直接推 `main`。
 - PR 里写清改了什么、上面的检查和手动试的结果。
-- 推送后 CI 会全量检查 30 节课和项目课（改了 `template/` 就全量，大约 8 分钟）。CI 全绿以后，由老师决定合并。
+- 推送后 CI 会全量检查全部课和项目课（改了 `template/` 就全量，大约 8 分钟）。CI 全绿以后，由老师决定合并。
 - C++ 课（`cpp-for-youth`）用同一套文件，合并以后由维护者同步过去（见仓库最外层 `AGENTS.md` 的“跨课程的规则”），这里不用管。
