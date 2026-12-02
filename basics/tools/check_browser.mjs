@@ -200,6 +200,10 @@ const OVERLAP = `(() => {
     return r || {width: 0};
   };
   const out = [], pad = 6;
+  // Nothing may sit on the footer line (lesson name and Ln): a button pushed down by a long text covers it.
+  // The footer's words are drawn by ::before and ::after, so its own box is the line to keep clear.
+  const foot = slide.querySelector('.foot'), f = foot && seen(foot) ? foot.getBoundingClientRect() : {height: 0};
+  if (f.height) for (const p of parts) { const a = shown(p); if (a.width && a.bottom > f.top + pad && a.top < f.bottom - pad) out.push('on the footer: ' + p.textContent.trim().slice(0, 14)); }
   for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) {
     const a = shown(parts[i]), b = shown(parts[j]);
     if (a.width && b.width && a.left + pad < b.right && b.left + pad < a.right && a.top + pad < b.bottom && b.top + pad < a.bottom)

@@ -584,8 +584,11 @@ def render_index(items):
     page = read('template/index.html')
     if not any(item.get('extra') for item in items):  # the olive block for extra lessons stays out of a course that has none, so its page is as before
         page = EXTRA_CSS.sub('', page)
+    total, ready = len(counted), sum('id' in i for i in counted)
+    # When every lesson on the route is made, the line says so instead of pointing at lessons still being planned.
+    progress = f'一共 {total} 节课，全部完成。' if ready == total else f'一共 {total} 节课，新版已完成 {ready} 节，其余还在规划中。'
     fields = dict(fonts='\n'.join(font_face(w) for w in (400, 700, 800)), first=next(i['id'] for i in items if 'id' in i),
-                  total=str(len(counted)), ready=str(sum('id' in i for i in counted)), extras=more, route=route, site=html.escape(info['title']),
+                  progress=progress, extras=more, route=route, site=html.escape(info['title']),
                   heading='<br>'.join(html.escape(part) for part in info['title'].split(' ', 1)), lead=html.escape(info['lead']), start=html.escape(info['start']),
                   hero_file=hero['file'], hero_code=code, hero_prompt=html.escape(hero['prompt']), hero_sample=html.escape(hero['sample']),
                   hero_reply=html.escape(hero['reply']), footer=html.escape(info['footer']))
