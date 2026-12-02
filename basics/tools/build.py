@@ -98,7 +98,12 @@ def thanks_slide(lesson):
         onward = f'<a class="go-next r d3" href="../{following["id"]}/index.html">下一课：{html.escape(next_name(following))}</a>'
     else:  # a planned lesson: say so, and go on to the next lesson that is made, or home when none is
         later = next((item for item in items[items.index(following) + 1:] if 'id' in item), None)
-        note = f'下一课“{html.escape(next_name(following))}”还在准备中'
+        number = 0
+        for item in items[:items.index(following) + 1]:
+            if not item.get('sample') and not item.get('extra'):
+                number = lesson_number(item, number)
+        name = f'{extra_name(following)}“{html.escape(following["title"])}”' if following.get('extra') else f'第 {number} 课“{html.escape(following["title"])}”'
+        note = f'{name}还在准备中' + ('，先接着学后面的' if later else '')
         if later:
             onward = (f'<a class="go-next r d3" href="../{later["id"]}/index.html">接着学：{html.escape(next_name(later))}</a>'
                       f'<p class="abs say r d3 next-note" style="left:96px;top:940px">{note}</p>')
