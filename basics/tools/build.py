@@ -96,8 +96,14 @@ def thanks_slide(lesson):
         onward = HOME_LINK + '<p class="abs say r d3 next-note">这门课的路线走完了，了不起！</p>'
     elif 'id' in following:
         onward = f'<a class="go-next r d3" href="../{following["id"]}/index.html">下一课：{html.escape(next_name(following))}</a>'
-    else:
-        onward = HOME_LINK + f'<p class="abs say r d3 next-note">下一课“{html.escape(next_name(following))}”还在准备中</p>'
+    else:  # a planned lesson: say so, and go on to the next lesson that is made, or home when none is
+        later = next((item for item in items[items.index(following) + 1:] if 'id' in item), None)
+        note = f'下一课“{html.escape(next_name(following))}”还在准备中'
+        if later:
+            onward = (f'<a class="go-next r d3" href="../{later["id"]}/index.html">接着学：{html.escape(next_name(later))}</a>'
+                      f'<p class="abs say r d3 next-note" style="left:96px;top:940px">{note}</p>')
+        else:
+            onward = HOME_LINK + f'<p class="abs say r d3 next-note">{note}</p>'
     thanks = site()['thanks']
     links = ''.join(thanks_link(link) for link in thanks['links'])
     return f'''
@@ -557,7 +563,7 @@ def stop(number, item):
 def render_index(items):
     stages, extra = {}, set()
     counted = [item for item in items if not item.get('sample') and not item.get('extra')]
-    extras = [item for item in items if item.get('extra')]
+    extras = [item for item in items if item.get('extra') and 'id' in item]  # the extra lessons made so far, as the README says
     number = 0
     for item in items:
         number = number if item.get('sample') or item.get('extra') else lesson_number(item, number)
@@ -571,7 +577,7 @@ def render_index(items):
     info, hero = site(), site()['hero']
     code = '\n'.join(f'<span class="g">{n}</span>{line}' for n, line in enumerate(hero['lines'], 1))
     page = read('template/index.html')
-    if not extras:  # the olive block for extra lessons stays out of a course that has none, so its page is as before
+    if not any(item.get('extra') for item in items):  # the olive block for extra lessons stays out of a course that has none, so its page is as before
         page = EXTRA_CSS.sub('', page)
     fields = dict(fonts='\n'.join(font_face(w) for w in (400, 700, 800)), first=next(i['id'] for i in items if 'id' in i),
                   total=str(len(counted)), ready=str(sum('id' in i for i in counted)), extras=more, route=route, site=html.escape(info['title']),
