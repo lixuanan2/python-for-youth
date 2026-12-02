@@ -747,7 +747,7 @@ dialog p{color:var(--muted);font-size:15px}
 /* Several sentences that stay, one under another (sentences taking turns may be one of them). */
 .slide[class*=" lay-"] .says{display:flex;flex-direction:column;gap:24px}
 /* A part inside a cell (the right column, the answer, sentences taking turns) follows the cell, whatever place it has alone. */
-.slide[class*=" lay-"] :is(.right,.answer,.turns,.says,.go)>:where(:not(.free)){position:relative;left:auto;right:auto;top:auto;bottom:auto}
+.slide[class*=" lay-"] :is(.right,.answer,.turns,.says,.go,.mods)>:where(:not(.free)){position:relative;left:auto;right:auto;top:auto;bottom:auto}
 .slide[class*=" lay-"] :is(.right,.answer,.turns,.go) :is(.crate,.slip,.ide,.live-out):where(:not(.free)){position:relative;left:auto;right:auto;top:auto;bottom:auto}
 /* A comment in a code box the build coloured. */
 .slide[class*=" lay-"] .code .c{color:#77746b}
@@ -851,6 +851,10 @@ dialog p{color:var(--muted);font-size:15px}
 .lay-ask.top{grid-template-columns:1fr;grid-template-rows:max-content auto 1fr;grid-template-areas:"code" "pick" "fb"}
 .lay-ask.top>.editor{width:auto}
 .lay-ask.top>.editor~.quiz{grid-template-columns:1fr 1fr;gap:26px 40px}
+/* .mods: the files a program imports, side by side across the top; the program and its choices under them. */
+.lay-ask:has(>.mods){grid-template-rows:auto auto 1fr;grid-template-areas:"mods mods" "code pick" "code fb";padding-top:200px;row-gap:32px}
+.lay-ask>.mods{grid-area:mods;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:40px;align-items:start}
+.lay-ask:has(>.mods)>.editor~.quiz{grid-template-columns:1fr 1fr;gap:20px 24px}
 
 /* 8 hints: lines shown one at a time: hints for a challenge (.hints on clay), or questions with their answers (olive). */
 .lay-hints>h2.big{position:absolute;left:96px;top:90px;font:800 130px/1.2 var(--text)}
@@ -1236,7 +1240,7 @@ dog</pre></div><div><small>输入 cat</small><pre>删掉了</pre></div><div><sma
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/python-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>python-for-youth</a></div>
-  <a class="go-next r d3" href="../x1-sets/index.html">接着学：附加课程 1 集合</a><p class="abs say r d3 next-note" style="left:96px;top:940px">第 31 课“自己的模块”还在准备中，先接着学后面的</p>
+  <a class="go-next r d3" href="../31-modules/index.html">下一课：自己的模块</a>
 </section>
 </main></div>
 
@@ -2068,7 +2072,7 @@ class PenAndBoard {
 /* === IDE LINKS: the platform and its options come from site.json === */
 const LANGUAGE = 'python';
 const IDE = {
-  config: {"name": "JupyterLite", "base": "https://lixuanan2.github.io/python-for-youth/ide/repl/index.html", "codeParam": "code", "blank": "# 在这里写代码\n", "fixed": {"kernel": "python", "toolbar": "1", "showBanner": "0", "clearCellsOnExecute": "1", "hideCodeInput": "1", "clearCodeContentOnExecute": "0"}, "settings": [{"param": "theme", "label": "主题", "options": [["JupyterLab Dark", "深色"], ["JupyterLab Light", "浅色"]]}, {"param": "promptCellPosition", "label": "布局", "options": [["left", "代码在左，结果在右"], ["top", "代码在上，结果在下"]]}, {"param": "execute", "label": "打开后自动运行", "options": [["0", "不运行，学生自己点"], ["1", "立刻运行"]]}]},
+  config: {"name": "JupyterLite", "base": "https://lixuanan2.github.io/python-for-youth/ide/repl/index.html", "lab": "https://lixuanan2.github.io/python-for-youth/ide/lab/index.html", "codeParam": "code", "blank": "# 在这里写代码\n", "fixed": {"kernel": "python", "toolbar": "1", "showBanner": "0", "clearCellsOnExecute": "1", "hideCodeInput": "1", "clearCodeContentOnExecute": "0"}, "settings": [{"param": "theme", "label": "主题", "options": [["JupyterLab Dark", "深色"], ["JupyterLab Light", "浅色"]]}, {"param": "promptCellPosition", "label": "布局", "options": [["left", "代码在左，结果在右"], ["top", "代码在上，结果在下"]]}, {"param": "execute", "label": "打开后自动运行", "options": [["0", "不运行，学生自己点"], ["1", "立刻运行"]]}]},
   defaults() {
     return Object.fromEntries(this.config.settings.map(s => [s.param, s.options[0][0]]));
   },
@@ -2078,6 +2082,10 @@ const IDE = {
   },
   save(settings) {
     try { localStorage.setItem('ide-settings', JSON.stringify(settings)); } catch {}
+  },
+  // A lab link opens files that sit next to each other, so a program can import a module of the student's own.
+  lab(paths) {
+    return this.config.lab + '?' + paths.trim().split(/\s+/).map(p => 'path=' + encodeURI(p)).join('&');
   },
   url(code, settings) {
     const q = {...this.config.fixed, ...settings, [this.config.codeParam]: code};
@@ -2482,7 +2490,7 @@ class SlidePresentation {
   linkIde() {
     const settings = IDE.load();
     this.stage.querySelectorAll('a.ide').forEach(a => {
-      a.href = IDE.url(a.dataset.code ?? this.codeOf(a.closest('.slide')), settings);
+      a.href = a.dataset.lab ? IDE.lab(a.dataset.lab) : IDE.url(a.dataset.code ?? this.codeOf(a.closest('.slide')), settings);
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
     });

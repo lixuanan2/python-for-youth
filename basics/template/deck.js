@@ -12,6 +12,10 @@ const IDE = {
   save(settings) {
     try { localStorage.setItem('ide-settings', JSON.stringify(settings)); } catch {}
   },
+  // A lab link opens files that sit next to each other, so a program can import a module of the student's own.
+  lab(paths) {
+    return this.config.lab + '?' + paths.trim().split(/\s+/).map(p => 'path=' + encodeURI(p)).join('&');
+  },
   url(code, settings) {
     const q = {...this.config.fixed, ...settings, [this.config.codeParam]: code};
     return this.config.base + '?' + Object.entries(q).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
@@ -415,7 +419,7 @@ class SlidePresentation {
   linkIde() {
     const settings = IDE.load();
     this.stage.querySelectorAll('a.ide').forEach(a => {
-      a.href = IDE.url(a.dataset.code ?? this.codeOf(a.closest('.slide')), settings);
+      a.href = a.dataset.lab ? IDE.lab(a.dataset.lab) : IDE.url(a.dataset.code ?? this.codeOf(a.closest('.slide')), settings);
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
     });

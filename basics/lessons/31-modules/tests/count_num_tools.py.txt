@@ -1,0 +1,2 @@
+def count(nums):
+    return nums.count(0)

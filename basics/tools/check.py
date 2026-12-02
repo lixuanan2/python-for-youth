@@ -90,7 +90,8 @@ def run(source, stdin, folder=None):
         with tempfile.TemporaryDirectory(prefix='lesson-run-') as own:
             return run(source, stdin, own)
     if LANGUAGE == 'python':
-        command = [sys.executable, '-I', '-X', 'utf8', '-c', source]
+        # -E -s and not -I: the folder is the program's own, and a lesson's program may import a module put next to it.
+        command = [sys.executable, '-E', '-s', '-X', 'utf8', '-c', source]
     else:
         exe, built = compile_cpp(source)
         if built.returncode:
@@ -567,6 +568,15 @@ def check_dist():
         assert said and int(said.group(1)) == pages, f'dist/index.html says {said and said.group(1)} pages for {lesson["id"]}, its deck has {pages}'
         page = builder.DIST / lesson['id'] / 'starter' / 'index.html'
         assert page.is_file() and page.read_text(encoding='utf-8') == builder.render_starter(lesson), f'Rebuild dist starter page: {lesson["id"]}'
+        lab = builder.lab_files(lesson)
+        for name, made in lab.items():
+            built = builder.DIST / lesson['id'] / 'lab' / name
+            assert built.is_file() and built.read_text(encoding='utf-8') == made, f'Rebuild dist: {lesson["id"]}/lab/{name}'
+        deck = (builder.DIST / lesson['id'] / 'index.html').read_text(encoding='utf-8')
+        for paths in re.findall(r'data-lab="([^"]*)"', deck):
+            for path in paths.split():
+                folder, _, name = path.partition('/')
+                assert folder == lesson['id'] and name in lab, f'{lesson["id"]}: a lab button opens {path}, but lab.json makes no such file for this lesson'
         stale = builder.stale_starters(lesson)
         assert not stale, f'Rebuild dist: {lesson["id"]} still has starters the lesson took out: {[f.name for f in stale]}'
         links += local_links(page)
@@ -672,7 +682,7 @@ def check_layouts(lesson, folder):
 ATTRIBUTES = set("""class style type value href target rel id aria-label inputmode autocomplete spellcheck maxlength
     data-steps data-at data-chapter data-file data-full data-lines data-light data-point data-stdin data-mod data-change
     data-code data-code-file data-right data-fb data-empty data-bug data-yes data-no data-op data-var data-kind data-eval
-    data-algo data-list data-size data-lo data-hi data-mid data-target data-speed""".split())
+    data-algo data-list data-size data-lo data-hi data-mid data-target data-speed data-lab""".split())
 
 
 class Attributes(HTMLParser):

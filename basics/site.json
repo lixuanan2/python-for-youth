@@ -17,6 +17,7 @@
   "ide": {
     "name": "JupyterLite",
     "base": "https://lixuanan2.github.io/python-for-youth/ide/repl/index.html",
+    "lab": "https://lixuanan2.github.io/python-for-youth/ide/lab/index.html",
     "codeParam": "code",
     "blank": "# 在这里写代码\n",
     "fixed": {
@@ -75,7 +76,11 @@
   "thanks": {
     "message": "喜欢这节课？欢迎来 GitHub 和我交流。",
     "links": [
-      {"icon": "github", "label": "python-for-youth", "url": "https://github.com/lixuanan2/python-for-youth"}
+      {
+        "icon": "github",
+        "label": "python-for-youth",
+        "url": "https://github.com/lixuanan2/python-for-youth"
+      }
     ]
   }
 }

@@ -4,3 +4,4 @@ static/
 pypi/
 _output/
 .jupyterlite.doit.db
+files/

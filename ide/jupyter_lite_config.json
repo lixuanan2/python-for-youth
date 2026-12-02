@@ -1,8 +1,14 @@
 {
   "LiteBuildConfig": {
-    "apps": ["repl"],
+    "apps": [
+      "repl",
+      "lab"
+    ],
     "no_sourcemaps": true,
     "no_unused_shared_packages": true,
-    "output_dir": "_output"
+    "output_dir": "_output",
+    "contents": [
+      "files"
+    ]
   }
 }

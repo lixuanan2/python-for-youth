@@ -304,13 +304,15 @@ const INTERACT = `(async () => {
     dispatchEvent(new Event('afterprint'));
     return [{page: page + 1, filter, waits, printed, cases, raw, slots: slots.length, longest, few: slots.length <= 2}];
   });
-  const before = links[0].href;
+  // Lab links open files, not settings; the settings must reach the other IDE links.
+  const coded = links.find(a => !a.dataset.lab);
+  const before = coded?.href;
   const select = document.querySelector('#ide-fields select');
-  let changed = !select;
-  if (select) {
+  let changed = !select || !coded;
+  if (select && coded) {
     const first = select.value;
     select.value = select.options[1].value; select.onchange();
-    changed = links[0].href !== before;
+    changed = coded.href !== before;
     select.value = first; select.onchange();
   }
   const shell = {};
@@ -320,7 +322,9 @@ const INTERACT = `(async () => {
   show(codePage);
   shell.thumbJump = document.getElementById('counter').textContent.startsWith((codePage + 1) + ' /');
   shell.thumbOn = document.querySelectorAll('.thumb.on').length === 1;
-  shell.ideHasPageCode = Boolean(new URL(document.getElementById('ide-quick').href).searchParams.get(IDE.config.codeParam).trim());
+  // A page whose IDE button opens the lab hands the quick button its files instead of code.
+  const quickUrl = new URL(document.getElementById('ide-quick').href);
+  shell.ideHasPageCode = Boolean((quickUrl.searchParams.get(IDE.config.codeParam) || quickUrl.searchParams.getAll('path').join('')).trim());
   const slider = document.getElementById('slider');
   slider.value = 3; slider.dispatchEvent(new Event('input'));
   shell.slider = document.getElementById('counter').textContent.startsWith('3 /');
@@ -465,7 +469,9 @@ const INTERACT = `(async () => {
   return {
     shell,
     font: [400, 700, 800].every(w => document.fonts.check(w + ' 40px "JetBrains Mono"')),
-    badLinks: links.filter(a => !a.href.startsWith('https://') || a.target !== '_blank' || !new URL(a.href).searchParams.get(IDE.config.codeParam)).length,
+    badLinks: links.filter(a => !a.href.startsWith('https://') || a.target !== '_blank' || (a.dataset.lab
+      ? a.href !== IDE.lab(a.dataset.lab) || new URL(a.href).searchParams.getAll('path').join(' ') !== a.dataset.lab.trim().split(/\\s+/).join(' ')
+      : !new URL(a.href).searchParams.get(IDE.config.codeParam))).length,
     links: links.length, quizzes, picks, gates, live, changed
   };
 })()`;

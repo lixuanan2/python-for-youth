@@ -645,6 +645,27 @@ def file_encoding(path):
     return site().get('starter_encoding', 'utf-8') if starter else 'utf-8'
 
 
+def lab_files(lesson):
+    """The files the lab interface of the IDE opens for this lesson, from lessons/<id>/lab.json: {"main.ipynb":
+    "starter/main.py", "word_tools.py": "starter/word_tools.py"}. Each is a starter as students get it; a .ipynb holds it
+    as its one code cell. ide/prepare.py copies dist/<id>/lab/ into the IDE, so these are the only copies."""
+    plan = ROOT / 'lessons' / lesson['id'] / 'lab.json'
+    found = {}
+    for name, source in (json.loads(plan.read_text(encoding='utf-8')) if plan.is_file() else {}).items():
+        text = starter_text(lesson, source)
+        if name.endswith('.ipynb'):
+            # Written the way the lab saves it: with a cell id and the language_info the Pyodide kernel reports. Anything
+            # the lab has to add on opening marks the notebook unsaved, and then every close or page change asks first.
+            cell = {'cell_type': 'code', 'execution_count': None, 'id': 'program', 'metadata': {}, 'outputs': [], 'source': text}
+            info = {'codemirror_mode': {'name': 'python', 'version': 3}, 'file_extension': '.py', 'mimetype': 'text/x-python', 'name': 'python',
+                    'nbconvert_exporter': 'python', 'pygments_lexer': 'ipython3', 'version': '3.8'}
+            text = json.dumps({'cells': [cell], 'metadata': {'kernelspec': {'display_name': 'Python (Pyodide)', 'language': 'python', 'name': 'python'},
+                                                             'language_info': info}, 'nbformat': 4, 'nbformat_minor': 5},
+                              ensure_ascii=False, indent=1) + '\n'
+        found[name] = text
+    return found
+
+
 def outputs():
     """Everything in dist/ that comes from a template, as {path: text}."""
     files = {DIST / 'index.html': render_index(course())}
@@ -654,6 +675,8 @@ def outputs():
         for file, _ in starters(lesson):
             name = file.relative_to(ROOT / 'lessons' / lesson['id']).as_posix()
             files[DIST / lesson['id'] / name] = starter_text(lesson, name)
+        for name, text in lab_files(lesson).items():
+            files[DIST / lesson['id'] / 'lab' / name] = text
     return files
 
 

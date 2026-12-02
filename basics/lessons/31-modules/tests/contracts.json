@@ -1,0 +1,55 @@
+[
+  {
+    "source": "solutions/word_tools.py",
+    "input": "tests/case-01.in",
+    "expected": "tests/case-02.out"
+  },
+  {
+    "source": "solutions/main.py",
+    "input": "tests/case-03.in",
+    "expected": "tests/case-04.out",
+    "files": {
+      "word_tools.py": "solutions/word_tools.py"
+    }
+  },
+  {
+    "source": "solutions/practice_tools.py",
+    "input": "tests/case-05.in",
+    "expected": "tests/case-06.out"
+  },
+  {
+    "source": "solutions/practice_main.py",
+    "input": "tests/case-07.in",
+    "expected": "tests/case-08.out",
+    "files": {
+      "word_tools.py": "solutions/practice_tools.py"
+    }
+  },
+  {
+    "source": "solutions/notebook.py",
+    "input": "tests/case-09.in",
+    "expected": "tests/case-10.out"
+  },
+  {
+    "source": "solutions/challenge.py",
+    "input": "tests/case-11.in",
+    "expected": "tests/case-12.out",
+    "files": {
+      "notebook.py": "solutions/notebook.py"
+    },
+    "then": [
+      {
+        "input": "tests/case-13.in",
+        "expected": "tests/case-14.out"
+      },
+      {
+        "input": "tests/case-15.in",
+        "expected": "tests/case-16.out"
+      },
+      {
+        "input": "tests/case-17.in",
+        "expected": "tests/case-18.out"
+      }
+    ]
+  }
+]
