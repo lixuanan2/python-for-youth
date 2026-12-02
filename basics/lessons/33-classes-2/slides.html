@@ -1,0 +1,307 @@
+<!-- cover -->
+<section class="slide lay-cover" aria-label="类（下）" data-chapter="开始">
+  <p class="kicker r"># LESSON 33</p>
+  <div class="cover-row"><b class="r">守规矩</b><div class="wire r d1"><i></i><span>__str__</span></div><b class="r d2">会介绍</b></div>
+  <p class="headline r d3">类（下）：看好数据，会介绍自己</p>
+  <p class="say r d3">学完你能让宠物的数据只按规矩改，print 一只宠物时说一句人能看懂的话，还能把一排宠物放进列表。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- the problem -->
+<section class="slide clay lay-notes" aria-label="food 怎么成了 -100">
+  <h2 class="t r">food 怎么成了 -100？</h2>
+  <div class="notes">
+    <div class="slip r d1 long"><small>谁都能改</small><pre>a.food = -100</pre></div>
+    <div class="slip r d2 long"><small>print(a.food)</small><pre>-100</pre></div>
+    <div class="slip tilt r d3 long"><small>print(a)</small><pre>一串看不懂的字</pre></div>
+  </div>
+  <p class="say r d3">第 32 课的宠物，谁都能直接改 food，改成 -100 也行。print 一只宠物，出来的是一串看不懂的字。</p>
+  <p class="say tip r d3">生活里：自动售货机只能投币、按按钮，不能伸手进去拿。先想一想：能不能让宠物只按规矩改，还会说清自己怎么样？</p>
+  <div class="foot"></div>
+</section>
+
+<!-- set_food -->
+<section class="slide lay-columns" aria-label="先检查再改" data-steps="3" data-at="3" data-chapter="看好数据">
+  <h2 class="t">先检查再改：set_food</h2>
+  <div class="vs">
+    <div><h3>图纸里加两个方法（__init__ 和第 32 课一样）</h3><pre style="font-size:30px">    def set_food(self, n):
+        if n &gt;= 0 and n &lt;= 10:
+            self.food = n
+    def get_food(self):
+        return self.food
+
+a = Pet("咪咪")
+a.set_food(5)
+a.set_food(-3)
+a.set_food(12)
+print(a.get_food())</pre></div>
+    <div><h3>每次以后 food 是几</h3><p class="res step" style="font-size:44px">set_food(5)：5</p><p class="res step s2" style="font-size:44px">-3、12：还是 5</p><p class="res step s3" style="font-size:52px">输出 5</p>
+      <div class="turns">
+        <p class="say only1">set_food 先检查：0 到 10 才改。5 改了。</p>
+        <p class="say only2">-3、12 不合理，整个不改，还是 5。</p>
+        <p class="say step s3">get_food 把 food 交出来。外面读 food 也用方法。</p>
+      </div>
+      <div class="go"><a class="ide step s3" data-code-file="solutions/01_set_food.py">▶ 在 IDE 打开</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- python does not stop you -->
+<section class="slide lay-columns" aria-label="Python 不拦你" data-steps="2" data-at="2">
+  <h2 class="t">Python 不拦你：大家约定</h2>
+  <div class="vs">
+    <div><h3>直接改</h3><pre style="font-size:40px">a = Pet("咪咪")
+a.food = 12
+print(a.get_food())</pre><p class="res step s2" style="font-size:60px">12</p></div>
+    <div><h3>外面只用方法</h3><pre style="font-size:40px">a = Pet("咪咪")
+a.set_food(12)
+print(a.get_food())</pre><p class="res step s2" style="font-size:60px">0</p></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">同一张图纸。左边直接改 a.food，右边用 set_food。</p>
+    <p class="say step s2">Python 不拦你，左边跳过了检查。所以大家约定：图纸外面不直接碰 food，读用 get_，改用 set_。规矩只写在方法里一处。</p>
+  </div>
+  <a class="ide step s2" data-code="class Pet:
+    def __init__(self, name):
+        self.name = name
+        self.food = 0
+    def set_food(self, n):
+        if n &gt;= 0 and n &lt;= 10:
+            self.food = n
+    def get_food(self):
+        return self.food
+a = Pet(&quot;咪咪&quot;)
+a.food = 12
+print(a.get_food())
+">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- predict: eat via set_food -->
+<section class="slide dark lay-predict" aria-label="猜一猜：吃多了会怎样" data-steps="2" data-at="2">
+  <h2 class="t">猜一猜：eat 也用 set_food，吃多了会怎样？</h2>
+  <div class="editor"><div class="tab">图纸里加 eat；下面是用法</div>
+<pre class="code">    def eat(self, n):
+        self.set_food(self.food + n)
+a = Pet("咪咪")
+a.set_food(8)
+a.eat(5)
+a.eat(2)
+print(a.get_food())</pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short"><small>屏幕上</small><pre>10</pre></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">方法里叫这一只的另一个方法，也写 self 加点：self.set_food(…)。</p>
+    <p class="say step s2">吃 5 要变成 13，超过 10，整个不改，还是 8；再吃 2 是 10。超过 10 是不改，不是改成 10。</p>
+  </div>
+  <a class="ide step s2">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- __str__ -->
+<section class="slide lay-columns" aria-label="会介绍自己" data-steps="3" data-at="3" data-chapter="介绍自己">
+  <h2 class="t">会介绍自己：__str__</h2>
+  <div class="vs">
+    <div><h3>图纸里再加 __str__</h3><pre style="font-size:30px">    def __str__(self):
+        if self.food == 0:
+            return f"{self.name}（饿了）"
+        if self.food == 10:
+            return f"{self.name}（饱了）"
+        return f"{self.name}（吃过了）"
+
+a = Pet("咪咪")
+print(a)
+a.eat(3)
+print(a)
+a.eat(7)
+print(a)</pre></div>
+    <div><h3>输出</h3><pre class="step s2" style="font-size:40px">咪咪（饿了）
+咪咪（吃过了）
+咪咪（饱了）</pre>
+      <div class="turns">
+        <p class="say only1">__str__ 前后各两条下划线，交回一句话。用的是第 28 课的 f-string。</p>
+        <p class="say only2">print(a) 不再是一串看不懂的字，输出的是 __str__ 交回的那句。</p>
+        <p class="say step s3">str(a) 拿到的也是这句话。</p>
+      </div>
+      <div class="go"><a class="ide step s3" data-code-file="solutions/02_str.py">▶ 在 IDE 打开</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- worked example: pet shop -->
+<section class="slide lay-columns" aria-label="例题：宠物店" data-steps="3" data-at="3" data-chapter="一排宠物">
+  <h2 class="t">例题：宠物店</h2>
+  <div class="vs">
+    <div><h3>图纸接上一页</h3><pre style="font-size:30px">pets = [Pet("咪咪"), Pet("球球"), Pet("豆豆")]
+k = int(input())
+for i in range(k):
+    op = input().split()
+    for p in pets:
+        if p.name == op[0]:
+            p.eat(int(op[1]))
+for p in pets:
+    print(p)</pre></div>
+    <div><h3>输入</h3><pre style="font-size:36px">4
+球球 2
+咪咪 4
+球球 20
+咪咪 6</pre><pre class="step s3" style="font-size:36px">咪咪（饱了）
+球球（吃过了）
+豆豆（饿了）</pre>
+      <div class="turns">
+        <p class="say only1">三只宠物放进一个列表，和放数一样。</p>
+        <p class="say only2">每次喂食，用 for 找到名字对的那一只，让它 eat。球球吃 20 超过 10，不改。</p>
+        <p class="say step s3">最后一只一只 print，每只说自己的那句话。</p>
+      </div>
+      <div class="go"><a class="ide step s3" data-code-file="solutions/03_shop.py">▶ 在 IDE 打开</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: one in the row -->
+<section class="slide lay-ask" aria-label="小测：一排里改一只">
+  <h2 class="t r">小测：一排宠物里改一只，输出什么？</h2>
+  <div class="editor r d1"><div class="tab">main（图纸是第 3 页的）</div>
+<pre class="code">pets = [Pet("咪咪"), Pet("球球")]
+p = pets[0]
+p.set_food(4)
+pets[1].set_food(p.get_food() * 3)
+for q in pets:
+    print(q.get_food())</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！p 就是 pets[0]；4 × 3 = 12 超过 10，球球不改。"><i>1</i>4 和 0</button>
+    <button type="button" data-fb="set_food 会检查，12 不改。"><i>2</i>4 和 12</button>
+    <button type="button" data-fb="超过 10 是不改，不是改成 10。"><i>3</i>4 和 10</button>
+    <button type="button" data-fb="p = pets[0] 是同一只，p 改了，pets[0] 也是 4。"><i>4</i>0 和 0</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- your turn -->
+<section class="slide lay-try" aria-label="用星星介绍自己">
+  <div class="band r"><b>动手<br>改一改</b><span>__str__ 交回一句话。</span></div>
+  <div class="turn">
+    <h2 class="r d1">用星星介绍自己</h2>
+    <p class="say r d1">把 __str__ 改成交回名字、一个空格，再加 food 个星。第 18 课学过，"*" * 3 是三个星。</p>
+    <div class="sheet two r d2"><div><small>程序里</small><pre style="font-size:40px">a.eat(3)
+print(a)</pre></div><div><small>输出</small><pre style="font-size:40px">咪咪 ***</pre></div></div>
+  </div>
+  <a class="ide r d3" data-code-file="starter/04_stars.py">▶ 在 IDE 开始改</a>
+</section>
+
+<!-- review quiz -->
+<section class="slide lay-ask" aria-label="回顾：模块里的图纸">
+  <h2 class="t r">回顾第 31 课：输出什么？</h2>
+  <div class="editor r d1"><div class="tab">main（pets.py 里是带 eat 的 Pet）</div>
+<pre class="code">import pets
+a = pets.Pet("咪咪")
+b = pets.Pet("球球")
+a.eat(2)
+print(a.food, b.food)</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！模块名加点就能造：两只是一张图纸造的，各吃各的。"><i>1</i>2 0</button>
+    <button type="button" data-fb="一张图纸造的两只，各是各的。"><i>2</i>2 2</button>
+    <button type="button" data-fb="模块里的图纸，写 pets.Pet 就能造。"><i>3</i>报错</button>
+    <button type="button" data-fb="a 吃了 2。"><i>4</i>0 0</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- common mistakes -->
+<section class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
+  <h2 class="t r">这节课常见的三种错误</h2>
+  <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
+  <div class="ledger" style="--key:560px;--mid:620px">
+    <div class="r d1"><code style="font-size:36px">__str__ 里 print(…)</code><b style="font-size:36px">return f"…"</b><span>print(a) 要交回的一句话：会先显示一句，接着报错</span></div>
+    <div class="r d2"><code style="font-size:36px">a.get_food</code><b style="font-size:36px">a.get_food()</b><span>不加括号拿到的是方法本身，输出一串看不懂的字</span></div>
+    <div class="r d3"><code style="font-size:36px">a.food = 12</code><b style="font-size:36px">a.set_food(12)</b><span>直接改不报错，可检查被跳过了</span></div>
+  </div>
+  <p class="say r d3">第一种会报错，后两种不报错，结果悄悄不对。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- bug hunt -->
+<section class="slide dark lay-ask" aria-label="找错：-3 也放进去了">
+  <h2 class="t r">找错：-3 怎么也放进去了？</h2>
+  <div class="editor r d1" style="--fs:30px"><div class="tab">pet.py（只阅读）</div>
+<pre class="code pick" data-bug="6" data-yes="找到了！检查的是原来的 self.food，5 当然合理。要检查新来的 n：if n &gt;= 0 and n &lt;= 10:" data-no="这一行没问题。想一想：set_food 检查的是哪个数？"><span class="ln"><span class="k">class</span> Pet:</span><span class="ln">    <span class="k">def</span> <span class="f">__init__</span>(self, name):</span><span class="ln">        self.name = name</span><span class="ln">        self.food = <span class="m">0</span></span><span class="ln">    <span class="k">def</span> <span class="f">set_food</span>(self, n):</span><span class="ln">        <span class="k">if</span> self.food &gt;= <span class="m">0</span> <span class="k">and</span> self.food &lt;= <span class="m">10</span>:</span><span class="ln">            self.food = n</span><span class="ln">    <span class="k">def</span> <span class="f">get_food</span>(self):</span><span class="ln">        <span class="k">return</span> self.food</span><span class="ln">a = <span class="f">Pet</span>(<span class="s">"咪咪"</span>)</span><span class="ln">a.<span class="f">set_food</span>(<span class="m">5</span>)</span><span class="ln">a.<span class="f">set_food</span>(-<span class="m">3</span>)</span><span class="ln"><span class="f">print</span>(a.<span class="f">get_food</span>())</span></pre></div>
+  <p class="say r d2">-3 不合理，应该还是 5，程序却输出 -3。点出该改的那一行。</p>
+  <p class="fb" data-empty="点代码里的一行"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- challenge -->
+<section class="slide clay lay-notes challenge" aria-label="图书馆的书" data-chapter="挑战">
+  <p class="kicker r"># 自己挑战</p>
+  <h2 class="big r d1">图书馆的书</h2>
+  <p class="say r d2">写图纸 Book：造的时候记书名，在馆。borrow() 借出：<b>已经借出了就交回 False</b>，不然借出、交回 True；give_back() 还回来：<b>本来就在馆就交回 False</b>。__str__ 交回“《西游记》借出”或“《西游记》在馆”。<br>输入几本书（一行一本），再输入几条“借 书名”“还 书名”。借不了、还不了由外面说，最后一本一本 print。</p>
+  <div class="slip tilt2 r d3 longest" style="width:440px"><small>输入</small><pre style="white-space:pre">3
+西游记
+水浒传
+红楼梦
+3
+借 西游记
+借 西游记
+还 红楼梦</pre><small>输出</small><pre style="white-space:pre">西游记 已经借出了
+红楼梦 本来就在馆
+《西游记》借出
+《水浒传》在馆
+《红楼梦》在馆</pre></div>
+  <div class="go r d3"><a class="ide" data-code-file="starter/05_books.py">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="foot"></div>
+</section>
+
+<!-- hints -->
+<section class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+  <h2 class="t">卡住了？一次看一条提示</h2>
+  <div class="hints">
+    <p class="step"><i>提示 1</i><span>__init__ 里记 self.title，再放 self.out = False（第 32 课说得清吗 Q3）。</span></p>
+    <p class="step s2"><i>提示 2</i><span>borrow 先看 self.out：借出了就 return False；没借出就改成 True，return True。give_back 反过来。</span></p>
+    <p class="step s3"><i>提示 3</i><span>外面先读书名造好放进列表；每条命令 op = input().split()，用 for 找 b.title == op[1] 的那本。if not b.borrow(): 再说“已经借出了”。</span></p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- @answer 02 lines 5-14 | 借、还先看 out，交回结果；外面再说话。 -->
+
+<!-- review -->
+<section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+  <h2 class="big">说得清吗？</h2>
+  <div class="hints qa">
+    <p><i>Q1</i><span>Python 也能直接写 a.food = 12，为什么还要 set_food？<em class="step s2">　检查只写在 set_food 里；都走它，不合理的数就进不来。</em></span></p>
+    <p><i>Q2</i><span>__str__ 交回一句话，和写一个 show() 在里面 print，有什么不同？<em class="step s3">　交回的话 print(a) 就能用，还能放进 f-string；show() 只能在里面输出。</em></span></p>
+    <p><i>Q3</i><span>存钱罐不让存负数，还要 print 出“存钱罐：5 元”，怎么改？<em class="step s4">　put 里先判断 n > 0；加 get_money；__str__ 交回 f"存钱罐：{self.money} 元"。</em></span></p>
+  </div>
+  <p class="say only1">先自己说一说，再翻下一步看答案。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- cheat sheet -->
+<section class="slide lay-columns" aria-label="速查卡">
+  <h2 class="t r">速查卡</h2>
+  <div class="sheet3" style="--key:880px">
+    <div class="r d1"><code>def set_food(self, n):</code><span>先检查再改</span></div>
+    <div class="r d1"><code>def get_food(self):</code><span>return self.food，交出来</span></div>
+    <div class="r d2"><code class="plain">外面只用方法</code><span>读用 get_，改用 set_</span></div>
+    <div class="r d2"><code>def __str__(self):</code><span>交回一句话：print(a)、str(a) 都用它</span></div>
+    <div class="r d3"><code class="plain">方法交回结果</code><span>外面再说话</span></div>
+    <div class="r d3"><code>for p in pets:</code><span>一排宠物，一只一只来</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- later -->
+<section class="slide lay-columns" aria-label="后面再学">
+  <h2 class="t r">这些后面再学</h2>
+  <div class="later">
+    <div class="r d1"><code>self._food</code><span>名字前加下划线：告诉别人“别从外面碰”</span></div>
+    <div class="r d2"><code>@property</code><span>看着像直接改，其实走方法</span></div>
+    <div class="r d3"><code>井字棋</code><span>用类重做：一盘棋是一张图纸 Board，测试会考 get_、set_ 和 __str__</span></div>
+  </div>
+  <p class="say r d3">今天学会了看好数据、介绍自己。外面只用方法，方法交回结果。</p>
+  <div class="foot"></div>
+</section>

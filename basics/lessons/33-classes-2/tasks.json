@@ -1,0 +1,71 @@
+[
+  {
+    "id": "B",
+    "role": "语法小演示",
+    "page": 3,
+    "starter": "starter/01_set_food.py",
+    "solution": "solutions/01_set_food.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "5\n",
+    "description": "set_food 先检查再改，get_food 交出来。"
+  },
+  {
+    "id": "C",
+    "role": "语法小演示",
+    "page": 6,
+    "starter": "starter/02_str.py",
+    "solution": "solutions/02_str.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "咪咪（饿了）\n咪咪（吃过了）\n咪咪（饱了）\n",
+    "description": "__str__ 让 print(a) 说一句话。"
+  },
+  {
+    "id": "D",
+    "role": "基础例题",
+    "page": 7,
+    "starter": "starter/03_shop.py",
+    "solution": "solutions/03_shop.py",
+    "scope": "第一行喂几次，下面每行“名字 份数”",
+    "sample_input": "4\n球球 2\n咪咪 4\n球球 20\n咪咪 6\n",
+    "sample_output": "咪咪（饱了）\n球球（吃过了）\n豆豆（饿了）\n",
+    "description": "宠物店：一排宠物放进列表。"
+  },
+  {
+    "id": "01",
+    "role": "学生小改写",
+    "page": 9,
+    "starter": "starter/04_stars.py",
+    "solution": "solutions/04_stars.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "咪咪 ***\n",
+    "description": "__str__ 交回名字加 food 个星。",
+    "brief": {
+      "title": "用星星介绍自己",
+      "goal": [
+        "把 __str__ 改成交回名字、一个空格，再加 food 个星。第 18 课学过，\"*\" * 3 是三个星。"
+      ],
+      "hint": "__str__ 交回一句话。"
+    }
+  },
+  {
+    "id": "02",
+    "role": "独立迁移",
+    "page": 13,
+    "starter": "starter/05_books.py",
+    "solution": "solutions/05_books.py",
+    "scope": "几本书（一行一本），再几条“借 书名”“还 书名”",
+    "sample_input": "3\n西游记\n水浒传\n红楼梦\n3\n借 西游记\n借 西游记\n还 红楼梦\n",
+    "sample_output": "西游记 已经借出了\n红楼梦 本来就在馆\n《西游记》借出\n《水浒传》在馆\n《红楼梦》在馆\n",
+    "description": "图书馆的书：借、还交回结果，外面说话。",
+    "brief": {
+      "title": "图书馆的书",
+      "goal": [
+        "写图纸 Book：造的时候记书名，在馆。borrow() 借出：已经借出了就交回 False，不然借出、交回 True；give_back() 还回来：本来就在馆就交回 False。__str__ 交回“《西游记》借出”或“《西游记》在馆”。",
+        "输入几本书（一行一本），再输入几条“借 书名”“还 书名”。借不了、还不了由外面说，最后一本一本 print。"
+      ]
+    }
+  }
+]
