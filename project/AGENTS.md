@@ -90,7 +90,7 @@ CI 在 Ubuntu 和 Windows（Python 3.12、3.14）上跑 `check.py` 和 `verify.p
 
 ## 以后的升级
 
-- 基础课 30 节没有讲 class（存数据用的是列表、字典和元组）。等有了讲 class 的课，同一个项目再用 class 重做一遍，当作升级的一轮，就像大学项目的第二部分。
+- 基础课主线第 1–31 课没有讲 class（存数据用的是列表和字典，元组在附加课程 2）。等第 32、33 课讲了 class，同一个项目再用 class 重做一遍，当作升级的一轮，就像大学项目的第二部分。
 - 升级那一轮加功能测试：getter、setter 和 toString。在 Python 里 toString 就是 `__str__`，用 `str(对象)` 或 `print(对象)` 检查；getter、setter 写成普通方法还是 `@property`，由开发文档定。
 
 ## 规划资料
