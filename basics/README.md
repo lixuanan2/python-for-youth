@@ -33,7 +33,7 @@
 
 底部时间轴一格一页，颜色表示这页的任务，可以拖动，旁边是章节跳转。
 
-上课时把整个 `dist/` 复制到教室电脑，里面有课件和起始程序，没有答案。IDE 按钮要联网，第一次打开要等十几秒，其余功能离线可用。
+上课时把整个 `dist/` 复制到教室电脑，里面有课件和起始程序；起始程序里没有答案，挑战的参考答案在课件里提示后面那一页，做完再翻。IDE 按钮要联网，第一次打开要等十几秒，其余功能离线可用。
 
 IDE 里的 Python 是在浏览器里跑的。Edge 开着“增强的安全性”时会关掉它要用的功能，表现是点了运行右边一直空白。教室电脑用 Edge 的话，先在 Edge 设置里搜“增强的安全性”，在“例外”里添加 `lixuanan2.github.io`；或者改用 Chrome。C++ 的 IDE 在服务器上编译，不受这个影响。
 
@@ -50,6 +50,7 @@ IDE 里的 Python 是在浏览器里跑的。Edge 开着“增强的安全性”
 import os
 for name in os.listdir():
     if name.endswith(".txt"):
+        print("删掉", name)
         os.remove(name)
 ```
 
@@ -105,7 +106,7 @@ python3 tools/check.py
 node tools/check_browser.mjs --changed
 ```
 
-浏览器检查不带参数会查全部课，要 15 到 20 分钟；`--changed` 只查上次在这台电脑上通过后改过的课，写课的编号（如 `06-for-loop`）只查那几节，`--status` 列出每节课要不要查。推送后 GitHub 上的 CI 每次都查全部。
+浏览器检查不带参数会查全部课，要 15 到 20 分钟；`--changed` 只查上次在这台电脑上通过后改过的课，写课的编号（如 `06-for-loop`）只查那几节，`--status` 列出每节课要不要查。推送后 GitHub 上的 CI 按改动挑课查：改了哪些课就查哪些课；改了共用模板，和每周一次，全部课都查。
 
 `--pdf` 用 Chrome 把页面变了的课重新打印成 PDF，改了课件正文或模板都要带上。[pdf.json](pdf.json) 记着每份 PDF 照哪一版页面打印，PDF 跟不上页面时 `check.py` 会报错。没装 Chrome 时怎么办，见 [CONTRIBUTING.md](../CONTRIBUTING.md)。
 

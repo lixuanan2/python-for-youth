@@ -13,7 +13,7 @@
 - 做项目课不改 `basics/` 里的任何文件。
 - 项目课的版式和样式自己管（`project/template/`），不用基础课的 `layouts.css`。
 - 放映的外壳仍然只读 `basics/`：`page.html`、`theme.css`、`deck.js`、字体和 `site.json` 的 `ide`。这样画笔、白板、缩略图这些放映功能跟着基础课一起更新，不用另外维护一份；basics 的模板改了，CI 也会把项目课一起查一遍。
-- 项目课的工具（`project/tools/`）和模板以 Python 课为准，改好后同步给 C++ 课。工具按 `site.json` 的 `language` 分 Python 和 C++，C++ 的那一支现在没有项目在用。
+- 项目课的工具（`project/tools/`）和模板以 Python 课为准，改好后同步给 C++ 课。工具按 `site.json` 的 `language` 分 Python 和 C++，C++ 的那一支，C++ 课的井字棋在用；改了要在两门课各跑一次项目检查。
 
 ## 目录
 
