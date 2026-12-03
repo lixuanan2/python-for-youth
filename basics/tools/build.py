@@ -526,9 +526,35 @@ def pen_parts():
     return dict(pen=read('template/tool/pen.html').rstrip('\n'), pen_help=read('template/tool/pen-help.html').rstrip('\n'))
 
 
+# A button to another website: <a class="site" data-site="wandbox"></a>, its address only in site.json "sites"
+# ({"wandbox": {"name": "Wandbox", "url": "https://wandbox.org/"}}). The build gives it the address and the look and
+# place of an IDE button (class ide); deck.js and the checks leave a button with data-site alone. Empty text becomes
+# “▶ 打开 Wandbox”. class must start with site; more classes (step s2, r d3) may follow.
+SITE_LINK = re.compile(r'<a class="site((?: [\w-]+)*)" data-site="([^"]*)"([^>]*)>(.*?)</a>', re.S)
+
+
+def fill_sites(slides, where, sites=None):
+    sites = site().get('sites', {}) if sites is None else sites
+    found = 0
+
+    def link(match):
+        nonlocal found
+        classes, key, rest, text = match.groups()
+        assert key in sites, f'{where}: data-site="{key}" is not in site.json "sites" ({", ".join(sites) or "none there"})'
+        assert 'href=' not in rest, f'{where}: a data-site button gets its address from site.json; write no href'
+        found += 1
+        info = sites[key]
+        text = text.strip() or f'▶ 打开 {html.escape(info["name"])}'
+        return (f'<a class="ide site{classes}" data-site="{key}"{rest} href="{html.escape(info["url"], quote=True)}" '
+                f'target="_blank" rel="noopener noreferrer">{text}</a>')
+    slides = SITE_LINK.sub(link, slides)
+    assert slides.count('data-site=') == found, f'{where}: a data-site button must be written <a class="site …" data-site="…">'
+    return slides
+
+
 def render_slides(lesson):
     """The deck's pages as built: with the answer pages and the thank-you, numbered from 1."""
-    slides = read(f'lessons/{lesson["id"]}/slides.html').rstrip()
+    slides = fill_sites(read(f'lessons/{lesson["id"]}/slides.html').rstrip(), lesson['id'])
     if uses_layouts(slides):
         slides = fit_code(build_code(slides, lesson), lesson)
     return number_slides(answer_pages(slides, lesson) + '\n' + thanks_slide(lesson))

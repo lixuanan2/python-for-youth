@@ -71,53 +71,77 @@ def local_compiler():
     return 'clang' if 'clang' in version else 'gcc'
 
 
-def compile_cpp(source):
-    """Compile C++11 once per program; a failed compile comes back as the result."""
-    if source in BUILT:
-        return BUILT[source]
+def compile_cpp(source, sources=None):
+    """Compile C++11 once per program; a failed compile comes back as the result. sources ({"budget.h": text,
+    "budget.cpp": text}) go into one folder with the program as main.cpp, and every .cpp there is compiled and linked
+    together, so a missing budget.cpp is a link error as it is for a student."""
+    key = (source, tuple(sorted((sources or {}).items())))
+    if key in BUILT:
+        return BUILT[key]
     compiler = find_compiler()
-    exe = Path(WORK.name) / (hashlib.sha256(source.encode()).hexdigest()[:16] + ('.exe' if os.name == 'nt' else ''))
+    digest = hashlib.sha256(repr(key).encode()).hexdigest()[:16]
+    exe = Path(WORK.name) / (digest + ('.exe' if os.name == 'nt' else ''))
     # Newer clang refuses a chained comparison such as 60 <= x < 90; g++ and cpp.sh only warn, as lesson 5 shows.
-    BUILT[source] = exe, subprocess.run([compiler, '-std=c++11', '-Wall', '-Wextra', '-pedantic', '-Wno-error=parentheses', '-x', 'c++', '-', '-o', str(exe)],
-                                        input=source.encode(), capture_output=True, timeout=60)
-    return BUILT[source]
+    flags = ['-std=c++11', '-Wall', '-Wextra', '-pedantic', '-Wno-error=parentheses']
+    if not sources:
+        BUILT[key] = exe, subprocess.run([compiler, *flags, '-x', 'c++', '-', '-o', str(exe)], input=source.encode(), capture_output=True, timeout=60)
+        return BUILT[key]
+    assert 'main.cpp' not in sources, 'sources: the program itself is main.cpp; name the other files'
+    build = Path(WORK.name) / ('src-' + digest)
+    build.mkdir(exist_ok=True)
+    for name, text in {'main.cpp': source, **sources}.items():
+        (build / name).write_text(text, encoding='utf-8', newline='\n')
+    units = ['main.cpp'] + sorted(name for name in sources if name.endswith('.cpp'))
+    BUILT[key] = exe, subprocess.run([compiler, *flags, *units, '-o', str(exe)], capture_output=True, timeout=60, cwd=build)
+    return BUILT[key]
 
 
-def run(source, stdin, folder=None):
+def run(source, stdin, folder=None, sources=None):
     """Run a program in a folder of its own, gone afterwards, so a file it writes stays out of the lessons and the next
-    program starts with none. Give a folder to run several programs in the same one."""
+    program starts with none. Give a folder to run several programs in the same one. sources are the program's other
+    files ({"budget.py": text}): Python finds them next to it, C++ compiles them with it (see compile_cpp)."""
     if folder is None:
         with tempfile.TemporaryDirectory(prefix='lesson-run-') as own:
-            return run(source, stdin, own)
+            return run(source, stdin, own, sources)
     if LANGUAGE == 'python':
+        for name, text in (sources or {}).items():
+            (Path(folder) / name).write_text(text, encoding='utf-8', newline='\n')
         # -E -s and not -I: the folder is the program's own, and a lesson's program may import a module put next to it.
         command = [sys.executable, '-E', '-s', '-X', 'utf8', '-c', source]
     else:
-        exe, built = compile_cpp(source)
+        exe, built = compile_cpp(source, sources)
         if built.returncode:
             return built
         command = [str(exe)]
     return subprocess.run(command, input=stdin.encode(), capture_output=True, timeout=5, cwd=folder)
 
 
-def put_files(folder, files, lesson, where):
-    """"files": {"words.txt": "tests/words.txt"}: what is already in the folder when the program starts, copied from the lesson."""
+def lesson_texts(files, lesson, where):
+    """{"words.txt": "tests/words.txt"} -> {"words.txt": its text}: files of the lesson, each going into the folder itself."""
+    texts = {}
     for name, source in files.items():
         assert re.fullmatch(r'[^/\\\\:]+', name) and name not in ('.', '..'), f'{where}: a file goes into the folder itself, not {name}'
         path = lesson / source
         assert path.is_file() and path.resolve().is_relative_to(lesson.resolve()) and '..' not in Path(source).parts, \
             f'{where}: no such file in the lesson: {source}'
-        (Path(folder) / name).write_text(path.read_text(encoding='utf-8'), encoding='utf-8', newline='\n')
+        texts[name] = path.read_text(encoding='utf-8')
+    return texts
 
 
-def compiles(source):
+def put_files(folder, files, lesson, where):
+    """"files": {"words.txt": "tests/words.txt"}: what is already in the folder when the program starts, copied from the lesson."""
+    for name, text in lesson_texts(files, lesson, where).items():
+        (Path(folder) / name).write_text(text, encoding='utf-8', newline='\n')
+
+
+def compiles(source, sources=None):
     if LANGUAGE == 'python':
         try:
             compile(source, 'page', 'exec')
             return True
         except SyntaxError:
             return False
-    return compile_cpp(source)[1].returncode == 0
+    return compile_cpp(source, sources)[1].returncode == 0
 
 
 class Pages(HTMLParser):
@@ -157,7 +181,7 @@ class Pages(HTMLParser):
             assert self.lines is page['lines'] and not page['changes'], 'A code change cannot hold yellow boxes'
             page['slots'] += 1
             self.lines[-1] += attrs.get('value') or ''
-        if tag == 'a' and 'ide' in classes and not page['button']:
+        if tag == 'a' and 'ide' in classes and 'data-site' not in attrs and not page['button']:
             page['button'], page['code'] = True, attrs.get('data-code')
 
     def handle_data(self, data):
@@ -264,7 +288,7 @@ def check_briefs(lesson, folder, tasks, sections):
             given, want = brief.get('input', task['sample_input']), brief.get('output', task['sample_output'])
             with tempfile.TemporaryDirectory(prefix='lesson-run-') as own:
                 put_files(own, task.get('files', {}), folder, where)
-                result = run(solution, given, own)
+                result = run(solution, given, own, lesson_texts(task.get('sources', {}), folder, where))
             assert result.stdout.decode().replace('\r\n', '\n') == want, f'{where}: the brief sample is not what {task["solution"]} prints'
         # No answer: no line of the solution that the starter does not already have.
         starter = (folder / task['starter']).read_text(encoding='utf-8')
@@ -300,6 +324,31 @@ def check_tools():
     assert pages.pages[0]['ide'] is None and pages.pages[1]['ide'] == code, \
         f'build.py changes an IDE program on its way to the page: {pages.pages[1]["ide"]!r} is not {code!r}'
     assert compiles(code), f'check_tools: the sample program does not compile: {code!r}'
+    # A website button gets its address from "sites", is an IDE-looking button, and is not the page's IDE button.
+    demo = {'demo': {'name': 'Demo', 'url': 'https://example.org/?a=1&b=2'}}
+    made = builder.fill_sites('<section id="page-1" class="slide"><a class="site step s2" data-site="demo"></a></section>', 'check_tools', demo)
+    assert ('<a class="ide site step s2" data-site="demo" href="https://example.org/?a=1&amp;b=2" target="_blank" rel="noopener noreferrer">'
+            '▶ 打开 Demo</a>') in made, f'build.py fills a website button wrongly: {made}'
+    assert not Pages(made).pages[0]['button'], 'check.py takes a website button for the page\'s IDE button'
+    for bad in ('<a class="site" data-site="nowhere"></a>', '<a class="r site" data-site="demo"></a>', '<a class="site" data-site="demo" href="x"></a>'):
+        try:
+            builder.fill_sites(bad, 'check_tools', demo)
+        except AssertionError:
+            continue
+        raise AssertionError(f'build.py lets a wrong website button through: {bad}')
+    # "sources": a program's other files go with it. C++ compiles every .cpp together, so leaving one out fails to link.
+    if LANGUAGE == 'cpp':
+        main = '#include <iostream>\n#include "budget.h"\nint main() {\n    std::cout << total(2, 3) << std::endl;\n    return 0;\n}\n'
+        header = '#ifndef BUDGET_H\n#define BUDGET_H\nint total(int a, int b);\n#endif\n'
+        body = '#include "budget.h"\nint total(int a, int b) {\n    return a + b;\n}\n'
+        whole = run(main, '', None, {'budget.h': header, 'budget.cpp': body})
+        assert whole.returncode == 0 and whole.stdout.decode().strip() == '5', f'sources: main with budget.h and budget.cpp does not run: {plain(whole.stderr)}'
+        missing = compile_cpp(main, {'budget.h': header})[1]
+        assert missing.returncode != 0 and 'total' in plain(missing.stderr), 'sources: without budget.cpp the program must fail to link'
+        assert compile_cpp(main)[1].returncode != 0, 'a program that includes budget.h cannot compile alone'
+    else:
+        done = run('import budget\nprint(budget.total(2, 3))\n', '', None, {'budget.py': 'def total(a, b):\n    return a + b\n'})
+        assert done.returncode == 0 and done.stdout.decode().strip() == '5', f'sources: a program does not find budget.py next to it: {plain(done.stderr)}'
 
 
 def check_ide(text, folder):
@@ -357,33 +406,43 @@ class Deck(HTMLParser):
 
 
 def check_programs(folder):
+    cases = json.loads((folder / 'tests/contracts.json').read_text(encoding='utf-8'))
+    # A file that is another program's "sources" (budget.cpp beside main) is compiled with that program, not alone.
+    # A program that has "sources" in its contracts is compiled with them.
+    with_main = {path for case in cases for path in case.get('sources', {}).values()}
+    own_sources = {case['source']: case['sources'] for case in cases if case.get('sources')}
     scripts = sorted(folder.glob(f'starter/*{SUFFIX}')) + sorted(folder.glob(f'solutions/*{SUFFIX}'))
     for script in scripts:
+        if script.relative_to(folder).as_posix() in with_main:
+            continue
         code = script.read_text(encoding='utf-8')
         assert '\t' not in code, f'Tab indentation: {script}'
         if LANGUAGE == 'python':
             ast.parse(code, filename=str(script))
         else:
-            built = compile_cpp(code)[1]
+            sources = lesson_texts(own_sources.get(script.relative_to(folder).as_posix(), {}), folder, f'{folder.name} contracts.json')
+            built = compile_cpp(code, sources)[1]
             assert built.returncode == 0 and not built.stderr, f'{script}: {built.stderr.decode()}'
-    cases = json.loads((folder / 'tests/contracts.json').read_text(encoding='utf-8'))
     covered = set()
     for case in cases:
-        # "files" puts files in place first; "then" runs on in the same folder, the same program unless a step names a source.
-        assert {'source', 'input', 'expected'} <= set(case) <= {'source', 'input', 'expected', 'files', 'then'}, f'Wrong keys in contracts.json: {case}'
+        # "files" puts files in place first; "sources" are the program's other files, compiled or imported with it
+        # (see compile_cpp); "then" runs on in the same folder, the same program unless a step names a source.
+        assert {'source', 'input', 'expected'} <= set(case) <= {'source', 'input', 'expected', 'files', 'sources', 'then'}, f'Wrong keys in contracts.json: {case}'
         later = case.get('then', [])
         assert later or 'then' not in case, f'Contract with an empty "then": {case}'
         for step in later:
             assert {'input', 'expected'} <= set(step) <= {'source', 'input', 'expected'}, f'A step in "then" has input and expected, and may have a source: {step}\n{case}'
         with tempfile.TemporaryDirectory(prefix='lesson-run-') as own:
             put_files(own, case.get('files', {}), folder, f'{folder.name} contracts.json')
+            sources = lesson_texts(case.get('sources', {}), folder, f'{folder.name} contracts.json')
             for number, step in enumerate([case] + later, 1):
                 at = f'run {number} of {case}' if later else f'{case}'
                 result = run((folder / step.get('source', case['source'])).read_text(encoding='utf-8'),
-                             (folder / step['input']).read_text(encoding='utf-8'), own)
+                             (folder / step['input']).read_text(encoding='utf-8'), own, sources)
                 assert result.returncode == 0, (at, result.stderr)
                 assert result.stdout.decode().replace('\r\n', '\n') == (folder / step['expected']).read_text(encoding='utf-8'), f'Output mismatch: {at}'
                 covered.add(step.get('source', case['source']))
+            covered |= {path for path in case.get('sources', {}).values() if path.startswith('solutions/')}
     solutions = {p.relative_to(folder).as_posix() for p in folder.glob(f'solutions/*{SUFFIX}')}
     assert covered == solutions, f'Solutions without tests: {solutions - covered}'
     return len(scripts), len(cases)
@@ -399,19 +458,21 @@ def check_claims(folder):
     claims = json.loads((folder / 'tests/claims.json').read_text(encoding='utf-8'))
     compiler = local_compiler() if LANGUAGE == 'cpp' else None
     for claim in claims:
-        unknown = set(claim) - {'page', 'code', 'stdin', 'stdout', 'error', 'warning', 'ide', 'files', 'then'}
+        unknown = set(claim) - {'page', 'code', 'stdin', 'stdout', 'error', 'warning', 'ide', 'files', 'sources', 'then'}
         assert not unknown, f'Unknown key in claims.json: {", ".join(sorted(unknown))}: {claim}'
         assert not ('then' in claim or 'files' in claim) or 'stdout' in claim or 'error' in claim, \
             f'A claim with "then" or "files" needs stdout or error, or it is never run: {claim}'
+        # "sources": the program's other files ({"budget.h": "tests/budget.h"}), compiled with it (C++) or put next to it.
+        sources = lesson_texts(claim.get('sources', {}), folder, f'{folder.name} claims.json')
         if 'warning' in claim:
             # A warning does not stop the program: it must compile, and the compiler must say it.
             if LANGUAGE == 'cpp':
-                built = compile_cpp(claim['code'])[1]
+                built = compile_cpp(claim['code'], sources)[1]
                 assert built.returncode == 0, f'A warning claim must compile: {claim}\n{plain(built.stderr)}'
                 said = plain(built.stderr)
             else:
                 assert compiles(claim['code']), f'A warning claim must compile: {claim}'
-                said = plain(run(claim['code'], claim.get('stdin', '')).stderr)
+                said = plain(run(claim['code'], claim.get('stdin', ''), None, sources).stderr)
             for line in texts(claim['warning'], compiler):
                 assert line in said, f'Warning not printed: {line}\n{claim}\n{said}'
         if 'stdout' not in claim and 'error' not in claim:
@@ -419,7 +480,7 @@ def check_claims(folder):
                 continue  # it compiled and gave its warning; that is all the page shows
             # A program that never stops, given to the IDE as it is: it only has to compile.
             assert claim.get('ide'), f'Claim without stdout, error or warning: {claim}'
-            assert compiles(claim['code']), f'IDE program does not compile: {claim}'
+            assert compiles(claim['code'], sources), f'IDE program does not compile: {claim}'
             continue
         # "then": more runs in the same folder, one after another, for a program that finds what an earlier run wrote. Each
         # has stdout or error, may have stdin, and runs the same program unless it brings its own code.
@@ -432,7 +493,7 @@ def check_claims(folder):
             put_files(own, claim.get('files', {}), folder, f'{folder.name} claims.json')
             for number, step in enumerate([claim] + later, 1):
                 at = f'run {number} of {claim}' if later else f'{claim}'
-                result = run(step.get('code', claim['code']), step.get('stdin', ''), own)
+                result = run(step.get('code', claim['code']), step.get('stdin', ''), own, sources)
                 if 'error' in step:
                     stderr = plain(result.stderr)
                     assert result.returncode != 0, f'Claim failed, the program did not stop with an error: {at}'
@@ -557,6 +618,9 @@ def squash(text):
 
 def check_dist():
     assert not list(builder.DIST.rglob('solutions')) and not list(builder.DIST.rglob('tests')), 'Teacher material in dist'
+    for key, info in builder.site().get('sites', {}).items():
+        assert re.fullmatch(r'[a-z0-9-]+', key) and set(info) == {'name', 'url'} and info['url'].startswith('https://'), \
+            f'site.json "sites": {key} needs a name and an https url: {info}'
     index = builder.DIST / 'index.html'
     text = index.read_text(encoding='utf-8')
     assert text == builder.render_index(builder.course()), 'Rebuild dist index'
@@ -577,6 +641,12 @@ def check_dist():
             for path in paths.split():
                 folder, _, name = path.partition('/')
                 assert folder == lesson['id'] and name in lab, f'{lesson["id"]}: a lab button opens {path}, but lab.json makes no such file for this lesson'
+        # A website button opens the address site.json gives it, in a new tab.
+        sites = builder.site().get('sites', {})
+        for button in re.findall(r'<a [^>]*data-site="[^"]*"[^>]*>', deck):
+            key, href = re.search(r'data-site="([^"]*)"', button).group(1), re.search(r'href="([^"]*)"', button)
+            assert key in sites and href and html.unescape(href.group(1)) == sites[key]['url'] and 'target="_blank"' in button, \
+                f'{lesson["id"]}: rebuild dist, or add "{key}" to site.json "sites": {button}'
         stale = builder.stale_starters(lesson)
         assert not stale, f'Rebuild dist: {lesson["id"]} still has starters the lesson took out: {[f.name for f in stale]}'
         links += local_links(page)
@@ -682,7 +752,7 @@ def check_layouts(lesson, folder):
 ATTRIBUTES = set("""class style type value href target rel id aria-label inputmode autocomplete spellcheck maxlength
     data-steps data-at data-chapter data-file data-full data-lines data-light data-point data-stdin data-mod data-change
     data-code data-code-file data-right data-fb data-empty data-bug data-yes data-no data-op data-var data-kind data-eval
-    data-algo data-list data-size data-lo data-hi data-mid data-target data-speed data-lab""".split())
+    data-algo data-list data-size data-lo data-hi data-mid data-target data-speed data-lab data-site""".split())
 
 
 class Attributes(HTMLParser):

@@ -18,7 +18,7 @@
 - `template/tool/`：画笔和白板（`pen.js`、`pen.css`、`pen.html`、`pen-help.html`），构建时拼进每节课和项目课的页面。它是共用模板的一部分：只在 Python 课改，合并后同步到 C++ 课，说明在 [template/tool/PEN.md](template/tool/PEN.md)。这个文件夹和放构建工具的 `tools/` 不是一回事。改它或改 `deck.js` 时，都不要动两者之间的接口（列在 `pen.js` 开头）。
 - `template/layouts.css`：8 种版式（封面、便签、代码走一遍、猜一猜、分栏、动手、提问、提示）。每节课构建时都内联它。版式怎么写见 [PROMPT.md](PROMPT.md) 的“版式和格子”。
 - `course.json`：课程路线。有 `id` 的已做好，其余是首页显示的规划中课程。上下集各占一行。每节课都写 `"structured": true`（每页都要有版式），新课也一样。
-- `site.json`：网站名称、首页文字、语言、IDE 平台和谢谢页的文案、链接。换语言或换 IDE 只改这里。代码比较长的课可以写 `code_room`，放大猜一猜和小测的代码栏，比如 `"code_room": {"predict": [1160, 740, 58], "ask": [1000, 760, 48]}`（宽、高、最大字号，键是 `build.py` 里 `CODE_ROOM` 的名字）；不写就用 `CODE_ROOM` 的值。谢谢页加链接就在 `thanks.links` 加一项，图标放 `template/icons/`。
+- `site.json`：网站名称、首页文字、语言、IDE 平台和谢谢页的文案、链接。换语言或换 IDE 只改这里。代码比较长的课可以写 `code_room`，放大猜一猜和小测的代码栏，比如 `"code_room": {"predict": [1160, 740, 58], "ask": [1000, 760, 48]}`（宽、高、最大字号，键是 `build.py` 里 `CODE_ROOM` 的名字）；不写就用 `CODE_ROOM` 的值。谢谢页加链接就在 `thanks.links` 加一项，图标放 `template/icons/`。课里要一个打开别的网站的按钮（比如 C++ 课的 Wandbox），网址也只写在这里：`"sites": {"wandbox": {"name": "Wandbox", "url": "https://wandbox.org/"}}`，页面写 `<a class="site" data-site="wandbox"></a>`（class 以 site 开头，后面可以跟 `step s2` 这些），`build.py` 填上地址，样子和 IDE 按钮一样，文字空着就是“▶ 打开 Wandbox”；`check.py` 查网址都在这里。
 - `pdf.json`：每份 `dist/<课>/slides.pdf` 照哪一版页面打印、PDF 本身的哈希，由 `build.py --pdf` 写，不要手改。`check.py` 比对它，PDF 跟不上页面就报错。打印后 `build.py` 把 PDF 里指向本机的 `file://` 链接换回相对地址；`check.py` 查每份 PDF 里没有本机路径，链接都打得开。
 - `dist/`：生成结果，提交进仓库，不要手改。每节课的 `starter/index.html` 由 `template/starter.html` 生成，列出这节课的起始程序。GitHub Pages 不列出文件夹内容，所以页面上的链接都要指向具体文件，`tools/check.py` 会查。
 
