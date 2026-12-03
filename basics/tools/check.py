@@ -156,7 +156,7 @@ class Pages(HTMLParser):
         attrs = dict(attrs)
         classes = (attrs.get('class') or '').split()
         if tag == 'section' and (attrs.get('id') or '').startswith('page-'):
-            self.pages.append(dict(ide=attrs.get('data-ide'), full=None, lines=[], slots=0, button=False, code=None,
+            self.pages.append(dict(ide=attrs.get('data-ide'), full=None, lines=[], slots=0, button=False, code=None, site=False,
                                    steps=int(attrs.get('data-steps') or 1), changes=[]))
         if not self.pages:
             return
@@ -181,6 +181,8 @@ class Pages(HTMLParser):
             assert self.lines is page['lines'] and not page['changes'], 'A code change cannot hold yellow boxes'
             page['slots'] += 1
             self.lines[-1] += attrs.get('value') or ''
+        if tag == 'a' and 'data-site' in attrs:
+            page['site'] = True
         if tag == 'a' and 'ide' in classes and 'data-site' not in attrs and not page['button']:
             page['button'], page['code'] = True, attrs.get('data-code')
 
@@ -330,6 +332,10 @@ def check_tools():
     assert ('<a class="ide site step s2" data-site="demo" href="https://example.org/?a=1&amp;b=2" target="_blank" rel="noopener noreferrer">'
             '▶ 打开 Demo</a>') in made, f'build.py fills a website button wrongly: {made}'
     assert not Pages(made).pages[0]['button'], 'check.py takes a website button for the page\'s IDE button'
+    # A page of two files with only a website button: nothing goes to the IDE, so its half a program is not checked there.
+    split = Pages(builder.fill_sites('<section id="page-1" class="slide"><pre class="code"><span class="ln">int total(int a, int b);</span></pre>'
+                                     '<a class="site" data-site="demo"></a></section>', 'check_tools', demo)).pages[0]
+    assert goes_to_site(split), 'a page with only a website button would send its code to the IDE'
     for bad in ('<a class="site" data-site="nowhere"></a>', '<a class="r site" data-site="demo"></a>', '<a class="site" data-site="demo" href="x"></a>'):
         try:
             builder.fill_sites(bad, 'check_tools', demo)
@@ -351,6 +357,11 @@ def check_tools():
         assert done.returncode == 0 and done.stdout.decode().strip() == '5', f'sources: a program does not find budget.py next to it: {plain(done.stderr)}'
 
 
+def goes_to_site(page):
+    """A page with a website button and no IDE button sends nothing to the IDE: deck.js points its quick button at the website."""
+    return page['site'] and not page['button']
+
+
 def check_ide(text, folder):
     """What a page sends to the IDE must be a whole program, so the student can press Run."""
     claims = json.loads((folder / 'tests/claims.json').read_text(encoding='utf-8'))
@@ -361,6 +372,8 @@ def check_ide(text, folder):
         # The deck carries the marked program letter for letter: a \n inside a string stays \n, not a line break.
         assert page['ide'] == marked.get(number), \
             f'{folder.name} page {number}: the IDE program on the page is not the one tests/claims.json marks "ide": true; rebuild'
+        if goes_to_site(page):
+            continue  # its code goes to the website, file by file; claims with "sources" check it
         code = pages.ide_code(page).strip()
         assert not (page['ide'] and page['slots']), f'{folder.name} page {number} has yellow boxes, so its IDE code must follow them, not "ide"'
         if not code or any(c['page'] == number and c['code'].strip() == code for c in claims):

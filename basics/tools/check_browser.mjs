@@ -323,6 +323,9 @@ const INTERACT = `(async () => {
   }
   const shell = {};
   const show = i => document.querySelectorAll('.thumb')[i].click();
+  // A page with a website button and no IDE button: the quick button opens that website.
+  const sitePages = [...stage.querySelectorAll('.slide')].map((s, i) => [s, i]).filter(([s]) => s.querySelector('a[data-site]') && !s.querySelector('a.ide:not([data-site])'));
+  shell.quickSite = sitePages.every(([s, i]) => { show(i); return document.getElementById('ide-quick').href === s.querySelector('a[data-site]').href; });
   shell.thumbs = document.querySelectorAll('.thumb').length === document.querySelectorAll('#deckStage .slide').length;
   const codePage = [...stage.querySelectorAll('.slide')].findIndex(s => s.querySelector('pre.code .ln'));
   show(codePage);
