@@ -1,0 +1,92 @@
+[
+  {
+    "id": "B",
+    "role": "语法小演示",
+    "page": 3,
+    "starter": "starter/01_items.py",
+    "solution": "solutions/01_items.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "Mia 5200\nLeo 8100\nAda 6300\n",
+    "description": "items() 一对一对拿出键和值。"
+  },
+  {
+    "id": "C",
+    "role": "语法小演示",
+    "page": 5,
+    "starter": "starter/02_key.py",
+    "solution": "solutions/02_key.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "[('Leo', 8100), ('Ada', 6300), ('Mia', 5200)]\n",
+    "description": "key 告诉 sorted 按什么比。"
+  },
+  {
+    "id": "D",
+    "role": "语法小演示",
+    "page": 7,
+    "starter": "starter/03_rank.py",
+    "solution": "solutions/03_rank.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "1 Leo 8100\n2 Ada 6300\n2 Mia 6300\n4 Bo 3000\n",
+    "description": "名次和并列。"
+  },
+  {
+    "id": "E",
+    "role": "基础例题",
+    "page": 8,
+    "starter": "starter/04_votes.py",
+    "solution": "solutions/04_votes.py",
+    "scope": "第一行票数 n，下面 n 行，一行一种颜色",
+    "sample_input": "8\n红\n蓝\n蓝\n绿\n红\n蓝\n绿\n蓝\n",
+    "sample_output": "1 蓝 4\n2 红 2\n2 绿 2\n",
+    "description": "班服投票：数票、排序、写名次。"
+  },
+  {
+    "id": "F",
+    "role": "语法小演示",
+    "page": 10,
+    "starter": "starter/05_people.py",
+    "solution": "solutions/05_people.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "Leo 10\nAda 11\nMia 12\n",
+    "description": "列表里放字典，按年龄排。"
+  },
+  {
+    "id": "01",
+    "role": "学生小改写",
+    "page": 11,
+    "starter": "starter/06_team.py",
+    "solution": "solutions/06_team.py",
+    "scope": "无输入",
+    "sample_input": "",
+    "sample_output": "1 Leo 95\n2 Mia 88\n2 Ada 88\n4 Bo 70\n",
+    "description": "队员按分数排，写出名次。",
+    "brief": {
+      "title": "队员排名",
+      "goal": [
+        "写 by_score，让队员按分数从高到低排，再照第 7 页写出名次，分数一样就并列。这回每个人是一本字典，分数要写 top[i][\"score\"]。"
+      ],
+      "hint": "名次那段，照第 7 页改。"
+    }
+  },
+  {
+    "id": "02",
+    "role": "独立迁移",
+    "page": 15,
+    "starter": "starter/07_rope.py",
+    "solution": "solutions/07_rope.py",
+    "scope": "第一行 n，下面 n 行“名字 次数”",
+    "sample_input": "6\nMia 120\nLeo 150\nAda 140\nMia 90\nBo 60\nLeo 30\n",
+    "sample_output": "Mia 210\nLeo 180\nAda 140\n",
+    "description": "跳绳次数加起来，输出前三。",
+    "brief": {
+      "title": "跳绳排行",
+      "goal": [
+        "第一行输入 n，下面 n 行，每行“名字 跳绳次数”，同一个人可能出现好几次。把每人的次数加起来，从多到少输出前三（不到三人就全输出），每行“名字 次数”。次数一样的，先出现的排前面。"
+      ]
+    }
+  }
+]

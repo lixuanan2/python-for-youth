@@ -136,7 +136,11 @@
     "pdf": "eb78a86ed4a669ab8a805e868fee203d6f4ad9416591c777a83356a866895c9c"
   },
   "x2-tuples": {
-    "deck": "0ecd1ac7ece87e66f8ad89a540c16e01a579c39aecbbcadf2f7edd61e7005ce2",
-    "pdf": "c22e3a18cce9b15066fb98b1dafb0ef02ae6e81aa7d3b35046eef0d02373ac17"
+    "deck": "e7dc38e6e33eba6e2964cea18773adce358366e4fb0a923b08c2d1361adb26d7",
+    "pdf": "5fdebb62bcfb0ef033cfc11896b202db314c3fb0d1be96c62afb4fcb8204270a"
+  },
+  "x3-leaderboard": {
+    "deck": "ccd00fa80c264012ab1eca6861d358ce3f8c8f0842250b9caf36a3d2d58962b5",
+    "pdf": "c6ec761d4c526e926d71b45a579e7e2fb1e0b6e466200ce37a95ef2c2281742b"
   }
 }

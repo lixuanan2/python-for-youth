@@ -93,6 +93,7 @@ for name in os.listdir():
 | [33](dist/33-classes-2/index.html) | 类（下） | 19 |
 | [附加 1](dist/x1-sets/index.html) | 集合 | 19 |
 | [附加 2](dist/x2-tuples/index.html) | 元组 | 20 |
+| [附加 3](dist/x3-leaderboard/index.html) | 排行榜 | 21 |
 
 ## 做新课
 

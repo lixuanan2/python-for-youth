@@ -1,0 +1,309 @@
+<!-- cover -->
+<section class="slide lay-cover" aria-label="排行榜" data-chapter="开始">
+  <p class="kicker r"># EXTRA 03</p>
+  <div class="cover-row"><b class="r">加起来</b><div class="wire r d1"><i></i><span>sorted</span></div><b class="r d2">排名次</b></div>
+  <p class="headline r d3">排行榜：字典和排序</p>
+  <p class="say r d3">学完你能把字典里的成绩按分数从高到低排好，写出名次，分数一样就并列。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- the problem -->
+<section class="slide clay lay-notes" aria-label="sorted 排的是名字">
+  <h2 class="t r">sorted 怎么排的是名字？</h2>
+  <div class="notes">
+    <div class="slip r d1 long"><small>一周的步数</small><pre>"Leo": 8100</pre></div>
+    <div class="slip r d2 long"><small>sorted(d)</small><pre>只排名字</pre></div>
+    <div class="slip tilt r d3 long"><small>输出</small><pre>Ada Leo Mia</pre></div>
+  </div>
+  <p class="say r d3">一周的步数存在字典里，想排个名。第 19 课的 sorted 拿到字典，排的只是名字，步数没了。</p>
+  <p class="say tip r d3">生活里：运动会的成绩榜、游戏的排行榜，都是按分数排、写名次。先想一想：怎样让 sorted 看着步数排？</p>
+  <div class="foot"></div>
+</section>
+
+<!-- items -->
+<section class="slide lay-walk" aria-label="一对一对拿出来" data-steps="2" data-at="2" data-chapter="一对一对">
+  <h2 class="t">一对一对拿出来：items()</h2>
+  <div class="editor"><div class="tab">items.py</div>
+<pre class="code" data-file="solutions/01_items.py" data-light="2:1 3:2"></pre></div>
+  <div class="turns">
+    <p class="say only1">d.items() 把键和值一对一对拿出来，每一对就是附加课程 2 的元组。</p>
+    <p class="say only2">和附加课程 2 一样，for name, steps in 顺手拆开。</p>
+  </div>
+  <a class="ide step s2">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="box step longest"><i>第一对</i><b>("Mia", 5200)</b></div>
+    <div class="box out step s2 longest"><i>输出</i><b>Mia 5200 …</b></div>
+  </div>
+</section>
+
+<!-- predict: sort the pairs -->
+<section class="slide dark lay-predict" aria-label="猜一猜：一对一对拿去排" data-steps="2" data-at="2">
+  <h2 class="t">猜一猜：把一对一对拿去排，按什么排？</h2>
+  <div class="editor"><div class="tab">pairs.py</div>
+<pre class="code">d = {"Mia": 5200, "Leo": 8100, "Ada": 6300}
+print(sorted(d.items()))</pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short"><small>屏幕上</small><pre>Ada 6300
+Leo 8100
+Mia 5200</pre></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">一对和一对比，先比哪一个？</p>
+    <p class="say step s2">先比第一个，名字就决定了顺序。步数这回留下来了，可排的还是名字。（屏幕上是一个列表，这里一对一行写。）</p>
+  </div>
+  <a class="ide step s2">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- key -->
+<section class="slide lay-walk wide" aria-label="告诉 sorted 按什么比" data-steps="3" data-at="3" data-chapter="按什么比">
+  <h2 class="t">告诉 sorted 按什么比：key</h2>
+  <div class="editor"><div class="tab">key.py</div>
+<pre class="code" data-file="solutions/02_key.py" data-light="2-3:1 4-5:2 5-6:3"></pre></div>
+  <div class="turns">
+    <p class="say only1">写一个小函数：给它一对 p，交回 p[1]，就是步数。</p>
+    <p class="say only2">key=by_steps：把函数交给 sorted，每一对都问一问“按什么比”。函数名不加括号。</p>
+    <p class="say only3">第 19 课的 reverse=True，从多到少。</p>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="box step longest"><i>by_steps 交回</i><b>步数</b></div>
+    <div class="box out step s3 longest"><i>排第一</i><b>Leo</b></div>
+  </div>
+</section>
+
+<!-- quiz: key=len -->
+<section class="slide lay-ask" aria-label="小测：key 换成 len">
+  <h2 class="t r">小测：key 换成 len，输出什么？</h2>
+  <div class="editor r d1"><div class="tab">words.py</div>
+<pre class="code">words = ["apple", "fig", "kiwi"]
+print(sorted(words, key=len))</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！len 也是函数：每个词问一问有几个字母，按 3、4、5 排。"><i>1</i>['fig', 'kiwi', 'apple']</button>
+    <button type="button" data-fb="那是按字母排；有了 key，按 len 交回的数排。"><i>2</i>['apple', 'fig', 'kiwi']</button>
+    <button type="button" data-fb="那是从长到短；没有 reverse，是从短到长。"><i>3</i>['apple', 'kiwi', 'fig']</button>
+    <button type="button" data-fb="key 能交任何“给一个、交回一个”的函数，len 也行。"><i>4</i>报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- ranks -->
+<section class="slide lay-walk wide" aria-label="名次和并列" data-steps="3" data-at="3" data-chapter="名次">
+  <h2 class="t">名次和并列</h2>
+  <div class="editor"><div class="tab">rank.py</div>
+<pre class="code" data-file="solutions/03_rank.py" data-light="4:1 7:1 5-6:2 5-6:3"></pre></div>
+  <div class="turns">
+    <p class="say only1">top 已经排好，第 i 个是第 i + 1 名。</p>
+    <p class="say only2">和前一个人一样多，名次不变，并列。第一个人前面没有人，直接算。</p>
+    <p class="say only3">并列以后跳号：两个第 2，下一个是第 4，和运动会一样。</p>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="box step s2 longest"><i>Ada、Mia</i><b>都是第 2</b></div>
+    <div class="box out step s3 longest"><i>Bo</i><b>第 4</b></div>
+  </div>
+</section>
+
+<!-- worked example: votes -->
+<section class="slide lay-columns" aria-label="例题：班服投票" data-steps="3" data-at="3" data-chapter="例题">
+  <h2 class="t">例题：班服投票</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:30px"><div class="tab">votes.py（上面的 by_votes 和第 5 页的 by_steps 一样）</div>
+<pre class="code">votes = {}
+n = int(input())
+for i in range(n):
+    c = input()
+    votes[c] = votes.get(c, 0) + 1
+top = sorted(votes.items(), key=by_votes, reverse=True)
+rank = 0
+for i in range(len(top)):
+    if i == 0 or top[i][1] != top[i - 1][1]:
+        rank = i + 1
+    print(rank, top[i][0], top[i][1])</pre></div></div>
+    <div><h3>输入 8 票</h3><pre style="font-size:30px">红 蓝 蓝 绿
+红 蓝 绿 蓝</pre><pre class="step s3" style="font-size:36px">1 蓝 4
+2 红 2
+2 绿 2</pre>
+      <div class="turns">
+        <p class="say only1">第一行几票，下面一行一票。用第 17 课的 get 数每种颜色几票。</p>
+        <p class="say only2">items 拿出来，按票数从多到少排。</p>
+        <p class="say step s3">写名次：红、绿一样多，并列第 2。</p>
+      </div>
+      <div class="go"><a class="ide step s3" data-code-file="solutions/04_votes.py">▶ 在 IDE 打开</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: another vote -->
+<section class="slide lay-ask" aria-label="小测：换一组票">
+  <h2 class="t r">小测：换一组票，第三行是什么？</h2>
+  <div class="editor r d1"><div class="tab">输入（程序是第 8 页的）</div>
+<pre class="code">6
+蓝
+红
+红
+绿
+蓝
+黄</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！蓝、红各 2 票，并列第 1；绿是第 3 个，名次 3。"><i>1</i>3 绿 1</button>
+    <button type="button" data-fb="并列以后跳号：两个第 1，下一个是第 3。"><i>2</i>2 绿 1</button>
+    <button type="button" data-fb="绿、黄一样多，先出现的绿在前。"><i>3</i>3 黄 1</button>
+    <button type="button" data-fb="那是第二行。"><i>4</i>1 红 2</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- list of dicts -->
+<section class="slide lay-columns" aria-label="列表里放字典" data-steps="2" data-at="2" data-chapter="列表里放字典">
+  <h2 class="t">列表里放字典</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:30px"><div class="tab">people.py</div>
+<pre class="code">def by_age(p):
+    return p["age"]
+people = [
+    {"name": "Mia", "age": 12},
+    {"name": "Leo", "age": 10},
+    {"name": "Ada", "age": 11},
+]
+for p in sorted(people, key=by_age):
+    print(p["name"], p["age"])</pre></div></div>
+    <div><h3>输出</h3><pre class="step s2" style="font-size:40px">Leo 10
+Ada 11
+Mia 12</pre>
+      <div class="turns">
+        <p class="say only1">一个人一本字典，好几个人放进一个列表，第 17 课预告过。</p>
+        <p class="say step s2">key 交回 p["age"]，按年龄从小到大。</p>
+      </div>
+      <div class="go"><a class="ide step s2" data-code-file="solutions/05_people.py">▶ 在 IDE 打开</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- your turn -->
+<section class="slide lay-try" aria-label="队员排名">
+  <div class="band r"><b>动手<br>改一改</b><span>名次那段，照第 7 页改。</span></div>
+  <div class="turn">
+    <h2 class="r d1">队员排名</h2>
+    <p class="say r d1">写 by_score，让队员按分数从高到低排，再照第 7 页写出名次，分数一样就并列。这回每个人是一本字典，分数要写 top[i]["score"]。</p>
+    <div class="sheet two r d2"><div><small>队员</small><pre style="font-size:36px">Mia 88  Leo 95
+Ada 88  Bo 70</pre></div><div><small>输出</small><pre style="font-size:36px">1 Leo 95
+2 Mia 88
+2 Ada 88
+4 Bo 70</pre></div></div>
+  </div>
+  <a class="ide r d3" data-code-file="starter/06_team.py">▶ 在 IDE 开始改</a>
+</section>
+
+<!-- review quiz -->
+<section class="slide lay-ask" aria-label="回顾：集合">
+  <h2 class="t r">回顾附加课程 1：输出什么？</h2>
+  <div class="editor r d1"><div class="tab">sets.py</div>
+<pre class="code">a = [3, 1, 3, 2, 1]
+b = set(a)
+b.add(5)
+print(len(a), len(b))</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！a 有 5 个；集合去掉重复剩 1、2、3，再加 5 是 4 个。"><i>1</i>5 4</button>
+    <button type="button" data-fb="b.add(5) 又放进一个。"><i>2</i>5 3</button>
+    <button type="button" data-fb="列表 a 不去重，还是 5 个。"><i>3</i>4 4</button>
+    <button type="button" data-fb="集合里重复的只算一次。"><i>4</i>5 6</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- common mistakes -->
+<section class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
+  <h2 class="t r">这节课常见的三种错误</h2>
+  <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
+  <div class="ledger" style="--key:560px;--mid:620px">
+    <div class="r d1"><code style="font-size:36px">key=by_steps()</code><b style="font-size:36px">key=by_steps</b><span>交函数本身；加括号是现在就调用，会报错</span></div>
+    <div class="r d2"><code style="font-size:36px">sorted(d)</code><b style="font-size:36px">sorted(d.items(), …)</b><span>只排名字，步数没了；不报错</span></div>
+    <div class="r d3"><code style="font-size:36px">key 函数里 print</code><b style="font-size:36px">return p[1]</b><span>没交回数：先输出几个数，接着报错</span></div>
+  </div>
+  <p class="say r d3">第一、三种会报错，第二种不报错，结果悄悄不对。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- bug hunt -->
+<section class="slide dark lay-ask" aria-label="找错：名次没有跳号">
+  <h2 class="t r">找错：两个第 2 名，下一个怎么成了第 3？</h2>
+  <div class="editor r d1"><div class="tab">rank.py（只阅读）</div>
+<pre class="code pick" data-bug="6" data-yes="找到了！rank + 1 只比上一个名次多 1。名次是自己是第几个：rank = i + 1。" data-no="这一行没问题。想一想：Bo 是第几个人？"><span class="ln">top = [(<span class="s">"Leo"</span>, <span class="m">8100</span>), (<span class="s">"Ada"</span>, <span class="m">6300</span>),</span><span class="ln">       (<span class="s">"Mia"</span>, <span class="m">6300</span>), (<span class="s">"Bo"</span>, <span class="m">3000</span>)]</span><span class="ln">rank = <span class="m">0</span></span><span class="ln"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="f">len</span>(top)):</span><span class="ln">    <span class="k">if</span> i == <span class="m">0</span> <span class="k">or</span> top[i][<span class="m">1</span>] != top[i - <span class="m">1</span>][<span class="m">1</span>]:</span><span class="ln">        rank = rank + <span class="m">1</span></span><span class="ln">    <span class="f">print</span>(rank, top[i][<span class="m">0</span>], top[i][<span class="m">1</span>])</span></pre></div>
+  <p class="say r d2">并列以后要跳号，Bo 应该是第 4 名，程序却输出 3 Bo 3000。点出该改的那一行。</p>
+  <p class="fb" data-empty="点代码里的一行"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- challenge -->
+<section class="slide clay lay-notes challenge" aria-label="跳绳次数排行" data-chapter="挑战">
+  <p class="kicker r"># 自己挑战</p>
+  <h2 class="big r d1">跳绳排行</h2>
+  <p class="say r d2">第一行输入 n，下面 n 行，每行“名字 跳绳次数”，同一个人可能出现好几次。把每人的次数加起来，从多到少输出前三（不到三人就全输出），每行“名字 次数”。<b>次数一样的，先出现的排前面。</b></p>
+  <div class="slip tilt2 r d3 longest" style="width:420px"><small>输入</small><pre style="white-space:pre">6
+Mia 120
+Leo 150
+Ada 140
+Mia 90
+Bo 60
+Leo 30</pre><small>输出</small><pre style="white-space:pre">Mia 210
+Leo 180
+Ada 140</pre></div>
+  <div class="go r d3"><a class="ide" data-code-file="starter/07_rope.py">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="foot"></div>
+</section>
+
+<!-- hints -->
+<section class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+  <h2 class="t">卡住了？一次看一条提示</h2>
+  <div class="hints">
+    <p class="step"><i>提示 1</i><span>每行 two = input().split()，用第 17 课的 get 把 int(two[1]) 加到 total[two[0]] 上。</span></p>
+    <p class="step s2"><i>提示 2</i><span>照第 5 页写 by_count，sorted(total.items(), key=by_count, reverse=True)。</span></p>
+    <p class="step s3"><i>提示 3</i><span>第 19 课的 [:2] 截前两个，这里截 [:3]，不到三人也不出错。sorted 遇到一样多的，保持原来的先后。</span></p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- @answer 02 | 先用字典加起来，再拿出一对一对按次数排，截前三。 -->
+
+<!-- review -->
+<section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+  <h2 class="big">说得清吗？</h2>
+  <div class="hints qa">
+    <p><i>Q1</i><span>sorted(d) 为什么只排了名字？<em class="step s2">　字典交给 sorted，拿出来的只有键；要连值一起，用 d.items()。</em></span></p>
+    <p><i>Q2</i><span>key=by_steps 和 key=by_steps() 有什么不同？<em class="step s3">　前一个把函数交给 sorted，让它每一对去问；后一个是现在就调用，少了参数会报错。</em></span></p>
+    <p><i>Q3</i><span>队员按名字的长短排，key 怎么写？<em class="step s4">　def by_len(p): return len(p["name"])，再 sorted(people, key=by_len)。</em></span></p>
+  </div>
+  <p class="say only1">先自己说一说，再翻下一步看答案。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- cheat sheet -->
+<section class="slide lay-columns" aria-label="速查卡">
+  <h2 class="t r">速查卡</h2>
+  <div class="sheet3" style="--key:880px">
+    <div class="r d1"><code>d.items()</code><span>一对一对拿出键和值</span></div>
+    <div class="r d1"><code>def by_steps(p): return p[1]</code><span>给一对，交回按什么比</span></div>
+    <div class="r d2"><code>sorted(…, key=by_steps)</code><span>函数名不加括号</span></div>
+    <div class="r d2"><code>reverse=True</code><span>从多到少</span></div>
+    <div class="r d3"><code class="plain">名次</code><span>一样就并列，不一样是第 i + 1 个</span></div>
+    <div class="r d3"><code>[{"name": …}, …]</code><span>列表里放字典，key 交回 p["age"]</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- later -->
+<section class="slide lay-columns" aria-label="后面再学">
+  <h2 class="t r">这些后面再学</h2>
+  <div class="later">
+    <div class="r d1"><code>lambda p: p[1]</code><span>不起名字的小函数，直接写在 key 后面</span></div>
+    <div class="r d2"><code class="plain">两个条件排</code><span>key 交回一个元组：先比分数，一样再比名字</span></div>
+    <div class="r d3"><code>enumerate(top)</code><span>一次拿到第几个和这一对（第 11 课预告过）</span></div>
+  </div>
+  <p class="say r d3">今天学会了让 sorted 按你说的比：一对一对拿出来，交一个函数告诉它按什么比。</p>
+  <div class="foot"></div>
+</section>

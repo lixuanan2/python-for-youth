@@ -247,8 +247,11 @@
     "structured": true
   },
   {
+    "id": "x3-leaderboard",
+    "tag": "EXTRA 03",
     "title": "排行榜",
     "stage": "附加课程",
-    "extra": 3
+    "extra": 3,
+    "structured": true
   }
 ]
