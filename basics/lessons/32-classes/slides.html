@@ -234,10 +234,10 @@ print(total)</pre></div>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:560px;--mid:620px">
     <div class="r d1"><code style="font-size:38px">def eat(n):</code><b style="font-size:38px">def eat(self, n):</b><span>定义时第一个写 self，调用时不写</span></div>
-    <div class="r d2"><code style="font-size:38px">a = Pet</code><b style="font-size:38px">a = Pet("咪咪")</b><span>不加括号是图纸，没造出一只</span></div>
+    <div class="r d2"><code style="font-size:38px">a = Pet</code><b style="font-size:38px">a = Pet("咪咪")</b><span>是图纸，没造出一只；用 a.food 才报错</span></div>
     <div class="r d3"><code style="font-size:38px">def _init_(…):</code><b style="font-size:38px">def __init__(…):</b><span>前后各两条下划线，拼错不会运行</span></div>
   </div>
-  <p class="say r d3">三种都会报错。看报错说的是哪一行，再对一对这三样。</p>
+  <p class="say r d3">三种写错了，运行到用它的那一行都会报错，再对一对这三样。</p>
   <div class="foot"></div>
 </section>
 

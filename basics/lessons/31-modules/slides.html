@@ -28,7 +28,7 @@ count_long</pre></div>
 <pre class="code" data-file="solutions/word_tools.py" data-light="1-6:1-2"></pre></div>
   <div class="turns">
     <p class="say only1">这个文件叫 word_tools.py，里面只有一个函数，数一数有几个词不短于 n 个字母。它不问输入，也不输出。</p>
-    <p class="say only2">只放函数、给别的程序用的文件，叫“模块”。文件名就是模块名，用的时候不写 .py。</p>
+    <p class="say only2">给别的程序 import 来用的 .py 文件，叫“模块”；这个模块里放的是函数。文件名就是模块名，用的时候不写 .py。</p>
   </div>
   <a class="ide step s2" data-lab="31-modules/word_tools.py 31-modules/main.ipynb">▶ 在文件栏里打开</a>
   <div class="right">
@@ -149,7 +149,7 @@ print(count_long(["apple", "cat"], n))</pre></div>
   </div>
   <div class="turns">
     <p class="say only1">main 只写了 import word_tools，再用 count_long。</p>
-    <p class="say step s2">import 的时候，模块里的每一行都会运行：停下来等你打字，还多输出一行。<br>模块只放函数：给参数、交回结果，别在里面问，也别在里面输出。</p>
+    <p class="say step s2">import 的时候，模块最外面一层的每一行都会运行；函数里面的，要等调用才运行。这两行在最外面：停下来等你打字，还多输出一行。<br>模块只放函数：给参数、交回结果，别在里面问，也别在里面输出。</p>
   </div>
   <div class="foot"></div>
 </section>
@@ -264,7 +264,7 @@ apple</pre><small>输出</small><pre style="white-space:pre">记下了，一共 
 <section class="slide lay-columns" aria-label="速查卡">
   <h2 class="t r">速查卡</h2>
   <div class="sheet3" style="--key:880px">
-    <div class="r d1"><code>word_tools.py</code><span>只放函数的文件，叫模块</span></div>
+    <div class="r d1"><code>word_tools.py</code><span>给别的程序 import 的 .py 文件，叫模块</span></div>
     <div class="r d1"><code>import word_tools</code><span>同一个文件夹里找，不写 .py</span></div>
     <div class="r d2"><code>word_tools.count_long(…)</code><span>模块名加点，再写函数名</span></div>
     <div class="r d2"><code class="plain">改了模块</code><span>保存，再点 ⏩ 从头运行</span></div>
