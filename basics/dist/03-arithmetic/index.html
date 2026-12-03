@@ -2457,7 +2457,8 @@ class SlidePresentation {
   }
   linkIde() {
     const settings = IDE.load();
-    this.stage.querySelectorAll('a.ide').forEach(a => {
+    // a.ide[data-site] opens another website; build.py gave it its address (site.json "sites").
+    this.stage.querySelectorAll('a.ide:not([data-site])').forEach(a => {
       a.href = a.dataset.lab ? IDE.lab(a.dataset.lab) : IDE.url(a.dataset.code ?? this.codeOf(a.closest('.slide')), settings);
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
@@ -2468,10 +2469,18 @@ class SlidePresentation {
     const slide = this.slides[this.index];
     const quick = document.getElementById('ide-quick');
     // The button follows the step: the IDE link the page shows now, else the one it ends with.
-    const at = Number(slide.dataset.at || 1), links = [...slide.querySelectorAll('a.ide')];
+    const at = Number(slide.dataset.at || 1), links = [...slide.querySelectorAll('a.ide:not([data-site])')];
     const from = (a, re) => Number([...a.classList].find(c => re.test(c))?.replace(/\D/g, '') || 0);
     const shown = a => from(a, /^only\d$/) ? from(a, /^only\d$/) === at : from(a, /^s\d$/) <= at;
     const onPage = links.find(shown) || links.find(a => !from(a, /^only\d$/)) || links[0];
+    // A page with a website button and no IDE button belongs to that website (code in several files, say): the button
+    // opens the site, not the IDE with this page's code pasted into one program.
+    const site = onPage ? null : slide.querySelector('a[data-site]');
+    if (site) {
+      quick.href = site.href;
+      quick.textContent = site.textContent.trim();
+      return;
+    }
     const code = this.codeOf(slide);
     quick.href = onPage ? onPage.href : code ? IDE.url(code, IDE.load()) : IDE.url(IDE.config.blank, IDE.load());
     quick.textContent = onPage || code ? '▶ 本页代码进 IDE' : '▶ 打开空白 IDE';

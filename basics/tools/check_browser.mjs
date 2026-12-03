@@ -237,7 +237,9 @@ const FEEDBACK = `(() => {
 const INTERACT = `(async () => {
   await document.fonts.ready;
   const stage = document.getElementById('deckStage');
-  const links = [...stage.querySelectorAll('a.ide')];
+  const links = [...stage.querySelectorAll('a.ide:not([data-site])')];
+  // Buttons to another website (site.json "sites"): an https address, opened in a new tab.
+  const badSites = [...stage.querySelectorAll('a[data-site]')].filter(a => !a.href.startsWith('https://') || a.target !== '_blank').length;
   const quizzes = [...stage.querySelectorAll('.quiz')].map(q => {
     const buttons = q.querySelectorAll('button');
     [...buttons].forEach(b => b.click());
@@ -267,7 +269,7 @@ const INTERACT = `(async () => {
   const live = [...stage.querySelectorAll('.slide')].flatMap((slide, page) => {
     const slots = [...slide.querySelectorAll('.slot')];
     if (!slots.length) return [];
-    const outs = [...slide.querySelectorAll('[data-eval]')], link = slide.querySelector('a.ide');
+    const outs = [...slide.querySelectorAll('[data-eval]')], link = slide.querySelector('a.ide:not([data-site])');
     const start = slots.map(s => s.value);
     const put = (slot, value) => { slot.value = value; slot.dispatchEvent(new Event('input', {bubbles: true})); };
     const typed = (slot, text) => { put(slot, text); return slot.value; };
@@ -321,6 +323,9 @@ const INTERACT = `(async () => {
   }
   const shell = {};
   const show = i => document.querySelectorAll('.thumb')[i].click();
+  // A page with a website button and no IDE button: the quick button opens that website.
+  const sitePages = [...stage.querySelectorAll('.slide')].map((s, i) => [s, i]).filter(([s]) => s.querySelector('a[data-site]') && !s.querySelector('a.ide:not([data-site])'));
+  shell.quickSite = sitePages.every(([s, i]) => { show(i); return document.getElementById('ide-quick').href === s.querySelector('a[data-site]').href; });
   shell.thumbs = document.querySelectorAll('.thumb').length === document.querySelectorAll('#deckStage .slide').length;
   const codePage = [...stage.querySelectorAll('.slide')].findIndex(s => s.querySelector('pre.code .ln'));
   show(codePage);
@@ -473,6 +478,7 @@ const INTERACT = `(async () => {
   return {
     shell,
     font: [400, 700, 800].every(w => document.fonts.check(w + ' 40px "JetBrains Mono"')),
+    badSites,
     badLinks: links.filter(a => !a.href.startsWith('https://') || a.target !== '_blank' || (a.dataset.lab
       ? a.href !== IDE.lab(a.dataset.lab) || new URL(a.href).searchParams.getAll('path').join(' ') !== a.dataset.lab.trim().split(/\\s+/).join(' ')
       : !new URL(a.href).searchParams.get(IDE.config.codeParam))).length,
@@ -755,6 +761,7 @@ try {
     const result = await run(INTERACT);
     assert(result.font, 'JetBrains Mono did not load');
     assert.equal(result.badLinks, 0, 'Bad IDE link');
+    assert.equal(result.badSites, 0, 'A website button (data-site) needs an https address and a new tab');
     assert(result.quizzes.length && result.quizzes.every(Boolean), 'Quiz answer not marked right');
     assert(result.picks.length && result.picks.every(Boolean), 'Bug hunt line not marked right');
     assert(result.gates.every(Boolean), 'Logic switch gave a wrong result');
