@@ -1,0 +1,95 @@
+[
+  {
+    "page": 2,
+    "code": "d = {\"Mia\": 5200, \"Leo\": 8100, \"Ada\": 6300}\nprint(sorted(d))",
+    "stdout": "['Ada', 'Leo', 'Mia']\n"
+  },
+  {
+    "page": 3,
+    "code": "d = {\"Mia\": 5200, \"Leo\": 8100, \"Ada\": 6300}\nfor name, steps in d.items():\n    print(name, steps)\n",
+    "stdout": "Mia 5200\nLeo 8100\nAda 6300\n"
+  },
+  {
+    "page": 4,
+    "code": "d = {\"Mia\": 5200, \"Leo\": 8100, \"Ada\": 6300}\nprint(sorted(d.items()))",
+    "stdout": "[('Ada', 6300), ('Leo', 8100), ('Mia', 5200)]\n"
+  },
+  {
+    "page": 5,
+    "code": "d = {\"Mia\": 5200, \"Leo\": 8100, \"Ada\": 6300}\ndef by_steps(p):\n    return p[1]\npairs = d.items()\ntop = sorted(pairs, key=by_steps, reverse=True)\nprint(top)\n",
+    "stdout": "[('Leo', 8100), ('Ada', 6300), ('Mia', 5200)]\n"
+  },
+  {
+    "page": 5,
+    "code": "d = {\"Mia\": 5200, \"Leo\": 8100, \"Ada\": 6300}\ndef by_steps(p):\n    return p[1]\nprint(sorted(d.items(), key=by_steps))",
+    "stdout": "[('Mia', 5200), ('Ada', 6300), ('Leo', 8100)]\n"
+  },
+  {
+    "page": 6,
+    "code": "words = [\"apple\", \"fig\", \"kiwi\"]\nprint(sorted(words, key=len))",
+    "stdout": "['fig', 'kiwi', 'apple']\n"
+  },
+  {
+    "page": 7,
+    "code": "top = [(\"Leo\", 8100), (\"Ada\", 6300),\n       (\"Mia\", 6300), (\"Bo\", 3000)]\nrank = 0\nfor i in range(len(top)):\n    if i == 0 or top[i][1] != top[i - 1][1]:\n        rank = i + 1\n    print(rank, top[i][0], top[i][1])\n",
+    "stdout": "1 Leo 8100\n2 Ada 6300\n2 Mia 6300\n4 Bo 3000\n"
+  },
+  {
+    "page": 8,
+    "code": "def by_votes(p):\n    return p[1]\nvotes = {}\nn = int(input())\nfor i in range(n):\n    c = input()\n    votes[c] = votes.get(c, 0) + 1\ntop = sorted(votes.items(), key=by_votes, reverse=True)\nrank = 0\nfor i in range(len(top)):\n    if i == 0 or top[i][1] != top[i - 1][1]:\n        rank = i + 1\n    print(rank, top[i][0], top[i][1])\n",
+    "stdin": "8\n红\n蓝\n蓝\n绿\n红\n蓝\n绿\n蓝\n",
+    "stdout": "1 蓝 4\n2 红 2\n2 绿 2\n"
+  },
+  {
+    "page": 9,
+    "code": "def by_votes(p):\n    return p[1]\nvotes = {}\nn = int(input())\nfor i in range(n):\n    c = input()\n    votes[c] = votes.get(c, 0) + 1\ntop = sorted(votes.items(), key=by_votes, reverse=True)\nrank = 0\nfor i in range(len(top)):\n    if i == 0 or top[i][1] != top[i - 1][1]:\n        rank = i + 1\n    print(rank, top[i][0], top[i][1])\n",
+    "ide": true,
+    "stdin": "6\n蓝\n红\n红\n绿\n蓝\n黄\n",
+    "stdout": "1 蓝 2\n1 红 2\n3 绿 1\n3 黄 1\n"
+  },
+  {
+    "page": 10,
+    "code": "def by_age(p):\n    return p[\"age\"]\npeople = [\n    {\"name\": \"Mia\", \"age\": 12},\n    {\"name\": \"Leo\", \"age\": 10},\n    {\"name\": \"Ada\", \"age\": 11},\n]\nfor p in sorted(people, key=by_age):\n    print(p[\"name\"], p[\"age\"])\n",
+    "stdout": "Leo 10\nAda 11\nMia 12\n"
+  },
+  {
+    "page": 11,
+    "code": "def by_score(p):\n    return p[\"score\"]\nteam = [\n    {\"name\": \"Mia\", \"score\": 88},\n    {\"name\": \"Leo\", \"score\": 95},\n    {\"name\": \"Ada\", \"score\": 88},\n    {\"name\": \"Bo\", \"score\": 70},\n]\ntop = sorted(team, key=by_score, reverse=True)\nrank = 0\nfor i in range(len(top)):\n    if i == 0 or top[i][\"score\"] != top[i - 1][\"score\"]:\n        rank = i + 1\n    print(rank, top[i][\"name\"], top[i][\"score\"])\n",
+    "stdout": "1 Leo 95\n2 Mia 88\n2 Ada 88\n4 Bo 70\n"
+  },
+  {
+    "page": 12,
+    "code": "a = [3, 1, 3, 2, 1]\nb = set(a)\nb.add(5)\nprint(len(a), len(b))",
+    "stdout": "5 4\n"
+  },
+  {
+    "page": 13,
+    "code": "d = {\"Mia\": 5200, \"Leo\": 8100, \"Ada\": 6300}\ndef by_steps(p):\n    return p[1]\nprint(sorted(d.items(), key=by_steps()))",
+    "error": "TypeError"
+  },
+  {
+    "page": 13,
+    "code": "d = {\"Mia\": 5200, \"Leo\": 8100, \"Ada\": 6300}\nprint(sorted(d))",
+    "stdout": "['Ada', 'Leo', 'Mia']\n"
+  },
+  {
+    "page": 13,
+    "code": "d = {\"Mia\": 5200, \"Leo\": 8100, \"Ada\": 6300}\ndef by_steps(p):\n    print(p[1])\nprint(sorted(d.items(), key=by_steps))",
+    "error": "TypeError"
+  },
+  {
+    "page": 14,
+    "code": "top = [(\"Leo\", 8100), (\"Ada\", 6300),\n       (\"Mia\", 6300), (\"Bo\", 3000)]\nrank = 0\nfor i in range(len(top)):\n    if i == 0 or top[i][1] != top[i - 1][1]:\n        rank = rank + 1\n    print(rank, top[i][0], top[i][1])",
+    "stdout": "1 Leo 8100\n2 Ada 6300\n2 Mia 6300\n3 Bo 3000\n"
+  },
+  {
+    "page": 14,
+    "code": "top = [(\"Leo\", 8100), (\"Ada\", 6300),\n       (\"Mia\", 6300), (\"Bo\", 3000)]\nrank = 0\nfor i in range(len(top)):\n    if i == 0 or top[i][1] != top[i - 1][1]:\n        rank = i + 1\n    print(rank, top[i][0], top[i][1])",
+    "stdout": "1 Leo 8100\n2 Ada 6300\n2 Mia 6300\n4 Bo 3000\n"
+  },
+  {
+    "page": 18,
+    "code": "def by_len(p):\n    return len(p[\"name\"])\npeople = [{\"name\": \"Mia\"}, {\"name\": \"Bo\"}, {\"name\": \"Lucas\"}]\nfor p in sorted(people, key=by_len):\n    print(p[\"name\"])",
+    "stdout": "Bo\nMia\nLucas\n"
+  }
+]

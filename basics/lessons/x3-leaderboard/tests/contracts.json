@@ -1,0 +1,72 @@
+[
+  {
+    "source": "solutions/01_items.py",
+    "input": "tests/case-01.in",
+    "expected": "tests/case-02.out"
+  },
+  {
+    "source": "solutions/02_key.py",
+    "input": "tests/case-03.in",
+    "expected": "tests/case-04.out"
+  },
+  {
+    "source": "solutions/03_rank.py",
+    "input": "tests/case-05.in",
+    "expected": "tests/case-06.out"
+  },
+  {
+    "source": "solutions/04_votes.py",
+    "input": "tests/case-07.in",
+    "expected": "tests/case-08.out"
+  },
+  {
+    "source": "solutions/04_votes.py",
+    "input": "tests/case-09.in",
+    "expected": "tests/case-10.out"
+  },
+  {
+    "source": "solutions/04_votes.py",
+    "input": "tests/case-11.in",
+    "expected": "tests/case-12.out"
+  },
+  {
+    "source": "solutions/04_votes.py",
+    "input": "tests/case-13.in",
+    "expected": "tests/case-14.out"
+  },
+  {
+    "source": "solutions/05_people.py",
+    "input": "tests/case-15.in",
+    "expected": "tests/case-16.out"
+  },
+  {
+    "source": "solutions/06_team.py",
+    "input": "tests/case-17.in",
+    "expected": "tests/case-18.out"
+  },
+  {
+    "source": "solutions/07_rope.py",
+    "input": "tests/case-19.in",
+    "expected": "tests/case-20.out"
+  },
+  {
+    "source": "solutions/07_rope.py",
+    "input": "tests/case-21.in",
+    "expected": "tests/case-22.out"
+  },
+  {
+    "source": "solutions/07_rope.py",
+    "input": "tests/case-23.in",
+    "expected": "tests/case-24.out"
+  },
+  {
+    "source": "solutions/07_rope.py",
+    "input": "tests/case-25.in",
+    "expected": "tests/case-26.out"
+  },
+  {
+    "source": "solutions/07_rope.py",
+    "input": "tests/case-27.in",
+    "expected": "tests/case-28.out"
+  }
+]
