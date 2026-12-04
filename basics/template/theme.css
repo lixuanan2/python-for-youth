@@ -67,7 +67,8 @@ h2.t::before{content:"# ";color:var(--clay)}
 .editor{position:absolute;background:var(--panel);border-radius:14px;color:#f4f2ec;overflow:hidden}
 .tab{height:66px;padding:14px 30px 0;font:400 28px var(--code);color:#cfccc3;background:#232220;border-bottom:3px solid var(--clay)}
 pre.code{font:400 var(--fs,62px)/1.55 var(--code);padding:30px 36px 34px 0;white-space:pre;counter-reset:ln}
-.ln{display:block;padding-left:120px;position:relative;transition:background .25s;min-height:1.55em}  /* an empty line keeps its height, so line numbers do not pile up */
+.ln{display:block;padding-left:120px;position:relative;transition:background .25s}
+.ln:empty::after{content:"\200b"}  /* an empty line holds a zero-width character, so it is one line high in its own box and the numbers do not pile up */
 .ln::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:90px;text-align:right;color:#77746b;font-weight:400}
 .f,.k{color:#e8a58d}.s{color:#a9d4b0}.m{color:#e8b04b}
 .slide[data-at="1"] .l1,.slide[data-at="2"] .l2,.slide[data-at="3"] .l3,.slide[data-at="4"] .l4,.slide[data-at="5"] .l5{background:#45413b}
