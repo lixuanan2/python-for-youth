@@ -83,7 +83,7 @@ def lesson_link(folder, about):
 
 def map_slide(proj):
     rows = "".join('<div class="r d%d" style="grid-template-columns:330px 1fr 560px"><code>第 %d 关</code><span>%s</span><span class="fn">%s</span></div>'
-                   % (min(3, 1 + k // 2), st["id"], esc(st["title"]), esc("、".join(sf.fn_names(st))))
+                   % (min(3, 1 + k // 2), st["id"], esc(st["title"]), esc("、".join(sf.fn_names(st, LANGUAGE))))
                    for k, st in enumerate(proj.STAGES))
     return '''
 <!-- map (made by tools/build.py) -->
@@ -91,10 +91,11 @@ def map_slide(proj):
   <p class="abs r" style="left:96px;top:96px;font:400 36px var(--code);color:var(--muted)"># 项目课 · %s</p>
   <h2 class="abs r" style="left:96px;top:160px;font:800 96px/1.2 var(--text)">%s：%d 关</h2>
   <div class="sheet3 route" style="top:330px">%s</div>
-  <p class="abs say r d3" style="left:96px;top:900px;width:1728px;color:var(--muted)">每关写一两个函数，名字照开发文档写。测试全过，就进下一关。</p>
+  <p class="abs say r d3" style="left:96px;top:900px;width:1728px;color:var(--muted)">每关写%s，名字照开发文档写。测试全过，就进下一关。</p>
   <div class="foot"></div>
 </section>
-''' % (esc(proj.PROJECT["title"]), esc(proj.PROJECT["title"]), esc(proj.PROJECT["title"]), len(proj.STAGES), rows)
+''' % (esc(proj.PROJECT["title"]), esc(proj.PROJECT["title"]), esc(proj.PROJECT["title"]), len(proj.STAGES), rows,
+       "一两个函数" if not sf.klass(proj) else "%s 的几个方法" % sf.klass(proj)["name"])
 
 
 EDITORS = {"python": "PyCharm、VS Code", "cpp": "Dev-C++、VS Code"}
@@ -140,7 +141,11 @@ def stage_title(proj, st):
 SPEC_LINES = 5  # more than this and the hints get a page of their own
 
 
-def spec_pages(fn):
+def shown_name(fn):
+    return fn["name"] if LANGUAGE == "python" else fn.get("cpp_name", fn["name"])
+
+
+def spec_pages(fn, what="函数"):
     sig, plain, examples = sf.spec(fn, LANGUAGE)
     hints = [line for line in plain if line.startswith("提示：")] if len(plain) > SPEC_LINES else []
     plain = [line for line in plain if line not in hints]
@@ -148,14 +153,14 @@ def spec_pages(fn):
     shown = "".join('<li><code>%s</code>%s</li>' % (esc(call), esc(note.lstrip("："))) for call, note in examples)
     out = '''
 <!-- spec: %s (made by tools/build.py) -->
-<section class="slide" aria-label="要写的函数：%s">
-  <h2 class="t r">要写的函数：<span style="font-family:var(--code)">%s</span></h2>
+<section class="slide" aria-label="要写的%s：%s">
+  <h2 class="t r">要写的%s：<span style="font-family:var(--code)">%s</span></h2>
   <div class="sig r d1"><small>名字和参数必须照写，测试按这个名字检查</small><code>%s</code></div>
   <ul class="spec r d2">%s</ul>
   <div class="examples r d3"><small>例子</small><ul>%s</ul></div>
   <div class="foot"></div>
 </section>
-''' % (fn["name"], esc(fn["name"]), esc(fn["name"]), esc(sig), rows, shown)
+''' % (fn["name"], what, esc(shown_name(fn)), what, esc(shown_name(fn)), esc(sig), rows, shown)
     if hints:
         out += '''
 <!-- spec hints: %s (made by tools/build.py) -->
@@ -164,7 +169,7 @@ def spec_pages(fn):
   <ul class="spec wide r d1">%s</ul>
   <div class="foot"></div>
 </section>
-''' % (fn["name"], esc(fn["name"]), esc(fn["name"]), "".join("<li>%s</li>" % code_text(h[3:]) for h in hints))
+''' % (fn["name"], esc(shown_name(fn)), esc(shown_name(fn)), "".join("<li>%s</li>" % code_text(h[3:]) for h in hints))
     return out
 
 
@@ -254,6 +259,9 @@ def answer_pages(proj, st):
             chunks.append((k, label, body[at:at + n]))
             at += n
         sig, close = fn[lang + "_sig"], ([] if lang == "py" else ["}"])
+        cut = len(sf.indent(sig))  # a method is shown without the class's indent
+        sig, body = sig[cut:], [line[cut:] for line in body]
+        chunks = [(k, label, [line[cut:] for line in lines]) for k, label, lines in chunks]
         # A long revealed answer (C++'s braces make it longer) goes on as many pages as it needs, a group or more each.
         parts = [chunks] if not reveal or reveal_size(sig, chunks, close, True, True) >= 24 else split_groups(sig, chunks, close)
         shown = 0
@@ -278,7 +286,7 @@ def answer_pages(proj, st):
             rules = "".join('<p class="say step s%d" style="margin-bottom:18px"><b>%d</b>　%s</p>' % (base + j, k + 1, esc(label))
                             for j, (k, label, _) in enumerate(part) if label)
             steps = base + len(part) - 1
-            title = esc(fn["name"]) + ("" if first else "（接上页）")
+            title = esc(shown_name(fn)) + ("" if first else "（接上页）")
             cover = ('<div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">'
                      '先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>') if first else ""
             say = '<p class="say step s%d" style="color:var(--ghost);font-size:34px">%s</p>' % (steps, code_text(fn.get(lang + "_say", fn["say"]))) if last else ""
@@ -318,7 +326,7 @@ def split_groups(sig, chunks, close):
 def slides(proj, name):
     text = (ROOT / name / "slides.html").read_text(encoding="utf-8")
     made = {"map": map_slide(proj), "run": run_slide(proj, starter_result(proj, ROOT / name, proj.STAGES[0]))}
-    made.update({"stage %d" % st["id"]: stage_title(proj, st) + "".join(spec_pages(fn) for fn in st["functions"]) for st in proj.STAGES})
+    made.update({"stage %d" % st["id"]: stage_title(proj, st) + "".join(spec_pages(fn, sf.unit(proj)) for fn in st["functions"]) for st in proj.STAGES})
     made.update({"answers %d" % st["id"]: answer_pages(proj, st) for st in proj.STAGES})
     for key, page in made.items():
         assert text.count("<!-- @%s -->" % key) == 1, "%s: slides.html needs <!-- @%s --> once" % (name, key)
@@ -432,12 +440,12 @@ def render_map(proj, name, pages):
     stages = []
     for st in proj.STAGES:
         n = st["id"]
-        fns = "".join("<code>%s</code>" % esc(fn["name"]) for fn in st["functions"])
+        fns = "".join("<code>%s</code>" % esc(shown_name(fn)) for fn in st["functions"])
         needs = "".join('<a href="%s%s/index.html">%s</a>' % (esc(SITE["basics"]), esc(f), esc(f)) for f, _ in sf.needs(st, LANGUAGE))
         stages.append('''<li><div class="n">%d</div><div><h3>%s</h3><p>%s</p><p class="fns">要写：%s</p><p class="needs">先学完：%s</p></div>
 <nav aria-label="第 %d 关"><a class="go" href="guide.html#stage-%d">开发文档</a><a href="slides/index.html#page-%d">放映这一关</a><a href="download/%s-stage%d.zip" download>下载 zip</a></nav></li>'''
                       % (n, esc(st["title"]), esc(st["goal"]), fns, needs, n, n, pages[n], name, n))
-    table = "".join("<tr><td><code>%s</code></td><td>%d</td><td>%s</td><td>%s</td></tr>" % ((esc(fn["name"]), st["id"]) + tuple(code_text(x) for x in given_and_back(fn)))
+    table = "".join("<tr><td><code>%s</code></td><td>%d</td><td>%s</td><td>%s</td></tr>" % ((esc(shown_name(fn)), st["id"]) + tuple(code_text(x) for x in given_and_back(fn)))
                     for st in proj.STAGES for fn in st["functions"])
     me = sf.names(LANGUAGE, proj, 1)
     body = '''
@@ -450,8 +458,8 @@ def render_map(proj, name, pages):
 </div></header>
 <main>
   <section><h2>项目地图</h2><ol class="route">%s</ol></section>
-  <section><h2>函数一览</h2><p>名字必须照写：老师的测试按这些名字检查。</p>
-    <table><thead><tr><th>函数</th><th>关</th><th>给它</th><th>还给你</th></tr></thead><tbody>%s</tbody></table></section>
+  <section><h2>%s一览</h2><p>名字必须照写：老师的测试按这些名字检查。</p>
+    <table><thead><tr><th>%s</th><th>关</th><th>给它</th><th>还给你</th></tr></thead><tbody>%s</tbody></table></section>
   <section><h2>给老师：准备 U 盘</h2><ol class="plain">
     <li>下载全部关卡的 zip，在电脑上解压。</li>
     <li>把解压出来的 <code>stage1</code> 到 <code>stage%d</code> 文件夹拷进 U 盘。拷文件夹本身，不要只拷 zip：在 zip 里直接运行会找不到同一个文件夹里的文件。</li>
@@ -461,7 +469,7 @@ def render_map(proj, name, pages):
   </ol></section>
 </main>
 ''' % (esc(proj.PROJECT["title"]), esc(proj.PROJECT["lead"]), esc(SITE["basics"]), esc(proj.PROJECT["start"][LANGUAGE]), esc(proj.PROJECT["start"][LANGUAGE]),
-       EDITORS[LANGUAGE], name, len(proj.STAGES), "\n".join(stages), table, len(proj.STAGES), name, esc(me[0]), esc(me[2]))
+       EDITORS[LANGUAGE], name, len(proj.STAGES), "\n".join(stages), sf.unit(proj), sf.unit(proj), table, len(proj.STAGES), name, esc(me[0]), esc(me[2]))
     return page_shell("%s · %s" % (proj.PROJECT["title"], SITE["title"]), body)
 
 

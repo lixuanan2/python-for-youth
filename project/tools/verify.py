@@ -88,11 +88,20 @@ PY_FORBIDDEN = {
 }
 
 
-def py_syntax(path):
+def own_methods(proj, cpp=False):
+    """A class project's own methods, which its answers call on objects (self.can_put(i), test.put(i, who))."""
+    if not sf.klass(proj):
+        return set()
+    return {fn.get("cpp_name", fn["name"]) if cpp else fn["name"] for st in proj.STAGES for fn in st["functions"]}
+
+
+def py_syntax(path, proj=None):
     found = []
+    own = own_methods(proj) if proj else set()
     for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
-        found += [what for t, what in PY_FORBIDDEN.items() if isinstance(node, t)]
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr not in PY_ALLOWED_METHODS:
+        # A class project is done after lessons 32 and 33: its answers are a class.
+        found += [what for t, what in PY_FORBIDDEN.items() if isinstance(node, t) and not (own and t is ast.ClassDef)]
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr not in PY_ALLOWED_METHODS | own:
             found.append("." + node.func.attr + "()")
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("ord", "chr", "list"):
             found.append(node.func.id + "()")
@@ -122,7 +131,7 @@ def check_python(name, proj, n):
             good("参考答案通过第 %d 关测试" % k)
         else:
             bad("第 %d 关参考答案没通过第 %d 关测试：%s\n%s" % (n, k, py_summary(out), out[-800:]))
-    found = py_syntax(answer_path(name, proj, n))
+    found = py_syntax(answer_path(name, proj, n), proj)
     if found:
         bad("第 %d 关参考答案用到没学过的：%s" % (n, ", ".join(found)))
     else:
@@ -141,9 +150,14 @@ CPP_FORBIDDEN = [
 CXX = os.environ.get("CXX", "g++")
 
 
-def cpp_syntax(path):
+def cpp_syntax(path, proj=None):
     code = "\n".join(l for l in path.read_text(encoding="utf-8").splitlines() if not l.strip().startswith("//"))
-    return sorted({what for rx, what in CPP_FORBIDDEN if re.search(rx, code)})
+    rules = CPP_FORBIDDEN
+    own = own_methods(proj, True) if proj else set()
+    if own:  # a class project (after C++ lessons 32, 33): a class, void methods and calls of its own methods are taught
+        rules = [(rx, what) for rx, what in rules if what not in ("类", "void（第 25 课）", "成员函数")]
+        rules.append((r"\.(?!(?:%s)\()\w+\(" % "|".join(sorted(own)), "成员函数"))
+    return sorted({what for rx, what in rules if re.search(rx, code)})
 
 
 def compile_cpp(src, d, std="c++98"):
@@ -178,7 +192,7 @@ def check_cpp(name, proj, n):
                 bad("第 %d 关参考答案没通过第 %d 关测试（%s）" % (n, k, std))
             elif std == "c++98":
                 good("参考答案通过第 %d 关测试（C++98、C++11 都编译）" % k)
-    found = cpp_syntax(answer_path(name, proj, n))
+    found = cpp_syntax(answer_path(name, proj, n), proj)
     if found:
         bad("第 %d 关参考答案用到没学过的：%s" % (n, ", ".join(found)))
     else:
@@ -193,6 +207,9 @@ def check_handover(name, proj):
     for n in range(1, len(proj.STAGES)):
         answer = answer_path(name, proj, n).read_text(encoding="utf-8")
         answer = answer[answer.index("\n", answer.index(sf.ANSWER_MARK)) + 1:].strip()
+        cls = sf.klass(proj)
+        if cls and LANGUAGE == "cpp":  # the answer closes the class; the next stage's file goes on inside it
+            answer = answer[:len(answer) - len("\n".join(cls["cpp_close"]))].strip()
         starter = (stage_dir(name, n + 1) / sf.names(LANGUAGE, proj, n + 1)[0]).read_text(encoding="utf-8")
         given = starter[starter.index("\n", starter.index(sf.PROVIDED_MARK)) + 1:starter.index(sf.your_mark(n + 1))].rsplit("\n", 1)[0].strip()
         if answer == given:
