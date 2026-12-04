@@ -28,7 +28,7 @@ def short(language):
     return "py" if language == "python" else "cpp"
 
 
-# A project whose students write one class, method by method (the second round, after lessons 32 and 33), says so in
+# A project whose students write one class, method by method (a project for after lessons 32 and 33), says so in
 # PROJECT["class"]: {"name": "Board", "py_open": ["class Board:"], "cpp_open": ["class Board {", "private:", …,
 # "public:"], "cpp_close": ["};"]}. Its methods are written like functions in "functions", with signatures indented
 # inside the class (py_sig "    def can_put(self, i):", cpp_sig "    bool canPut(int i) {" and "cpp_name": "canPut").
