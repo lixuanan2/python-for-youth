@@ -45,11 +45,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - name: project
+      # One command per step: on Windows the shell is PowerShell, which runs every line and reports only the last
+      # one's exit code, so a failing check.py on the line above verify.py went unnoticed.
+      - name: project check
         working-directory: project
-        run: |
-          python tools/check.py
-          python tools/verify.py
+        run: python tools/check.py
+      - name: project verify
+        working-directory: project
+        run: python tools/verify.py
 
   # What the browser job checks, from the files this push or pull request changed.
   plan:
