@@ -520,6 +520,7 @@ def zip_bytes(folders):
         for folder, files in folders.items():
             for file in sorted(files):
                 info = zipfile.ZipInfo("%s/%s" % (folder, file), ZIP_TIME)
+                info.create_system = 3  # Unix, as on Linux and macOS: Python writes 0 on Windows, and that one byte made the zip differ
                 info.external_attr = 0o644 << 16
                 z.writestr(info, sf.as_bytes(files[file]))
     return out.getvalue()
