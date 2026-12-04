@@ -62,26 +62,36 @@ class TestStage3(unittest.TestCase):
         self.assertEqual(b.winner(), 'O', "中间一竖 O 赢")
 
     def test_10(self):
+        """左边一竖 0 3 6 X 赢"""
+        b = Board("XO.XO.X..")
+        self.assertEqual(b.winner(), 'X', "左边一竖 0 3 6 X 赢")
+
+    def test_11(self):
+        """右边一竖 2 5 8 O 赢"""
+        b = Board("XXO.XO..O")
+        self.assertEqual(b.winner(), 'O', "右边一竖 2 5 8 O 赢")
+
+    def test_12(self):
         """斜线 0 4 8 X 赢"""
         b = Board("X...X...X")
         self.assertEqual(b.winner(), 'X', "斜线 0 4 8 X 赢")
 
-    def test_11(self):
+    def test_13(self):
         """斜线 2 4 6 O 赢"""
         b = Board("..O.O.O..")
         self.assertEqual(b.winner(), 'O', "斜线 2 4 6 O 赢")
 
-    def test_12(self):
+    def test_14(self):
         """最下面一横排 X 赢"""
         b = Board("......XXX")
         self.assertEqual(b.winner(), 'X', "最下面一横排 X 赢")
 
-    def test_13(self):
+    def test_15(self):
         """下满了也没人赢，是平局"""
         b = Board("XOXXOOOXX")
         self.assertEqual(b.winner(), '.', "下满了也没人赢，是平局")
 
-    def test_14(self):
+    def test_16(self):
         """空棋盘没人赢"""
         b = Board(".........")
         self.assertEqual(b.winner(), '.', "空棋盘没人赢")
