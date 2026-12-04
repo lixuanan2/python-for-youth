@@ -1,0 +1,179 @@
+<!-- @map -->
+
+<!-- what changes from round one -->
+<section class="slide lay-pair" aria-label="和第一轮有什么不同">
+  <h2 class="t r">同一个井字棋，这回用类来写</h2>
+  <div class="col">
+  <div class="slip r d1" style="width:820px;background:var(--night);color:#f4f2ec"><small style="color:var(--ghost)">第 4 关的 play.py：老师画的棋盘，下面是你的 __str__</small><pre style="font-size:32px;line-height:1.35"> X | O | 2
+---+---+---
+ 3 | X | 5
+---+---+---
+ 6 | 7 | 8
+你写的 __str__ 交回：
+XO.
+.X.
+...</pre></div>
+  </div>
+  <div class="col">
+  <div class="sheet3">
+    <div class="r d1" style="grid-template-columns:300px 1fr"><code>第一轮</code><span>can_put(board, 4)：棋盘到处传</span></div>
+    <div class="r d2" style="grid-template-columns:300px 1fr"><code>这一轮</code><span>b = Board(…)，b.can_put(4)：棋盘放在这一盘自己里面</span></div>
+    <div class="r d3" style="grid-template-columns:300px 1fr"><code>多出来的</code><span>getter、setter、__str__（第 33 课）</span></div>
+  </div>
+    <p class="say r d3">规则和第一轮一样，5 关一一对应。外面只用方法：测试和老师的前端都不直接碰 cells。</p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- @run -->
+
+<!-- @stage 1 -->
+
+<!-- think: one blueprint, two boards -->
+<section class="slide dark lay-think" aria-label="一起想：一张图纸，两盘棋">
+  <h2 class="t r">一起想：一张图纸，造两样东西</h2>
+  <div class="editor r d1" style="--fs:34px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>class Bag:
+    def __init__(self, things):
+        self.things = things
+    def get_things(self):
+        return self.things
+a = Bag("apple")
+b = Bag("pear")
+print(a.get_things(), b.get_things())</pre></div>
+  <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>apple pear</pre></div>
+  <p class="say r d3">造的时候给的东西，放进这一个自己的盒子；getter 把它交出来。Board 也一样：Board("X...O....") 造一盘，get_cells 交出整盘。</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: only methods from outside -->
+<section class="slide lay-quiz" aria-label="小测：外面怎么读一格">
+  <h2 class="t r">小测：老师的 play.py 想知道 4 号格是什么，该怎么写？</h2>
+  <div class="editor r d1" style="--fs:44px"><div class="tab">play.py 里</div>
+<pre class="code">b = Board("X...O....")
+print(???)</pre></div>
+  <div class="quiz r d2" data-right="1">
+    <button type="button" data-fb="Python 不拦你，可这样就是从外面直接碰 cells。说好了外面只用方法。"><i>1</i>b.cells[4]</button>
+    <button type="button" data-fb="答对了！外面只用方法：get_cell 交出第 4 格，是 'O'。"><i>2</i>b.get_cell(4)</button>
+    <button type="button" data-fb="get_cell 是这一盘的方法，要写 b. 在前面。"><i>3</i>get_cell(4)</button>
+    <button type="button" data-fb="Board 是图纸，不是哪一盘；要问的是 b 这一盘。"><i>4</i>Board.get_cell(4)</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 1 -->
+
+<!-- @stage 2 -->
+
+<!-- think: a method that asks another method -->
+<section class="slide dark lay-think" aria-label="一起想：方法里叫别的方法">
+  <h2 class="t r">一起想：先问能不能，再动手</h2>
+  <div class="editor r d1" style="--fs:36px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>class Lamp:
+    def __init__(self):
+        self.on = False
+    def can_switch_on(self):
+        return not self.on
+    def switch_on(self):
+        if not self.can_switch_on():
+            return False
+        self.on = True
+        return True
+
+a = Lamp()
+print(a.switch_on(), a.switch_on())</pre></div>
+  <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>True False</pre></div>
+  <p class="say r d3">方法里叫这一只的另一个方法，也写 self 加点。第一次开成了，交回 True；已经开着，开不了，交回 False，外面再说话。put 也是这样：先问 can_put，下得了才改。</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: put on a taken cell -->
+<section class="slide lay-quiz" aria-label="小测：下在有子的格">
+  <h2 class="t r">小测：下在已经有子的格，会怎样？</h2>
+  <div class="editor r d1" style="--fs:44px"><div class="tab">写好第 2 关以后</div>
+<pre class="code">b = Board("X........")
+print(b.put(0, 'O'))
+print(b.get_cells())</pre></div>
+  <div class="quiz r d2" data-right="2">
+    <button type="button" data-fb="0 号格已经有 X，can_put 说不能下，put 不会改。"><i>1</i>True 和 O........</button>
+    <button type="button" data-fb="下不了就什么都不改，不会擦掉 X。"><i>2</i>False 和 .........</button>
+    <button type="button" data-fb="答对了！can_put(0) 是 False，put 交回 False，这一盘不动。"><i>3</i>False 和 X........</button>
+    <button type="button" data-fb="put 不报错，下不了就交回 False，由外面说话。"><i>4</i>报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 2 -->
+
+<!-- @stage 3 -->
+
+<!-- quiz: forgetting self. -->
+<section class="slide lay-quiz" aria-label="小测：少写 self 加点">
+  <h2 class="t r">小测：winner 里少写了 self 加点，会怎样？</h2>
+  <div class="editor r d1" style="--fs:40px"><div class="tab">demo.py</div>
+<pre class="code" data-demo data-error="NameError">class Pair:
+    def same(self):
+        return True
+    def check(self):
+        return same()
+
+print(Pair().check())</pre></div>
+  <div class="quiz r d2" data-right="3">
+    <button type="button" data-fb="same 是 Pair 的方法，外面没有叫 same 的函数。"><i>1</i>输出 True</button>
+    <button type="button" data-fb="Python 不会悄悄什么也不做。"><i>2</i>什么也不输出</button>
+    <button type="button" data-fb="不是 False：根本找不到 same。"><i>3</i>输出 False</button>
+    <button type="button" data-fb="答对了！方法里叫这一只的另一个方法，要写 self.same()。winner 里也要写 self.line_owner(…)。"><i>4</i>报 NameError</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 3 -->
+
+<!-- @stage 4 -->
+
+<!-- think: __str__ in several lines -->
+<section class="slide dark lay-think" aria-label="一起想：交回好几行">
+  <h2 class="t r">一起想：__str__ 怎么交回好几行？</h2>
+  <div class="editor r d1" style="--fs:28px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>class Card:
+    def __init__(self, s):
+        self.s = s
+    def __str__(self):
+        return self.s[0:2] + "\n" + self.s[2:4]
+print(Card("abcd"))</pre></div>
+  <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>ab
+cd</pre></div>
+  <p class="say r d3">"\n" 写在字符串里就是换行，第 30 课写文件时用过。print 一个对象，打出来的就是 __str__ 交回的那几行。</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 4 -->
+
+<!-- @stage 5 -->
+
+<!-- think: the same board, or a new one -->
+<section class="slide dark lay-think" aria-label="一起想：同一盘，还是再造一盘">
+  <h2 class="t r">一起想：试着下，要在哪一盘上试？</h2>
+  <div class="editor r d1" style="--fs:40px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>class Pot:
+    def __init__(self, coins):
+        self.coins = coins
+
+a = Pot(3)
+same = a
+copy = Pot(3)
+same.coins = 10
+print(a.coins, copy.coins)</pre></div>
+  <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>10 3</pre></div>
+  <p class="say r d3">same = a 不会再造一个，改 same 就是改 a（第 32 课 c = a）。wins_with 试着下，要用 Board(self.cells) 再造一盘，原来这盘才不会被改掉。</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 5 -->
