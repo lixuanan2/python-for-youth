@@ -53,22 +53,30 @@ class TestStage3(unittest.TestCase):
         self.assertEqual(winner(".O..O..O."), 'O', "中间一竖 O 赢")
 
     def test_10(self):
+        """左边一竖 0 3 6 X 赢"""
+        self.assertEqual(winner("XO.XO.X.."), 'X', "左边一竖 0 3 6 X 赢")
+
+    def test_11(self):
+        """右边一竖 2 5 8 O 赢"""
+        self.assertEqual(winner("XXO.XO..O"), 'O', "右边一竖 2 5 8 O 赢")
+
+    def test_12(self):
         """斜线 0 4 8 X 赢"""
         self.assertEqual(winner("X...X...X"), 'X', "斜线 0 4 8 X 赢")
 
-    def test_11(self):
+    def test_13(self):
         """斜线 2 4 6 O 赢"""
         self.assertEqual(winner("..O.O.O.."), 'O', "斜线 2 4 6 O 赢")
 
-    def test_12(self):
+    def test_14(self):
         """最下面一横排 X 赢"""
         self.assertEqual(winner("......XXX"), 'X', "最下面一横排 X 赢")
 
-    def test_13(self):
+    def test_15(self):
         """下满了也没人赢，是平局"""
         self.assertEqual(winner("XOXXOOOXX"), '.', "下满了也没人赢，是平局")
 
-    def test_14(self):
+    def test_16(self):
         """空棋盘没人赢"""
         self.assertEqual(winner("........."), '.', "空棋盘没人赢")
 

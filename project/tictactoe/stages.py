@@ -201,6 +201,8 @@ STAGES = [
             ("winner", ["...XXX.O."], ch("X"), "第二横排 X 赢"),
             ("winner", ["O.XO.XX.."], ch("."), "差一点但没人赢"),
             ("winner", [".O..O..O."], ch("O"), "中间一竖 O 赢"),
+            ("winner", ["XO.XO.X.."], ch("X"), "左边一竖 0 3 6 X 赢"),
+            ("winner", ["XXO.XO..O"], ch("O"), "右边一竖 2 5 8 O 赢"),
             ("winner", ["X...X...X"], ch("X"), "斜线 0 4 8 X 赢"),
             ("winner", ["..O.O.O.."], ch("O"), "斜线 2 4 6 O 赢"),
             ("winner", ["......XXX"], ch("X"), "最下面一横排 X 赢"),
