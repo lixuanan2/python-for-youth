@@ -110,11 +110,20 @@ class Board:
         #       str(Board(".........")) 还 "...\n...\n..."
         return self.cells[0:3] + "\n" + self.cells[3:6] + "\n" + self.cells[6:9]
 
+    def wins_with(self, i, who):
+        # 给它：格子编号 i，棋子 who
+        # 还给你：who 下在第 i 格，会不会马上赢，True 或 False；这一盘棋不变
+        # 提示：用 Board(self.cells) 再造一盘，在新的那盘上 put，再看它的 winner() 是不是 who
+        # 例子：b = Board("XX.OO....")，b.wins_with(2, 'X') 还 True，b.wins_with(5, 'X') 还 False
+        #       试完以后 b.get_cells() 还是 "XX.OO...."
+        test = Board(self.cells)
+        test.put(i, who)
+        return test.winner() == who
+
     def computer_move(self):
         # 还给你：电脑要下的格子编号（0 到 8）；不改这一盘棋
         # 规则和第一轮一样，按顺序：1. 自己下哪一格就赢，下那格；2. 对方下哪一格就赢，堵那格；3. 不然下编号最小的空格
-        # 提示：用 self.turn() 知道自己是谁；试一格时用 Board(self.cells) 再造一盘，在新的那盘上 put，再看它的 winner()
-        # 提示：能赢和该堵可以用一个 for who in [me, other] 套住 for i in range(9)
+        # 提示：用 self.turn() 知道自己是谁；“下这一格会不会赢”就问你的 wins_with
         # 例子：b = Board("XX.OO....")，b.computer_move() 还 2（轮到 X，下 2 就赢）
         #       b = Board("XX..O....")，b.computer_move() 还 2（轮到 O，堵住 2）
         #       b = Board("X........")，b.computer_move() 还 1（下第一个空格）
@@ -123,13 +132,14 @@ class Board:
         if me == 'X':
             other = 'O'
         move = -1
-        for who in [me, other]:
-            for i in range(9):
-                if move == -1 and self.can_put(i):
-                    test = Board(self.cells)
-                    test.put(i, who)
-                    if test.winner() == who:
-                        move = i
+        for i in range(9):
+            if move == -1 and self.can_put(i):
+                if self.wins_with(i, me):
+                    move = i
+        for i in range(9):
+            if move == -1 and self.can_put(i):
+                if self.wins_with(i, other):
+                    move = i
         for i in range(9):
             if move == -1 and self.can_put(i):
                 move = i

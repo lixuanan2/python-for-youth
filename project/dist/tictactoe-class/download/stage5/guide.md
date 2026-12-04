@@ -35,7 +35,7 @@
 | 2 | 下一步棋 | `set_cell`、`put` | 33-classes-2、05-logic、12-string-basics |
 | 3 | 谁赢了 | `line_owner`、`winner` | 05-logic、10-list-basics、11-list-loop、33-classes-2 |
 | 4 | 下满没有、轮到谁、画出来 | `is_full`、`turn`、`__str__` | 08-loop-tally、13-string-methods、30-files、33-classes-2 |
-| 5 | 电脑来下 | `computer_move` | 18-nested-loops、32-classes、33-classes-2 |
+| 5 | 电脑来下 | `wins_with`、`computer_move` | 06-for-loop、32-classes、33-classes-2 |
 
 类名、方法名和参数必须照这份文档写，一个字母也不能改：老师的测试按这些名字检查。
 
@@ -288,13 +288,28 @@ def __str__(self):
 
 ## 第 5 关：电脑来下
 
-让电脑下棋：能赢就赢，该堵就堵，不然下第一个空格。试的时候再造一盘，原来这盘不动。
+先写“试一格”：下这一格会不会赢，试的时候再造一盘，原来这盘不动；再用它让电脑下棋：能赢就赢，该堵就堵，不然下第一个空格。
 
-- **要先学完**：18-nested-loops（循环嵌套）、32-classes（类（上）（再造一个））、33-classes-2（类（下））
-- **大约要多久**：约 1 节课；做完就能和电脑下
+- **要先学完**：06-for-loop（for 循环）、32-classes（类（上）（再造一个））、33-classes-2（类（下）（方法里叫别的方法））
+- **大约要多久**：约 1 节课；两个方法，做完就能和电脑下
 - **文件夹**：`stage5`，测试是 `test_stage5.py`
 
 **小心**：试着下的时候要再造一盘：`Board(self.cells)`。直接拿 `self` 来试的话，试的和真的是同一盘（第 32 课 `c = a` 是同一只），一试就把真的棋盘改掉了。测试会查 `computer_move` 以后棋盘没变。
+
+### `wins_with`
+
+```python
+def wins_with(self, i, who):
+```
+
+- 给它：格子编号 i，棋子 who
+- 还给你：who 下在第 i 格，会不会马上赢，True 或 False；这一盘棋不变
+- 提示：用 Board(self.cells) 再造一盘，在新的那盘上 put，再看它的 winner() 是不是 who
+
+例子：
+
+- `b = Board("XX.OO....")，b.wins_with(2, 'X') 还 True，b.wins_with(5, 'X') 还 False`
+- `试完以后 b.get_cells() 还是 "XX.OO...."`
 
 ### `computer_move`
 
@@ -304,8 +319,7 @@ def computer_move(self):
 
 - 还给你：电脑要下的格子编号（0 到 8）；不改这一盘棋
 - 规则和第一轮一样，按顺序：1. 自己下哪一格就赢，下那格；2. 对方下哪一格就赢，堵那格；3. 不然下编号最小的空格
-- 提示：用 self.turn() 知道自己是谁；试一格时用 Board(self.cells) 再造一盘，在新的那盘上 put，再看它的 winner()
-- 提示：能赢和该堵可以用一个 for who in [me, other] 套住 for i in range(9)
+- 提示：用 self.turn() 知道自己是谁；“下这一格会不会赢”就问你的 wins_with
 
 例子：
 
@@ -317,4 +331,4 @@ def computer_move(self):
 
 **网页版**：运行 `play_web.py`，浏览器会打开一个网页。“你先下”“电脑先下”两个按钮解锁了：电脑的每一步都是你的 `computer_move` 选的。
 
-**做完了？想一想**：把 computer_move 里再造一盘的那一行，改成直接拿 self 来试，再跑测试，哪几条不过了？为什么？（想完改回来。）
+**做完了？想一想**：把 wins_with 里再造一盘的那一行，改成直接拿 self 来试，再跑测试，哪几条不过了？为什么？（想完改回来。）

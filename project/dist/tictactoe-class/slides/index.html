@@ -811,7 +811,7 @@ dialog p{color:var(--muted);font-size:15px}
 <section id="page-1" class="slide active visible" aria-label="井字棋·类版：项目地图" data-chapter="地图">
   <p class="abs r" style="left:96px;top:96px;font:400 36px var(--code);color:var(--muted)"># 项目课 · 井字棋·类版</p>
   <h2 class="abs r" style="left:96px;top:160px;font:800 96px/1.2 var(--text)">井字棋·类版：5 关</h2>
-  <div class="sheet3 route" style="top:330px"><div class="r d1" style="grid-template-columns:330px 1fr 560px"><code>第 1 关</code><span>摆好一盘棋</span><span class="fn">__init__、get_cells、get_cell、can_put</span></div><div class="r d1" style="grid-template-columns:330px 1fr 560px"><code>第 2 关</code><span>下一步棋</span><span class="fn">set_cell、put</span></div><div class="r d2" style="grid-template-columns:330px 1fr 560px"><code>第 3 关</code><span>谁赢了</span><span class="fn">line_owner、winner</span></div><div class="r d2" style="grid-template-columns:330px 1fr 560px"><code>第 4 关</code><span>下满没有、轮到谁、画出来</span><span class="fn">is_full、turn、__str__</span></div><div class="r d3" style="grid-template-columns:330px 1fr 560px"><code>第 5 关</code><span>电脑来下</span><span class="fn">computer_move</span></div></div>
+  <div class="sheet3 route" style="top:330px"><div class="r d1" style="grid-template-columns:330px 1fr 560px"><code>第 1 关</code><span>摆好一盘棋</span><span class="fn">__init__、get_cells、get_cell、can_put</span></div><div class="r d1" style="grid-template-columns:330px 1fr 560px"><code>第 2 关</code><span>下一步棋</span><span class="fn">set_cell、put</span></div><div class="r d2" style="grid-template-columns:330px 1fr 560px"><code>第 3 关</code><span>谁赢了</span><span class="fn">line_owner、winner</span></div><div class="r d2" style="grid-template-columns:330px 1fr 560px"><code>第 4 关</code><span>下满没有、轮到谁、画出来</span><span class="fn">is_full、turn、__str__</span></div><div class="r d3" style="grid-template-columns:330px 1fr 560px"><code>第 5 关</code><span>电脑来下</span><span class="fn">wins_with、computer_move</span></div></div>
   <p class="abs say r d3" style="left:96px;top:900px;width:1728px;color:var(--muted)">每关写Board 的几个方法，名字照开发文档写。测试全过，就进下一关。</p>
   <div class="foot"></div>
 </section>
@@ -1191,44 +1191,63 @@ cd</pre></div>
 <section id="page-36" class="slide dark" data-stage="5" aria-label="第 5 关：电脑来下" data-chapter="第 5 关">
   <p class="abs r" style="left:96px;top:96px;font:400 36px var(--code);color:var(--ghost)"># 井字棋·类版 · 第 5 关 / 共 5 关</p>
   <h2 class="abs r d1" style="left:96px;top:170px;font:800 110px/1.2 var(--text)">电脑来下</h2>
-  <p class="abs r d1" style="left:96px;top:330px;width:1728px;font:700 44px/1.5 var(--text)">让电脑下棋：能赢就赢，该堵就堵，不然下第一个空格。试的时候再造一盘，原来这盘不动。</p>
+  <p class="abs r d1" style="left:96px;top:330px;width:1728px;font:700 44px/1.5 var(--text)">先写“试一格”：下这一格会不会赢，试的时候再造一盘，原来这盘不动；再用它让电脑下棋：能赢就赢，该堵就堵，不然下第一个空格。</p>
   <p class="abs r d2" style="left:96px;top:450px;font:400 32px var(--text);color:var(--ghost)">要先学完（点开是基础课件，要联网）：</p>
-  <div class="needs r d2" style="top:510px"><a class="need" href="https://lixuanan2.github.io/python-for-youth/basics/18-nested-loops/index.html" target="_blank" rel="noopener noreferrer"><b>18-nested-loops</b><span>循环嵌套</span></a><a class="need" href="https://lixuanan2.github.io/python-for-youth/basics/32-classes/index.html" target="_blank" rel="noopener noreferrer"><b>32-classes</b><span>类（上）（再造一个）</span></a><a class="need" href="https://lixuanan2.github.io/python-for-youth/basics/33-classes-2/index.html" target="_blank" rel="noopener noreferrer"><b>33-classes-2</b><span>类（下）</span></a></div>
+  <div class="needs r d2" style="top:510px"><a class="need" href="https://lixuanan2.github.io/python-for-youth/basics/06-for-loop/index.html" target="_blank" rel="noopener noreferrer"><b>06-for-loop</b><span>for 循环</span></a><a class="need" href="https://lixuanan2.github.io/python-for-youth/basics/32-classes/index.html" target="_blank" rel="noopener noreferrer"><b>32-classes</b><span>类（上）（再造一个）</span></a><a class="need" href="https://lixuanan2.github.io/python-for-youth/basics/33-classes-2/index.html" target="_blank" rel="noopener noreferrer"><b>33-classes-2</b><span>类（下）（方法里叫别的方法）</span></a></div>
+  <div class="foot"></div>
+</section>
+
+<!-- spec: wins_with (made by tools/build.py) -->
+<section id="page-37" class="slide" aria-label="要写的方法：wins_with">
+  <h2 class="t r">要写的方法：<span style="font-family:var(--code)">wins_with</span></h2>
+  <div class="sig r d1"><small>名字和参数必须照写，测试按这个名字检查</small><code>def wins_with(self, i, who):</code></div>
+  <ul class="spec r d2"><li>给它：格子编号 i，棋子 who</li><li>还给你：who 下在第 i 格，会不会马上赢，True 或 False；这一盘棋不变</li><li>提示：用 Board(self.cells) 再造一盘，在新的那盘上 put，再看它的 winner() 是不是 who</li></ul>
+  <div class="examples r d3"><small>例子</small><ul><li><code>b = Board(&quot;XX.OO....&quot;)，b.wins_with(2, 'X') 还 True，b.wins_with(5, 'X') 还 False</code></li><li><code>试完以后 b.get_cells() 还是 &quot;XX.OO....&quot;</code></li></ul></div>
   <div class="foot"></div>
 </section>
 
 <!-- spec: computer_move (made by tools/build.py) -->
-<section id="page-37" class="slide" aria-label="要写的方法：computer_move">
+<section id="page-38" class="slide" aria-label="要写的方法：computer_move">
   <h2 class="t r">要写的方法：<span style="font-family:var(--code)">computer_move</span></h2>
   <div class="sig r d1"><small>名字和参数必须照写，测试按这个名字检查</small><code>def computer_move(self):</code></div>
-  <ul class="spec r d2"><li>还给你：电脑要下的格子编号（0 到 8）；不改这一盘棋</li><li>规则和第一轮一样，按顺序：1. 自己下哪一格就赢，下那格；2. 对方下哪一格就赢，堵那格；3. 不然下编号最小的空格</li><li>提示：用 self.turn() 知道自己是谁；试一格时用 Board(self.cells) 再造一盘，在新的那盘上 put，再看它的 winner()</li><li>提示：能赢和该堵可以用一个 for who in [me, other] 套住 for i in range(9)</li></ul>
+  <ul class="spec r d2"><li>还给你：电脑要下的格子编号（0 到 8）；不改这一盘棋</li><li>规则和第一轮一样，按顺序：1. 自己下哪一格就赢，下那格；2. 对方下哪一格就赢，堵那格；3. 不然下编号最小的空格</li><li>提示：用 self.turn() 知道自己是谁；“下这一格会不会赢”就问你的 wins_with</li></ul>
   <div class="examples r d3"><small>例子</small><ul><li><code>b = Board(&quot;XX.OO....&quot;)，b.computer_move() 还 2</code>轮到 X，下 2 就赢</li><li><code>b = Board(&quot;XX..O....&quot;)，b.computer_move() 还 2</code>轮到 O，堵住 2</li><li><code>b = Board(&quot;X........&quot;)，b.computer_move() 还 1</code>下第一个空格</li></ul></div>
   <div class="foot"></div>
 </section>
 
 <!-- think: the same board, or a new one -->
-<section id="page-38" class="slide dark lay-think" aria-label="一起想：同一盘，还是再造一盘">
+<section id="page-39" class="slide dark lay-think" aria-label="一起想：同一盘，还是再造一盘">
   <h2 class="t r">一起想：试着下，要在哪一盘上试？</h2>
   <div class="editor r d1" style="--fs:40px"><div class="tab">demo.py</div>
 <pre class="code" data-demo><span class="ln">class Pot:</span><span class="ln">    <span class="k">def</span> <span class="f">__init__</span>(self, coins):</span><span class="ln">        self.coins = coins</span><span class="ln"></span><span class="ln">a = <span class="f">Pot</span>(<span class="m">3</span>)</span><span class="ln">same = a</span><span class="ln">copy = <span class="f">Pot</span>(<span class="m">3</span>)</span><span class="ln">same.coins = <span class="m">10</span></span><span class="ln"><span class="f">print</span>(a.coins, copy.coins)</span></pre></div>
   <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>10 3</pre></div>
-  <p class="say r d3">same = a 不会再造一个，改 same 就是改 a（第 32 课 c = a）。computer_move 试着下，要用 Board(self.cells) 再造一盘，原来这盘才不会被改掉。</p>
+  <p class="say r d3">same = a 不会再造一个，改 same 就是改 a（第 32 课 c = a）。wins_with 试着下，要用 Board(self.cells) 再造一盘，原来这盘才不会被改掉。</p>
   <a class="ide r d3">▶ 在 IDE 打开</a>
   <div class="foot"></div>
 </section>
 
+<!-- answer: wins_with (made by tools/build.py) -->
+<section id="page-40" class="slide dark" aria-label="参考答案：wins_with" data-answer="wins_with" data-steps="2" data-at="2">
+  <h2 class="t">参考答案：<span style="font-family:var(--code)">wins_with</span></h2>
+  <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
+  <div class="editor step s2" style="left:96px;top:200px;width:1180px;--fs:44px"><div class="tab">tictactoe.py</div>
+<pre class="code"><span class="ln step s2"><span class="k">def</span> <span class="f">wins_with</span>(self, i, who):</span><span class="ln step s2">    test = <span class="f">Board</span>(self.cells)</span><span class="ln step s2">    test.<span class="f">put</span>(i, who)</span><span class="ln step s2">    <span class="k">return</span> test.<span class="f">winner</span>() == who</span></pre></div>
+  <div class="abs" style="left:1340px;top:220px;width:484px"><p class="say step s2" style="color:var(--ghost);font-size:34px">在再造的一盘上试：放上去，看它的 winner 是不是 who。原来这盘不动。</p></div>
+  <div class="foot"></div>
+</section>
+
 <!-- answer: computer_move (made by tools/build.py) -->
-<section id="page-39" class="slide dark" aria-label="参考答案：computer_move" data-answer="computer_move" data-steps="4" data-at="4">
+<section id="page-41" class="slide dark" aria-label="参考答案：computer_move" data-answer="computer_move" data-steps="5" data-at="5">
   <h2 class="t">参考答案：<span style="font-family:var(--code)">computer_move</span></h2>
   <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
-  <div class="editor step s2" style="left:96px;top:180px;width:1180px;--fs:26px"><div class="tab">tictactoe.py</div>
-<pre class="code"><span class="ln step s2"><span class="k">def</span> <span class="f">computer_move</span>(self):</span><span class="ln step s2">    me = self.<span class="f">turn</span>()</span><span class="ln step s2">    other = <span class="s">'X'</span></span><span class="ln step s2">    <span class="k">if</span> me == <span class="s">'X'</span>:</span><span class="ln step s2">        other = <span class="s">'O'</span></span><span class="ln step s2">    move = -<span class="m">1</span></span><span class="ln step s3">    <span class="k">for</span> who <span class="k">in</span> [me, other]:</span><span class="ln step s3">        <span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">9</span>):</span><span class="ln step s3">            <span class="k">if</span> move == -<span class="m">1</span> <span class="k">and</span> self.<span class="f">can_put</span>(i):</span><span class="ln step s3">                test = <span class="f">Board</span>(self.cells)</span><span class="ln step s3">                test.<span class="f">put</span>(i, who)</span><span class="ln step s3">                <span class="k">if</span> test.<span class="f">winner</span>() == who:</span><span class="ln step s3">                    move = i</span><span class="ln step s4">    <span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">9</span>):</span><span class="ln step s4">        <span class="k">if</span> move == -<span class="m">1</span> <span class="k">and</span> self.<span class="f">can_put</span>(i):</span><span class="ln step s4">            move = i</span><span class="ln step s4">    <span class="k">return</span> move</span></pre></div>
-  <div class="abs" style="left:1340px;top:220px;width:484px"><p class="say step s2" style="margin-bottom:18px"><b>1</b>　先看自己是谁</p><p class="say step s3" style="margin-bottom:18px"><b>2</b>　能赢就赢，该堵就堵</p><p class="say step s4" style="margin-bottom:18px"><b>3</b>　下第一个空格</p><p class="say step s4" style="color:var(--ghost);font-size:34px">试一格就是再造一盘、put、winner 连着用。move 一直是 -1，说明还没找到。</p></div>
+  <div class="editor step s2" style="left:96px;top:180px;width:1180px;--fs:24px"><div class="tab">tictactoe.py</div>
+<pre class="code"><span class="ln step s2"><span class="k">def</span> <span class="f">computer_move</span>(self):</span><span class="ln step s2">    me = self.<span class="f">turn</span>()</span><span class="ln step s2">    other = <span class="s">'X'</span></span><span class="ln step s2">    <span class="k">if</span> me == <span class="s">'X'</span>:</span><span class="ln step s2">        other = <span class="s">'O'</span></span><span class="ln step s2">    move = -<span class="m">1</span></span><span class="ln step s3">    <span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">9</span>):</span><span class="ln step s3">        <span class="k">if</span> move == -<span class="m">1</span> <span class="k">and</span> self.<span class="f">can_put</span>(i):</span><span class="ln step s3">            <span class="k">if</span> self.<span class="f">wins_with</span>(i, me):</span><span class="ln step s3">                move = i</span><span class="ln step s4">    <span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">9</span>):</span><span class="ln step s4">        <span class="k">if</span> move == -<span class="m">1</span> <span class="k">and</span> self.<span class="f">can_put</span>(i):</span><span class="ln step s4">            <span class="k">if</span> self.<span class="f">wins_with</span>(i, other):</span><span class="ln step s4">                move = i</span><span class="ln step s5">    <span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="m">9</span>):</span><span class="ln step s5">        <span class="k">if</span> move == -<span class="m">1</span> <span class="k">and</span> self.<span class="f">can_put</span>(i):</span><span class="ln step s5">            move = i</span><span class="ln step s5">    <span class="k">return</span> move</span></pre></div>
+  <div class="abs" style="left:1340px;top:220px;width:484px"><p class="say step s2" style="margin-bottom:18px"><b>1</b>　先看自己是谁</p><p class="say step s3" style="margin-bottom:18px"><b>2</b>　能赢就赢</p><p class="say step s4" style="margin-bottom:18px"><b>3</b>　该堵就堵</p><p class="say step s5" style="margin-bottom:18px"><b>4</b>　下第一个空格</p><p class="say step s5" style="color:var(--ghost);font-size:34px">和第一轮一样三段：能赢就赢、该堵就堵、下第一个空格。试一格就用 self.wins_with。</p></div>
   <div class="foot"></div>
 </section>
 
 <!-- made by tools/build.py -->
-<section id="page-40" class="slide dark thanks" aria-label="谢谢">
+<section id="page-42" class="slide dark thanks" aria-label="谢谢">
   <h2 class="abs r" style="left:96px;top:130px;font:800 200px/1.2 var(--text)">一关一关来！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">井字棋·类版的 5 关都在开发文档里，测试全过就进下一关。</p>
   <a class="go-next r d2" style="top:620px" href="../index.html">回到项目地图</a>

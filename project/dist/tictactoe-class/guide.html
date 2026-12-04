@@ -88,7 +88,7 @@ footer{max-width:1180px;margin:0 auto;padding:30px 32px 56px;color:var(--muted);
 <p>规则和第一轮井字棋一样，建议先做完第一轮。这回不再到处传棋盘字符串：</p>
 <ul><li><code>class Board:</code> 是一张图纸，<code>Board(&quot;X...O....&quot;)</code> 照它造一盘棋，造的时候把棋盘放进这一盘的属性 <code>cells</code>。</li><li>你要写的都是 <code>Board</code> 的方法，第一个参数是 <code>self</code>，就是“这一盘”。</li><li>外面只用方法：读棋盘用 <code>get_cells</code>、<code>get_cell</code>，改棋盘用 <code>set_cell</code>、<code>put</code>。老师的测试和前端也只用方法，不直接碰 <code>cells</code>。</li><li>造的时候老师给的局面都是对的；改棋盘要走 <code>set_cell</code> 或 <code>put</code>，检查只写在 <code>set_cell</code> 里。</li></ul>
 <h2>一关一关来</h2>
-<table><thead><tr><th>关</th><th>做什么</th><th>要写的方法</th><th>要先学完</th></tr></thead><tbody><tr><td>1</td><td>摆好一盘棋</td><td><code>__init__</code>、<code>get_cells</code>、<code>get_cell</code>、<code>can_put</code></td><td>32-classes、04-conditions、05-logic、12-string-basics</td></tr><tr><td>2</td><td>下一步棋</td><td><code>set_cell</code>、<code>put</code></td><td>33-classes-2、05-logic、12-string-basics</td></tr><tr><td>3</td><td>谁赢了</td><td><code>line_owner</code>、<code>winner</code></td><td>05-logic、10-list-basics、11-list-loop、33-classes-2</td></tr><tr><td>4</td><td>下满没有、轮到谁、画出来</td><td><code>is_full</code>、<code>turn</code>、<code>__str__</code></td><td>08-loop-tally、13-string-methods、30-files、33-classes-2</td></tr><tr><td>5</td><td>电脑来下</td><td><code>computer_move</code></td><td>18-nested-loops、32-classes、33-classes-2</td></tr></tbody></table>
+<table><thead><tr><th>关</th><th>做什么</th><th>要写的方法</th><th>要先学完</th></tr></thead><tbody><tr><td>1</td><td>摆好一盘棋</td><td><code>__init__</code>、<code>get_cells</code>、<code>get_cell</code>、<code>can_put</code></td><td>32-classes、04-conditions、05-logic、12-string-basics</td></tr><tr><td>2</td><td>下一步棋</td><td><code>set_cell</code>、<code>put</code></td><td>33-classes-2、05-logic、12-string-basics</td></tr><tr><td>3</td><td>谁赢了</td><td><code>line_owner</code>、<code>winner</code></td><td>05-logic、10-list-basics、11-list-loop、33-classes-2</td></tr><tr><td>4</td><td>下满没有、轮到谁、画出来</td><td><code>is_full</code>、<code>turn</code>、<code>__str__</code></td><td>08-loop-tally、13-string-methods、30-files、33-classes-2</td></tr><tr><td>5</td><td>电脑来下</td><td><code>wins_with</code>、<code>computer_move</code></td><td>06-for-loop、32-classes、33-classes-2</td></tr></tbody></table>
 <p>类名、方法名和参数必须照这份文档写，一个字母也不能改：老师的测试按这些名字检查。</p>
 <h2>每关的文件夹</h2>
 <p>每关一个文件夹（<code>stage1</code> 到 <code>stage5</code>），老师用 U 盘发。打开哪一关，就用编辑器打开那一个文件夹。</p>
@@ -180,17 +180,22 @@ footer{max-width:1180px;margin:0 auto;padding:30px 32px 56px;color:var(--muted);
 <p><b>网页版</b>：运行 <code>play_web.py</code>，浏览器会打开一个网页。“轮到 X”“平局”改由你的 <code>turn</code> 和 <code>is_full</code> 说了算。</p>
 <p><b>做完了？想一想</b>：把 __str__ 改成画第一轮终端版那样带 | 和 --- 的棋盘，测试会怎样？为什么老师的测试只要最朴素的三行？（想完改回来。）</p>
 <h2 id="stage-5">第 5 关：电脑来下</h2>
-<p>让电脑下棋：能赢就赢，该堵就堵，不然下第一个空格。试的时候再造一盘，原来这盘不动。</p>
-<ul><li><b>要先学完</b>：18-nested-loops（循环嵌套）、32-classes（类（上）（再造一个））、33-classes-2（类（下））</li><li><b>大约要多久</b>：约 1 节课；做完就能和电脑下</li><li><b>文件夹</b>：<code>stage5</code>，测试是 <code>test_stage5.py</code></li></ul>
+<p>先写“试一格”：下这一格会不会赢，试的时候再造一盘，原来这盘不动；再用它让电脑下棋：能赢就赢，该堵就堵，不然下第一个空格。</p>
+<ul><li><b>要先学完</b>：06-for-loop（for 循环）、32-classes（类（上）（再造一个））、33-classes-2（类（下）（方法里叫别的方法））</li><li><b>大约要多久</b>：约 1 节课；两个方法，做完就能和电脑下</li><li><b>文件夹</b>：<code>stage5</code>，测试是 <code>test_stage5.py</code></li></ul>
 <p><b>小心</b>：试着下的时候要再造一盘：<code>Board(self.cells)</code>。直接拿 <code>self</code> 来试的话，试的和真的是同一盘（第 32 课 <code>c = a</code> 是同一只），一试就把真的棋盘改掉了。测试会查 <code>computer_move</code> 以后棋盘没变。</p>
+<h3><code>wins_with</code></h3>
+<pre>def wins_with(self, i, who):</pre>
+<ul><li>给它：格子编号 i，棋子 who</li><li>还给你：who 下在第 i 格，会不会马上赢，True 或 False；这一盘棋不变</li><li>提示：用 Board(self.cells) 再造一盘，在新的那盘上 put，再看它的 winner() 是不是 who</li></ul>
+<p>例子：</p>
+<ul><li><code>b = Board(&quot;XX.OO....&quot;)，b.wins_with(2, 'X') 还 True，b.wins_with(5, 'X') 还 False</code></li><li><code>试完以后 b.get_cells() 还是 &quot;XX.OO....&quot;</code></li></ul>
 <h3><code>computer_move</code></h3>
 <pre>def computer_move(self):</pre>
-<ul><li>还给你：电脑要下的格子编号（0 到 8）；不改这一盘棋</li><li>规则和第一轮一样，按顺序：1. 自己下哪一格就赢，下那格；2. 对方下哪一格就赢，堵那格；3. 不然下编号最小的空格</li><li>提示：用 self.turn() 知道自己是谁；试一格时用 Board(self.cells) 再造一盘，在新的那盘上 put，再看它的 winner()</li><li>提示：能赢和该堵可以用一个 for who in [me, other] 套住 for i in range(9)</li></ul>
+<ul><li>还给你：电脑要下的格子编号（0 到 8）；不改这一盘棋</li><li>规则和第一轮一样，按顺序：1. 自己下哪一格就赢，下那格；2. 对方下哪一格就赢，堵那格；3. 不然下编号最小的空格</li><li>提示：用 self.turn() 知道自己是谁；“下这一格会不会赢”就问你的 wins_with</li></ul>
 <p>例子：</p>
 <ul><li><code>b = Board(&quot;XX.OO....&quot;)，b.computer_move() 还 2</code>：轮到 X，下 2 就赢</li><li><code>b = Board(&quot;XX..O....&quot;)，b.computer_move() 还 2</code>：轮到 O，堵住 2</li><li><code>b = Board(&quot;X........&quot;)，b.computer_move() 还 1</code>：下第一个空格</li></ul>
 <p><b>测试全过以后</b>：运行 <code>play.py</code>。选 2 或 3 就可以和电脑下！试试能不能赢它。</p>
 <p><b>网页版</b>：运行 <code>play_web.py</code>，浏览器会打开一个网页。“你先下”“电脑先下”两个按钮解锁了：电脑的每一步都是你的 <code>computer_move</code> 选的。</p>
-<p><b>做完了？想一想</b>：把 computer_move 里再造一盘的那一行，改成直接拿 self 来试，再跑测试，哪几条不过了？为什么？（想完改回来。）</p>
+<p><b>做完了？想一想</b>：把 wins_with 里再造一盘的那一行，改成直接拿 self 来试，再跑测试，哪几条不过了？为什么？（想完改回来。）</p>
 </main>
 <footer>项目代码在学生自己的电脑上写和运行；起始程序由老师下载，用 U 盘发给学生。</footer>
 </body>
