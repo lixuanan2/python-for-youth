@@ -95,7 +95,7 @@ try {
         const found = await run(OVERFLOW);
         if (found.length) problems.push(`${label}: ${found.join(' | ')}`);
         await shot(path.join(dir, `${String(screens).padStart(2, '0')}.png`));
-        if (new RegExp(`^${total} / ${total}`).test(label) || screens > 120) break;
+        if (new RegExp(`^${total} / ${total}`).test(label) || screens > total * 4) break;  // a guard against looping forever, not a page limit: reveal steps add screens
         for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', {type, key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39});
         await sleep(700);
       }
