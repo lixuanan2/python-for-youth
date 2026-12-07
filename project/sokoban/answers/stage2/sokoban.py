@@ -26,6 +26,8 @@ def blank_game(lines):
     # 给它：关卡 lines
     # 还给你：一盘空的游戏（字典）："rows" 是行数，"cols" 用 count_cols 算；"ground" 每格 ' '，"boxes" 每格 False，都是 rows 行 cols 列
     # "player" 是 [0, 0]，"steps" 是 0，"moves" 是 ""，"level" 就是 lines
+    # 怎么造 rows 行 cols 列：每一行先造一个空列表，append 好 cols 格，再把这一行 append 进去
+    # 注意：不要写 [[' '] * cols] * rows。那样每一行都是同一个列表，改一格，整列都跟着变（第 20 课小测“同一排装两次”）
     # 例子：blank_game(["#####", "#@$.#", "#####"])["cols"] 还 5
     cols = count_cols(lines)
     game = {"rows": len(lines), "cols": cols, "ground": [], "boxes": [],
@@ -74,7 +76,7 @@ def cell(game, r, c):
     # 给它：一盘游戏 game，第 r 行第 c 列
     # 还给你：这一格画出来的字符：人 '@'、箱子 '$'，没有人和箱子就是地面 '#'、'.'、' '
     # 人站在目标上画 '+'，箱子在目标上画 '*'；地图外面（r、c 不在范围里）算空地 ' '
-    # 例子：关卡 "#@$.#" 开局，cell(game, 1, 1) 还 '@'，cell(game, 1, 2) 还 '$'
+    # 例子：关卡 ["#####", "#@$.#", "#####"] 开局，cell(game, 1, 1) 还 '@'，cell(game, 1, 2) 还 '$'
     #       cell(game, -1, 0) 还 ' '（地图外面）
     if r < 0 or r >= game["rows"] or c < 0 or c >= game["cols"]:
         return ' '
