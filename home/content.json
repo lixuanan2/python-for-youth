@@ -125,7 +125,7 @@
           "name": "项目课",
           "readme": "site:project/",
           "href": "site:project/",
-          "progress": "井字棋 5 关",
+          "progress": "井字棋 5 关；仓库小帮手（推箱子）8 关：前 5 关学完第 20 课就能做，不用类，最后两关学完类再做",
           "p": "学完一部分基础课，在自己的电脑上分关卡做一个小项目：老师给好画面和测试，学生只写程序的逻辑，测试全过就进下一关。",
           "nav": [
             {
@@ -135,6 +135,10 @@
             {
               "label": "井字棋开发文档",
               "href": "site:project/tictactoe/guide.html"
+            },
+            {
+              "label": "仓库小帮手开发文档",
+              "href": "site:project/sokoban/guide.html"
             },
             {
               "label": "说明和源文件",
