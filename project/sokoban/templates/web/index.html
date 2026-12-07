@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仓库小帮手 · 第 @STAGE@ 关</title>
+<!-- 老师的网页版前端（第 @STAGE@ 关）。由 play_web.py 打开；地图、走路、过关都由学生写的函数决定，这里只负责画出来和收按键。
+     每做完一关多一样东西，后面几关的东西是灰的。图片在 assets/：wall、floor、target、box、box_on、player。换成自己的图片，文件名不变就行。 -->
+<style>
+:root{--paper:#faf9f5;--sand:#f0eee6;--ink:#141413;--muted:#6b6a64;--ghost:#b9b6ac;--clay:#c6613f;--olive:#5b6f45;--red:#b3261e;--amber:#e8b04b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;background:var(--sand);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+main{margin:32px 16px;padding:24px 32px;background:var(--paper);box-shadow:0 12px 30px #0002;border-radius:14px;
+  display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px 36px;max-width:980px;width:100%}
+header{grid-column:1/-1}
+h1{margin:0;font-size:30px}
+h1 small{font-size:18px;color:var(--clay);margin-left:10px}
+#new{margin:8px 0 0;font-size:17px;color:var(--muted)}
+#new b{color:var(--ink)}
+.play{text-align:center;min-width:0}
+.levels{display:flex;gap:10px;justify-content:center;align-items:center;margin-bottom:14px}
+.levels b{font-size:19px;min-width:12em}
+button{font:inherit;font-size:16px;padding:7px 14px;border:2px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer}
+button:disabled{border-color:var(--ghost);color:var(--ghost);background:transparent;cursor:not-allowed}
+button small{display:block;font-size:12px}
+.board{display:inline-grid;gap:0;background:var(--sand);padding:6px;border-radius:10px;max-width:100%;overflow:auto}
+.board img,.board i{width:44px;height:44px;display:block}
+#status{font-size:17px;color:var(--muted);margin:10px 0 0}
+#say{font-size:21px;font-weight:700;margin:10px 0 4px;min-height:1.4em}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:12px auto 0}
+.pad button{padding:8px 0}
+.more{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#lines{display:none;margin:12px auto 0;text-align:left;width:max-content;max-width:100%;background:#fff;border:2px solid var(--sand);border-radius:10px;padding:8px 12px}
+#lines pre{margin:4px 0 0;font:15px/1.35 ui-monospace,Menlo,Consolas,monospace}
+#trouble{display:none;margin:14px auto 0;max-width:460px;padding:12px 16px;border-left:6px solid var(--red);background:#fdecea;color:var(--red);text-align:left}
+#trouble code{display:block;margin-top:6px;white-space:pre-wrap;word-break:break-all;color:var(--ink)}
+aside h2{font-size:18px;margin:4px 0 10px}
+aside ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+aside li{border:2px solid var(--sand);border-radius:10px;padding:4px 10px;background:#fff}
+aside li b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+aside li .tag{float:right;font-size:12px;padding:1px 7px;border-radius:999px;background:var(--sand);color:var(--muted)}
+aside li.now{border-color:var(--clay)}
+aside li.now .tag{background:var(--clay);color:#fff}
+aside li.locked{background:transparent;color:var(--ghost);border-style:dashed}
+aside li.locked .tag{background:transparent;color:var(--ghost)}
+aside li code{display:block;margin-top:1px;font-size:12px;color:var(--muted);word-break:break-all;min-height:1.2em}
+aside li.fresh code{color:var(--ink)}
+@media (max-width:820px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>仓库小帮手<small>第 @STAGE@ 关</small></h1>
+    <p id="new"></p>
+  </header>
+  <section class="play">
+    <div class="levels"><button type="button" id="prev">◀ 上一关</button><b id="title">……</b><button type="button" id="next">下一关 ▶</button></div>
+    <div class="board" id="board"></div>
+    <p id="status"></p>
+    <p id="say">正在连接 play_web.py……</p>
+    <div class="pad" id="pad"></div>
+    <div class="more" id="more"></div>
+    <div id="lines"><small>board_lines 交回：</small><pre id="linesText"></pre></div>
+    <div id="trouble"><b id="hint"></b><code id="detail"></code></div>
+  </section>
+  <aside>
+    <h2>你的函数</h2>
+    <ol id="funcs"></ol>
+  </aside>
+</main>
+<script>
+// 只负责显示和按键：按键发给 play_web.py，它调用学生的函数，回来什么就画什么。
+const STAGE = @STAGE@;
+const NEW = {
+  1: '这一关多了：地图是你的 <b>new_game</b> 读出来的。还不能走，第 3 关解锁。',
+  2: '这一关多了：每一格画什么，由你的 <b>cell</b> 说了算；点“画出来”看你的 <b>board_lines</b>。',
+  3: '这一关多了：方向键或 W A S D 走，推箱子。人和箱子怎么动，是你的 <b>move</b> 算的。',
+  4: '这一关多了：“还差几个箱子”和过关，由你的 <b>boxes_left</b>、<b>is_won</b> 说了算。',
+  5: '这一关多了：“撤销”和“重来”，由你的 <b>undo</b>、<b>restart</b> 做。到这里就是一个完整的游戏了。',
+  6: '这一关多了：关卡从 levels.txt 读（<b>load_level</b>、<b>count_levels</b>）。自己加一关，刷新网页试试。',
+  7: '这一关多了：每关的名字和最好成绩，由你的 <b>Level</b> 记（这次打开以后的）。',
+  8: '这一关多了：最好成绩存进 best.txt（<b>load_pack</b>、<b>save_best</b>、<b>load_best</b>），关掉再打开还在。'
+};
+const FUNCS = [['new_game', 1], ['cell', 2], ['board_lines', 2], ['move', 3], ['boxes_left', 4], ['is_won', 4], ['undo', 5], ['restart', 5],
+  ['load_level', 6], ['count_levels', 6], ['Level', 7], ['str', 7], ['start', 7], ['set_best', 7], ['load_pack', 8], ['load_best', 8], ['save_best', 8]];
+const SHOWN = {str: 'str(level)', Level: 'Level(…)', start: 'level.start()', set_best: 'level.set_best'};
+const PICTURES = {'#': 'wall', ' ': 'floor', '.': 'target', '$': 'box', '*': 'box_on', '@': 'player', '+': 'player'};
+const DIRS = [['', ''], ['U', '↑'], ['', ''], ['L', '←'], ['D', '↓'], ['R', '→']];
+const KEYS = {ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R', w: 'U', s: 'D', a: 'L', d: 'R'};
+
+document.getElementById('new').innerHTML = NEW[STAGE];
+const rows = {};
+for (const [name, stage] of FUNCS) {
+  const li = document.createElement('li');
+  li.className = stage > STAGE ? 'locked' : stage === STAGE ? 'now' : '';
+  li.innerHTML = '<span class="tag">' + (stage > STAGE ? '第 ' + stage + ' 关解锁' : stage === STAGE ? '这一关' : '第 ' + stage + ' 关') + '</span><b></b><code></code>';
+  li.querySelector('b').textContent = SHOWN[name] || name;
+  li.querySelector('code').textContent = stage > STAGE ? '' : '还没调用';
+  document.getElementById('funcs').appendChild(li);
+  rows[name] = li;
+}
+function locked(button, stage) {
+  if (stage > STAGE) {
+    button.disabled = true;
+    button.innerHTML += '<small>第 ' + stage + ' 关解锁</small>';
+  }
+  return button;
+}
+function makeButton(text, stage, onclick) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = text;
+  b.onclick = onclick;
+  return locked(b, stage);
+}
+for (const [dir, text] of DIRS) {
+  const pad = document.getElementById('pad');
+  if (!dir) { pad.appendChild(document.createElement('span')); continue; }
+  const b = makeButton(text, 3, () => go(dir));
+  b.setAttribute('aria-label', {U: '往上', D: '往下', L: '往左', R: '往右'}[dir]);
+  pad.appendChild(b);
+}
+const more = document.getElementById('more');
+more.appendChild(makeButton('撤销（U 键）', 5, () => post('/api/undo')));
+more.appendChild(makeButton('重来（R 键）', 5, () => post('/api/restart')));
+more.appendChild(makeButton('画出来', 2, lines));
+document.getElementById('prev').onclick = () => open(game.level - 1);
+document.getElementById('next').onclick = () => open(game.level + 1);
+
+const game = {level: 1, total: 1, busy: false, done: false};
+
+async function api(path, body) {
+  game.busy = true;
+  try {
+    const r = await fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body || {})});
+    return await r.json();
+  } catch (e) {
+    return {ok: false, error: '连不上 play_web.py。', detail: '先运行 play_web.py，再用它打开的网页（它开着的时候不要关终端）。'};
+  } finally {
+    game.busy = false;
+  }
+}
+function say(text) { document.getElementById('say').textContent = text; }
+function told(calls) {
+  // 把这一步调用的函数写到右边：每个函数只留最近的一次
+  document.querySelectorAll('aside li.fresh').forEach(li => li.classList.remove('fresh'));
+  for (const c of calls || []) {
+    const li = rows[c.slice(0, c.indexOf('('))];
+    if (li) { li.querySelector('code').textContent = c; li.classList.add('fresh'); }
+  }
+}
+function trouble(got) {
+  game.done = true;
+  say('出错了');
+  document.getElementById('hint').textContent = got.error;
+  document.getElementById('detail').textContent = got.detail || '';
+  document.getElementById('trouble').style.display = 'block';
+}
+function outside(cells) {
+  // 墙外面的空地不画地板：从地图边上的空格出发，连着的空格都算外面（前端自己算，和你的函数无关）
+  const far = cells.map(row => [...row].map(() => false));
+  const todo = [];
+  cells.forEach((row, y) => [...row].forEach((ch, x) => {
+    if (ch === ' ' && (y === 0 || x === 0 || y === cells.length - 1 || x === row.length - 1)) { far[y][x] = true; todo.push([y, x]); }
+  }));
+  while (todo.length) {
+    const [y, x] = todo.pop();
+    for (const [dy, dx] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const ny = y + dy, nx = x + dx;
+      if (cells[ny] && cells[ny][nx] === ' ' && !far[ny][nx]) { far[ny][nx] = true; todo.push([ny, nx]); }
+    }
+  }
+  return far;
+}
+function draw(got) {
+  const box = document.getElementById('board');
+  box.style.gridTemplateColumns = 'repeat(' + (got.cells[0] || '').length + ', 44px)';
+  box.innerHTML = '';
+  const far = outside(got.cells);
+  for (const [y, row] of got.cells.entries()) {
+    for (const [x, ch] of [...row].entries()) {
+      if (far[y][x]) { box.appendChild(document.createElement('i')); continue; }
+      const img = document.createElement('img');
+      img.src = 'assets/' + (PICTURES[ch] || 'floor') + '.png';
+      img.alt = ch;
+      box.appendChild(img);
+    }
+  }
+  document.getElementById('title').textContent = '第 ' + got.level + ' / ' + got.total + ' 关　' + got.title;
+  document.getElementById('status').textContent = '走了 ' + got.steps + ' 步　还差 ' + got.left + ' 个箱子' + (got.moves ? '　' + got.moves : '');
+}
+async function show(got) {
+  told(got.calls);
+  if (!got.ok) {
+    if (got.error) trouble(got); else say(got.message);
+    return;
+  }
+  game.level = got.level;
+  game.total = got.total;
+  draw(got);
+  document.getElementById('prev').disabled = got.level <= 1;
+  document.getElementById('next').disabled = got.level >= got.total;
+  if (STAGE >= 3 && got.won) {
+    game.done = true;
+    if (got.level >= got.total) { say('全部 ' + got.total + ' 关都过了，太厉害了！'); return; }
+    say('第 ' + got.level + ' 关过关！一共 ' + got.steps + ' 步，马上进下一关……');
+    setTimeout(() => open(got.level + 1), 1500);
+  } else {
+    say(STAGE >= 3 ? '方向键或 W A S D 走，把箱子都推到目标上' : '还不能走：第 3 关解锁。点“下一关”看看别的关卡');
+  }
+}
+async function open(k) {
+  if (game.busy || k < 1 || k > game.total) return;
+  game.done = false;
+  document.getElementById('trouble').style.display = 'none';
+  document.getElementById('lines').style.display = 'none';
+  show(await api('/api/start', {level: k}));
+}
+async function post(path, body) {
+  if (game.busy || game.done) return;
+  show(await api(path, body));
+}
+function go(dir) { if (STAGE >= 3) post('/api/move', {dir}); }
+async function lines() {
+  const got = await api('/api/lines');
+  told(got.calls);
+  if (!got.ok) { if (got.error) trouble(got); else say(got.message); return; }
+  document.getElementById('linesText').textContent = got.lines.map(l => '|' + l + '|').join('\n');
+  document.getElementById('lines').style.display = 'block';
+}
+addEventListener('keydown', e => {
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (KEYS[k]) { e.preventDefault(); go(KEYS[k]); }
+  else if (k === 'u' && STAGE >= 5) post('/api/undo');
+  else if (k === 'r' && STAGE >= 5) post('/api/restart');
+});
+
+(async () => {
+  const got = await api('/api/levels');
+  told(got.calls);
+  if (!got.ok) { trouble(got); return; }
+  game.total = got.total;
+  open(1);
+})();
+</script>
+</body>
+</html>

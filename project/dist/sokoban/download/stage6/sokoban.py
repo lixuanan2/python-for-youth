@@ -1,0 +1,235 @@
+# 仓库小帮手 —— 第 6 关：从文件读关卡
+# 你只改最下面“第 6 关：你来写”里的函数。
+# 函数名和参数不能改：老师的测试按这些名字检查。
+# 写完运行 test_stage6.py 检查；全部通过再运行 play.py 玩。
+#
+# 地图是一张字符画，一个字符一格：
+#
+#     #######      '#' 墙     ' ' 空地    '.' 目标
+#     #     #      '$' 箱子   '*' 箱子在目标上
+#     #  $  #      '@' 人     '+' 人站在目标上
+#     #  @  #
+#     #  $. #      方向：'U' 上  'D' 下  'L' 左  'R' 右
+#     #######
+#
+# 第几行第几列都从 0 数：上面这张图里，人在第 3 行第 3 列。把每个箱子都推到目标上，就过关。
+
+
+# ===== 老师写好的，不用改 =====
+# 第 7 关 __str__ 要拼的几段中文：直接用这几个名字，不用自己打中文
+NOT_YET = "：还没过"
+BEST_WORD = "：最好 "
+STEPS_WORD = " 步"
+
+
+# ===== 老师写好的：前几关的参考答案，不用改 =====
+
+def count_cols(lines):
+    # 给它：关卡 lines（字符串列表，一个字符串是一行）
+    # 还给你：关卡有几列，也就是最长的一行有几个字符
+    # 例子：count_cols(["#####", "#@$.#", "#####"]) 还 5
+    #       count_cols(["###", "#@ ##", "####"]) 还 5（最长的一行在中间）
+    cols = 0
+    for line in lines:
+        if len(line) > cols:
+            cols = len(line)
+    return cols
+
+
+def blank_game(lines):
+    # 给它：关卡 lines
+    # 还给你：一盘空的游戏（字典）："rows" 是行数，"cols" 用 count_cols 算；"ground" 每格 ' '，"boxes" 每格 False，都是 rows 行 cols 列
+    # "player" 是 [0, 0]，"steps" 是 0，"moves" 是 ""，"level" 就是 lines
+    # 例子：blank_game(["#####", "#@$.#", "#####"])["cols"] 还 5
+    cols = count_cols(lines)
+    game = {"rows": len(lines), "cols": cols, "ground": [], "boxes": [],
+            "player": [0, 0], "steps": 0, "moves": "", "level": lines}
+    for r in range(len(lines)):
+        ground_row = []
+        boxes_row = []
+        for c in range(cols):
+            ground_row.append(' ')
+            boxes_row.append(False)
+        game["ground"].append(ground_row)
+        game["boxes"].append(boxes_row)
+    return game
+
+
+def read_cell(game, r, c, ch):
+    # 给它：一盘游戏 game，关卡里第 r 行第 c 列的字符 ch
+    # 还给你：记好这一格的 game：'#' 记墙，'.' 记目标，'$' 记箱子，'@' 记人
+    # '*' 是箱子在目标上：地面记目标，箱子记 True；'+' 是人在目标上：地面记目标，人记到这里
+    # 例子：read_cell(game, 2, 3, '$') 以后，game["boxes"][2][3] 是 True
+    #       read_cell(game, 2, 1, '+') 以后，game["player"] 是 [2, 1]，game["ground"][2][1] 是 '.'
+    if ch == '#':
+        game["ground"][r][c] = '#'
+    if ch == '.' or ch == '*' or ch == '+':
+        game["ground"][r][c] = '.'
+    if ch == '$' or ch == '*':
+        game["boxes"][r][c] = True
+    if ch == '@' or ch == '+':
+        game["player"] = [r, c]
+    return game
+
+
+def new_game(lines):
+    # 给它：关卡 lines
+    # 还给你：开局的一盘游戏：先用 blank_game 造一盘空的，再把每一格交给 read_cell
+    # 提示：两层循环，外层 r 走每一行，里层 c 走这一行的每个字符；每行长短可能不一样，里层用 len(lines[r])
+    # 例子：new_game(["#####", "#@$.#", "#####"])["player"] 还 [1, 1]
+    game = blank_game(lines)
+    for r in range(len(lines)):
+        for c in range(len(lines[r])):
+            game = read_cell(game, r, c, lines[r][c])
+    return game
+
+
+def cell(game, r, c):
+    # 给它：一盘游戏 game，第 r 行第 c 列
+    # 还给你：这一格画出来的字符：人 '@'、箱子 '$'，没有人和箱子就是地面 '#'、'.'、' '
+    # 人站在目标上画 '+'，箱子在目标上画 '*'；地图外面（r、c 不在范围里）算空地 ' '
+    # 例子：关卡 "#@$.#" 开局，cell(game, 1, 1) 还 '@'，cell(game, 1, 2) 还 '$'
+    #       cell(game, -1, 0) 还 ' '（地图外面）
+    if r < 0 or r >= game["rows"] or c < 0 or c >= game["cols"]:
+        return ' '
+    g = game["ground"][r][c]
+    if game["player"][0] == r and game["player"][1] == c:
+        if g == '.':
+            return '+'
+        return '@'
+    if game["boxes"][r][c]:
+        if g == '.':
+            return '*'
+        return '$'
+    return g
+
+
+def board_lines(game):
+    # 给它：一盘游戏 game
+    # 还给你：整张地图画出来的样子：字符串列表，一行一个字符串，每行都是 game["cols"] 个字符
+    # 例子：开局画出来就是关卡本身；短的行后面补空格
+    lines = []
+    for r in range(game["rows"]):
+        row = ""
+        for c in range(game["cols"]):
+            row = row + cell(game, r, c)
+        lines.append(row)
+    return lines
+
+
+def step_row(d):
+    # 给它：方向 d：'U' 上、'D' 下、'L' 左、'R' 右
+    # 还给你：往这个方向走一步，行号变多少：'U' 是 -1，'D' 是 1，别的都是 0
+    # 例子：step_row('U') 还 -1，step_row('L') 还 0
+    if d == 'U':
+        return -1
+    if d == 'D':
+        return 1
+    return 0
+
+
+def step_col(d):
+    # 给它：方向 d
+    # 还给你：往这个方向走一步，列号变多少：'L' 是 -1，'R' 是 1，别的都是 0
+    # 例子：step_col('R') 还 1，step_col('U') 还 0
+    if d == 'L':
+        return -1
+    if d == 'R':
+        return 1
+    return 0
+
+
+def is_free(game, r, c):
+    # 给它：一盘游戏 game，第 r 行第 c 列
+    # 还给你：这一格能不能站人、放箱子：在地图里、不是墙、没有箱子，就是 True
+    # 人自己站的格子也算能站；目标格也能站
+    # 例子：关卡 A 开局，is_free(game, 1, 1) 还 True，is_free(game, 0, 0) 还 False（墙）
+    if r < 0 or r >= game["rows"] or c < 0 or c >= game["cols"]:
+        return False
+    return game["ground"][r][c] != '#' and not game["boxes"][r][c]
+
+
+def move(game, d):
+    # 给它：一盘游戏 game，方向 d
+    # 还给你：走完这一步的 game。走不了（撞墙、箱子推不动、不认识的方向）就原样交回，什么都不变
+    # 前面是箱子：箱子再往前一格能站，就把箱子推过去，人跟上；不能站就推不动
+    # 走成了：game["steps"] 加 1，game["moves"] 后面加上 d
+    # 提示：用 step_row、step_col 算出要去的格子；用 cell 看那里是不是箱子（'$' 或 '*'），用 is_free 看能不能站
+    # 例子：关卡 A 开局人在 (3, 3)，game = move(game, 'U') 以后，人在 (2, 3)，箱子被推到 (1, 3)
+    dr = step_row(d)
+    dc = step_col(d)
+    if dr == 0 and dc == 0:
+        return game
+    r = game["player"][0] + dr
+    c = game["player"][1] + dc
+    if cell(game, r, c) == '$' or cell(game, r, c) == '*':
+        if not is_free(game, r + dr, c + dc):
+            return game
+        game["boxes"][r][c] = False
+        game["boxes"][r + dr][c + dc] = True
+    elif not is_free(game, r, c):
+        return game
+    game["player"] = [r, c]
+    game["steps"] = game["steps"] + 1
+    game["moves"] = game["moves"] + d
+    return game
+
+
+def boxes_left(game):
+    # 给它：一盘游戏 game
+    # 还给你：还有几个目标上没有箱子
+    # 例子：关卡 "#@$.#" 开局还 1；往右推一步以后还 0
+    n = 0
+    for r in range(game["rows"]):
+        for c in range(game["cols"]):
+            if game["ground"][r][c] == '.' and not game["boxes"][r][c]:
+                n = n + 1
+    return n
+
+
+def is_won(game):
+    # 给它：一盘游戏 game
+    # 还给你：过关了没有：每个目标上都有箱子就是 True
+    # 例子：关卡 "#@*  #" 开局就是 True（箱子一开始就在目标上）
+    return boxes_left(game) == 0
+
+
+def undo(game):
+    # 给它：一盘游戏 game
+    # 还给你：撤销最后一步以后的一盘游戏；一步都没走过，就原样交回
+    # 提示：用 new_game(game["level"]) 重新开局，再用 move 把 game["moves"] 里除了最后一个的方向走一遍
+    # 例子：走了 "LD" 再 undo，交回的一盘只走了 "L"，步数是 1
+    moves = game["moves"]
+    if moves == "":
+        return game
+    fresh = new_game(game["level"])
+    for i in range(len(moves) - 1):
+        fresh = move(fresh, moves[i])
+    return fresh
+
+
+def restart(game):
+    # 给它：一盘游戏 game
+    # 还给你：这一关重新开局的一盘游戏
+    # 例子：走了几步再 restart，画出来和开局一样，步数是 0
+    return new_game(game["level"])
+
+
+# ===== 第 6 关：你来写 =====
+# 把下面函数里的 return 换成你的代码。现在的 return 只是占位，测试会不通过。
+
+def load_level(name, k):
+    # 给它：关卡文件的名字 name，第几关 k（从 1 数）
+    # 还给你：第 k 关的地图，字符串列表；没有这个文件、没有第 k 关，都交回 []
+    # 关和关之间是空行，空几行都只算隔开；分号开头的一行是名字，不收
+    # 提示：用一个变量 n 数读到了第几关，一个变量 inside 记现在在不在一关里面
+    # 例子：test_levels.txt 的第 1 关是 ["#####", "#@$.#", "#####"]
+    return []
+
+
+def count_levels(name):
+    # 给它：关卡文件的名字 name
+    # 还给你：文件里一共几关；没有这个文件就是 0
+    # 提示：自己读一遍文件数段数，不要一关一关调用 load_level
+    # 例子：test_levels.txt 一共 3 关
+    return 0

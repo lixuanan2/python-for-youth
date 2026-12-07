@@ -1,0 +1,344 @@
+<!-- @map -->
+
+<!-- the finished game first: what eight stages add up to -->
+<section class="slide lay-pair" aria-label="先看成品">
+  <h2 class="t r">先看成品：做完 5 关，就是能玩的推箱子</h2>
+  <div class="col">
+  <div class="slip r d1" style="width:820px;background:var(--night);color:#f4f2ec"><small style="color:var(--ghost)">play.py：终端版，每关都有</small><pre style="font-size:30px;line-height:1.3">  ################
+  ##        @@{}##
+  ################
+第 1/6 关 小试身手   走了 4 步
+第 1 关过关！一共走了 4 步：RRRR
+
+  ##############
+  ##@@        ##
+  ##    []    ##</pre></div>
+    <p class="say r d3" style="width:820px">右边是网页版 <code>play_web.py</code>，每关都有，做完一关网页就多一样东西。两个画面背后，都是你写的同一组函数。</p>
+  </div>
+  <div class="col"><img class="r d2" src="web.png" alt="网页版：仓库地图，右边列着每个函数最近交回了什么" style="width:640px;box-shadow:0 16px 36px #0003"></div>
+  <div class="foot"></div>
+</section>
+
+<!-- @run -->
+
+<!-- @stage 1 -->
+
+<!-- think: a level is a list of strings -->
+<section class="slide dark lay-think" aria-label="一起想：关卡是字符串列表">
+  <h2 class="t r">一起想：关卡里的一格怎么看？</h2>
+  <div class="editor r d1" style="--fs:44px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>lines = ["#####",
+         "#@$.#",
+         "#####"]
+print(len(lines), len(lines[1]))
+print(lines[1][2])</pre></div>
+  <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>3 5
+$</pre></div>
+  <p class="say r d3">关卡是字符串列表：<code>lines[r]</code> 是第 r 行，<code>lines[r][c]</code> 是那一行的第 c 个字符。和第 20 课的二维列表一样，两个下标。</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: a dict goes in and comes back -->
+<section class="slide lay-quiz" aria-label="小测：交进去、交回来">
+  <h2 class="t r">小测：调用两次以后，输出几？</h2>
+  <div class="editor r d1" style="--fs:34px"><div class="tab">会输出什么？</div>
+<pre class="code">def tick(game):
+    game["n"] = game["n"] + 1
+    return game
+
+game = {"n": 0}
+game = tick(game)
+game = tick(game)
+print(game["n"])</pre></div>
+  <div class="quiz r d2" data-right="2">
+    <button type="button" data-fb="tick 改了 game[&quot;n&quot;] 再交回来，外面接住了，不会还是 0。"><i>1</i>0</button>
+    <button type="button" data-fb="调用了两次，每次加 1。"><i>2</i>1</button>
+    <button type="button" data-fb="答对了！字典交进函数，改好了 return 回来，外面写 game = tick(game) 接住。推箱子的函数都是这样。"><i>3</i>2</button>
+    <button type="button" data-fb="字典可以交进函数，也可以交回来，不会报错。"><i>4</i>报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 1 -->
+
+<!-- @stage 2 -->
+
+<!-- think: one row at a time -->
+<section class="slide dark lay-think" aria-label="一起想：一格一格拼成一行">
+  <h2 class="t r">一起想：一格一格拼成一行</h2>
+  <div class="editor r d1" style="--fs:40px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>grid = [['#', '.'],
+        ['@', '$']]
+rows = []
+for y in range(2):
+    text = ""
+    for x in range(2):
+        text = text + grid[y][x]
+    rows.append(text)
+print(rows)</pre></div>
+  <div class="slip tilt r d2" style="width:560px"><small>屏幕上</small><pre data-out>['#.', '@$']</pre></div>
+  <p class="say r d3">一行拼成一个字符串，再放进列表。<code>board_lines</code> 也是这样，只是每一格的字符要问 <code>cell</code>。</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: outside the map -->
+<section class="slide lay-quiz" aria-label="小测：地图外面">
+  <h2 class="t r">小测：c 是 7，会输出什么？</h2>
+  <div class="editor r d1" style="--fs:40px"><div class="tab">会输出什么？</div>
+<pre class="code">row = "#@$.#"
+c = 7
+if c >= 0 and c &lt; len(row):
+    print(row[c])
+else:
+    print("外面")</pre></div>
+  <div class="quiz r d2" data-right="2">
+    <button type="button" data-fb="row 只有 5 个字符，没有第 7 个。"><i>1</i>#</button>
+    <button type="button" data-fb="先查了 c 在不在范围里，就不会去读 row[7]，所以不会报错。"><i>2</i>报 IndexError</button>
+    <button type="button" data-fb="答对了！先查范围，再读那一格。cell 也要先挡住地图外面，外面算空地 ' '。"><i>3</i>外面</button>
+    <button type="button" data-fb="else 那一句会输出。"><i>4</i>什么也不输出</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 2 -->
+
+<!-- @stage 3 -->
+
+<!-- think: two cells ahead -->
+<section class="slide dark lay-think" aria-label="一起想：推箱子要看两格">
+  <h2 class="t r">一起想：推箱子要看前面几格？</h2>
+  <div class="editor r d1" style="--fs:34px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>me = [3, 3]
+dr = -1
+dc = 0
+front = [me[0] + dr, me[1] + dc]
+far = [front[0] + dr, front[1] + dc]
+print(front)
+print(far)</pre></div>
+  <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>[2, 3]
+[1, 3]</pre></div>
+  <p class="say r d3">往上走：人要去的是 <code>front</code>。那里有箱子，就要再看 <code>far</code>：箱子会被推到那里，那一格得空着才推得动。</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: two boxes in a row -->
+<section class="slide lay-quiz" aria-label="小测：推得动吗">
+  <h2 class="t r">小测：人往右推，会怎样？</h2>
+  <div class="editor r d1" style="--fs:56px"><div class="tab">一条路</div>
+<pre class="code">#@$$ #</pre></div>
+  <div class="quiz r d2" data-right="1">
+    <button type="button" data-fb="规则是一次只推一个箱子：箱子前面要是空的。"><i>1</i>两个箱子一起往右走</button>
+    <button type="button" data-fb="答对了！箱子前面还是箱子，推不动，人也不动，步数不加。move 原样交回。"><i>2</i>推不动，什么都不变</button>
+    <button type="button" data-fb="人不能穿过箱子。"><i>3</i>人跳过箱子</button>
+    <button type="button" data-fb="推不动不是出错：move 原样交回就行。"><i>4</i>报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 3 -->
+
+<!-- @stage 4 -->
+
+<!-- think: count in two layers -->
+<section class="slide dark lay-think" aria-label="一起想：数一数">
+  <h2 class="t r">一起想：两层地图怎么数？</h2>
+  <div class="editor r d1" style="--fs:34px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>ground = ['.', '.', ' ', '.']
+boxes = [True, False, True, False]
+n = 0
+for x in range(4):
+    if ground[x] == '.' and not boxes[x]:
+        n = n + 1
+print(n)</pre></div>
+  <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>2</pre></div>
+  <p class="say r d3">地面和箱子分开存：地面是目标、上面又没有箱子，才算“还差一个”。<code>boxes_left</code> 在二维的地图上这样数。</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: a box that starts on a target -->
+<section class="slide lay-quiz" aria-label="小测：一开局就在目标上">
+  <h2 class="t r">小测：这一关还差几个箱子？</h2>
+  <div class="editor r d1" style="--fs:56px"><div class="tab">关卡</div>
+<pre class="code">#######
+#@* $.#
+#######</pre></div>
+  <div class="quiz r d2" data-right="1">
+    <button type="button" data-fb="右边的目标上还没有箱子。"><i>1</i>0 个</button>
+    <button type="button" data-fb="答对了！'*' 是箱子已经在目标上，不算；只差右边那个 '.'。"><i>2</i>1 个</button>
+    <button type="button" data-fb="'*' 那一格已经盖上了。"><i>3</i>2 个</button>
+    <button type="button" data-fb="数的是没盖上的目标，不是箱子。"><i>4</i>3 个</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 4 -->
+
+<!-- @stage 5 -->
+
+<!-- think: walk again, one step less -->
+<section class="slide dark lay-think" aria-label="一起想：少走最后一步">
+  <h2 class="t r">一起想：撤销 = 重走一遍，少走最后一步</h2>
+  <div class="editor r d1" style="--fs:44px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>path = "RRUL"
+again = ""
+for k in range(len(path) - 1):
+    again = again + path[k]
+print(again)</pre></div>
+  <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>RRU</pre></div>
+  <p class="say r d3">走过的方向都记在 <code>moves</code> 里。从开局重新开始，把除了最后一个的方向再交给 <code>move</code>，就撤销了一步，箱子和步数都自己回去了。</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: a move that failed -->
+<section class="slide lay-quiz" aria-label="小测：撞墙那次">
+  <h2 class="t r">小测：撤销以后，moves 是什么？</h2>
+  <div class="editor r d1" style="--fs:40px"><div class="tab">一步一步</div>
+<pre class="code">往右走：走成了
+往上走：撞墙，没走成
+往下走：走成了
+再撤销一步</pre></div>
+  <div class="quiz r d2" data-right="1">
+    <button type="button" data-fb="撤销是去掉最后一个走成的方向。"><i>1</i>"RD"</button>
+    <button type="button" data-fb="答对了！撞墙那次没走成，moves 里根本没有 U，本来是 &quot;RD&quot;，撤销以后剩 &quot;R&quot;。"><i>2</i>"R"</button>
+    <button type="button" data-fb="没走成的那次不记在 moves 里。"><i>3</i>"RU"</button>
+    <button type="button" data-fb="只撤销了一步，不是全部。"><i>4</i>""</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 5 -->
+
+<!-- @stage 6 -->
+
+<!-- think: the lines a file gives -->
+<section class="slide dark lay-think" aria-label="一起想：读到的每一行">
+  <h2 class="t r">一起想：从文件读到的每一行</h2>
+  <div class="editor r d1" style="--fs:30px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>got = [";小试身手\n", "  ###\n", "\n"]
+for text in got:
+    print("[" + text.replace("\n", "") + "]")</pre></div>
+  <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>[;小试身手]
+[  ###]
+[]</pre></div>
+  <p class="say r d3">读文件时每一行最后带着换行。<code>replace</code> 只去掉换行：行开头的空格留着，空行变成 <code>""</code>，分号开头的是名字。</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: strip eats the leading spaces -->
+<section class="slide lay-quiz" aria-label="小测：strip 去掉了什么">
+  <h2 class="t r">小测：用 strip 会输出什么？</h2>
+  <div class="editor r d1" style="--fs:32px"><div class="tab">会输出什么？</div>
+<pre class="code">text = "  ###\n"
+print("[" + text.strip() + "]")</pre></div>
+  <div class="quiz r d2" data-right="1">
+    <button type="button" data-fb="strip 两头的空白都去掉，开头的两个空格也没了。"><i>1</i>[  ###]</button>
+    <button type="button" data-fb="答对了！strip 把开头的空格也去掉了，这一行就往左挪了两格，地图歪了。所以 load_level 用 replace 只去掉换行。"><i>2</i>[###]</button>
+    <button type="button" data-fb="换行也被 strip 去掉了。"><i>3</i>[  ###（换行）]</button>
+    <button type="button" data-fb="strip 不会报错。"><i>4</i>报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 6 -->
+
+<!-- @stage 7 -->
+
+<!-- think: a setter that only takes a better score -->
+<section class="slide dark lay-think" aria-label="一起想：只记更好的">
+  <h2 class="t r">一起想：只记更好的成绩</h2>
+  <div class="editor r d1" style="--fs:24px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>class Record:
+    def __init__(self):
+        self.low = 0
+    def offer(self, n):
+        if n > 0 and (self.low == 0 or n &lt; self.low):
+            self.low = n
+
+r = Record()
+for n in [12, 15, 9, 0]:
+    r.offer(n)
+print(r.low)</pre></div>
+  <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>9</pre></div>
+  <p class="say r d3">先检查再改（第 33 课的 <code>set_food</code>）：12 记下，15 不如 12，9 更好，0 不算成绩。<code>Level.set_best</code> 守的就是这条规矩。</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: the setter says no -->
+<section class="slide lay-quiz" aria-label="小测：负数进不来">
+  <h2 class="t r">小测：最后 get_best() 交回几？</h2>
+  <div class="editor r d1" style="--fs:30px"><div class="tab">写好第 7 关以后</div>
+<pre class="code">level = Level("小试身手", lines)
+level.set_best(12)
+level.set_best(-3)
+level.set_best(20)
+print(level.get_best())</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！-3 不合理，20 不如 12，setter 都不改，还是 12。"><i>1</i>12</button>
+    <button type="button" data-fb="负数不是成绩，set_best 不收。"><i>2</i>-3</button>
+    <button type="button" data-fb="20 步比 12 步多，不是更好的成绩。"><i>3</i>20</button>
+    <button type="button" data-fb="第一次 set_best(12) 就记下了。"><i>4</i>0</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 7 -->
+
+<!-- @stage 8 -->
+
+<!-- think: a row of objects -->
+<section class="slide dark lay-think" aria-label="一起想：一排对象">
+  <h2 class="t r">一起想：一排对象，一个一个来</h2>
+  <div class="editor r d1" style="--fs:28px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>class Card:
+    def __init__(self, name):
+        self.name = name
+        self.top = 0
+    def get_top(self):
+        return self.top
+    def set_top(self, n):
+        self.top = n
+
+cards = [Card("甲"), Card("乙"), Card("丙")]
+cards[1].set_top(7)
+for one in cards:
+    print(one.get_top())</pre></div>
+  <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>0
+7
+0</pre></div>
+  <p class="say r d3">一排对象放在列表里，<code>for</code> 一个一个问。<code>save_best</code> 就是把这几个数一行一行写进文件。</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: loading does not make it worse -->
+<section class="slide lay-quiz" aria-label="小测：读档会不会变差">
+  <h2 class="t r">小测：读档以后，第 1 关的最好成绩是几？</h2>
+  <div class="editor r d1" style="--fs:40px"><div class="tab">一步一步</div>
+<pre class="code">best.txt 里第 1 行是 12
+这次打开，第 1 关已经 10 步过了
+load_best("best.txt", pack)</pre></div>
+  <div class="quiz r d2" data-right="1">
+    <button type="button" data-fb="load_best 把 12 交给 set_best，12 不如 10，不改。"><i>1</i>12</button>
+    <button type="button" data-fb="答对了！load_best 也是用 set_best 记，setter 只收更好的成绩，10 留着。"><i>2</i>10</button>
+    <button type="button" data-fb="读档不会把成绩清掉。"><i>3</i>0</button>
+    <button type="button" data-fb="成绩不会加起来。"><i>4</i>22</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 8 -->
