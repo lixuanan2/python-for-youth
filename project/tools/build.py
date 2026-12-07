@@ -82,19 +82,21 @@ def lesson_link(folder, about):
 
 
 def map_slide(proj):
-    rows = "".join('<div class="r d%d" style="grid-template-columns:330px 1fr 560px"><code>第 %d 关</code><span>%s</span><span class="fn">%s</span></div>'
-                   % (min(3, 1 + k // 2), st["id"], esc(st["title"]), esc("、".join(sf.fn_names(st, LANGUAGE))))
+    many = len(proj.STAGES) > 5  # more stages than fit at full size: smaller rows (project.css, .route.many)
+    rows = "".join('<div class="r d%d" style="grid-template-columns:%s"><code>第 %d 关</code><span>%s</span><span class="fn">%s</span></div>'
+                   % (min(3, 1 + k // 2), "250px 1fr 800px" if many else "330px 1fr 560px", st["id"], esc(st["title"]),
+                      esc(st.get("summary") or "、".join(sf.shown(fn, LANGUAGE) for fn in st["functions"])))
                    for k, st in enumerate(proj.STAGES))
     return '''
 <!-- map (made by tools/build.py) -->
 <section class="slide" aria-label="%s：项目地图" data-chapter="地图">
   <p class="abs r" style="left:96px;top:96px;font:400 36px var(--code);color:var(--muted)"># 项目课 · %s</p>
   <h2 class="abs r" style="left:96px;top:160px;font:800 96px/1.2 var(--text)">%s：%d 关</h2>
-  <div class="sheet3 route" style="top:330px">%s</div>
+  <div class="sheet3 route%s" style="top:%dpx">%s</div>
   <p class="abs say r d3" style="left:96px;top:900px;width:1728px;color:var(--muted)">每关写%s，名字照开发文档写。测试全过，就进下一关。</p>
   <div class="foot"></div>
 </section>
-''' % (esc(proj.PROJECT["title"]), esc(proj.PROJECT["title"]), esc(proj.PROJECT["title"]), len(proj.STAGES), rows,
+''' % (esc(proj.PROJECT["title"]), esc(proj.PROJECT["title"]), esc(proj.PROJECT["title"]), len(proj.STAGES), " many" if many else "", 300 if many else 330, rows,
        "一两个函数" if not sf.klass(proj) else "%s 的几个方法" % sf.klass(proj)["name"])
 
 
@@ -142,7 +144,7 @@ SPEC_LINES = 5  # more than this and the hints get a page of their own
 
 
 def shown_name(fn):
-    return fn["name"] if LANGUAGE == "python" else fn.get("cpp_name", fn["name"])
+    return sf.shown(fn, LANGUAGE)
 
 
 def spec_pages(fn, what="函数"):

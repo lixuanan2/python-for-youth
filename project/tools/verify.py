@@ -80,12 +80,31 @@ def use_answer(name, proj, n, d):
 # ---------------------------------------------------------------- Python
 
 PY_ALLOWED_METHODS = {"count"}  # 13-string-methods
-PY_FORBIDDEN = {
-    ast.Break: "break（第 27 课）", ast.Continue: "continue", ast.JoinedStr: "f-string（第 28 课）",
-    ast.ListComp: "列表推导式", ast.ClassDef: "类", ast.Import: "import", ast.ImportFrom: "import",
-    ast.Global: "global", ast.With: "with / 文件", ast.Lambda: "lambda", ast.Try: "try（第 22 课）",
-    ast.Dict: "字典（第 17 课）", ast.Tuple: "元组（附加课程 2）",
-}
+# What an answer may use depends on the stage: the latest basics lesson its "needs" name. Each rule says which lesson
+# teaches it (None: never in a project answer).
+PY_RULES = [
+    (ast.Break, 27, "break（第 27 课）"), (ast.Continue, 27, "continue"), (ast.JoinedStr, 28, "f-string（第 28 课）"),
+    (ast.ListComp, None, "列表推导式"), (ast.ClassDef, 32, "类（第 32 课）"), (ast.Import, None, "import"), (ast.ImportFrom, None, "import"),
+    (ast.Global, None, "global"), (ast.With, 30, "with / 文件（第 30 课）"), (ast.Lambda, None, "lambda"), (ast.Try, 22, "try（第 22 课）"),
+    (ast.Dict, 17, "字典（第 17 课）"), (ast.Tuple, None, "元组（附加课程 2）"),
+]
+PY_METHODS = {"append": 10, "replace": 13, "strip": 13, "split": 13, "join": 13, "write": 30}  # method: the lesson that teaches it
+
+
+def stage_lesson(proj, n):
+    """The latest basics lesson stage n builds on (appendix lessons, x1-…, do not raise it)."""
+    st = next(s for s in proj.STAGES if s["id"] == n)
+    numbers = [int(m.group()) for folder, _ in sf.needs(st, LANGUAGE) for m in [re.match(r"\d+", folder)] if m]
+    return max(numbers) if numbers else 0
+
+
+def without_given(text):
+    """The teacher's own block at the top (constants, a struct) is not the students' answer: leave it out of the check."""
+    if sf.GIVEN_MARK not in text:
+        return text
+    start = text.index(sf.GIVEN_MARK)
+    end = text.index(sf.ANSWER_MARK) if sf.ANSWER_MARK in text else len(text)
+    return text[:text.rindex("\n", 0, start) + 1] + text[text.rindex("\n", 0, end) + 1:]
 
 
 def own_methods(proj, cpp=False):
@@ -95,13 +114,19 @@ def own_methods(proj, cpp=False):
     return {fn.get("cpp_name", fn["name"]) if cpp else fn["name"] for st in proj.STAGES for fn in st["functions"]}
 
 
-def py_syntax(path, proj=None):
+def py_syntax(path, proj=None, n=None):
     found = []
     own = own_methods(proj) if proj else set()
-    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+    lesson = stage_lesson(proj, n) if proj and n else 0
+    tree = ast.parse(without_given(path.read_text(encoding="utf-8")))
+    # Methods of a class the answer itself writes may be called once classes are taught.
+    mine = {f.name for c in ast.walk(tree) if isinstance(c, ast.ClassDef) for f in c.body if isinstance(f, ast.FunctionDef)}
+    for node in ast.walk(tree):
         # A class project is done after lessons 32 and 33: its answers are a class.
-        found += [what for t, what in PY_FORBIDDEN.items() if isinstance(node, t) and not (own and t is ast.ClassDef)]
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr not in PY_ALLOWED_METHODS | own:
+        found += [what for t, at, what in PY_RULES if isinstance(node, t) and not (own and t is ast.ClassDef)
+                  and not (at is not None and lesson >= at)]
+        allowed = PY_ALLOWED_METHODS | own | {m for m, at in PY_METHODS.items() if lesson >= at} | (mine if lesson >= 32 else set())
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr not in allowed:
             found.append("." + node.func.attr + "()")
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("ord", "chr", "list"):
             found.append(node.func.id + "()")
@@ -131,7 +156,7 @@ def check_python(name, proj, n):
             good("参考答案通过第 %d 关测试" % k)
         else:
             bad("第 %d 关参考答案没通过第 %d 关测试：%s\n%s" % (n, k, py_summary(out), out[-800:]))
-    found = py_syntax(answer_path(name, proj, n), proj)
+    found = py_syntax(answer_path(name, proj, n), proj, n)
     if found:
         bad("第 %d 关参考答案用到没学过的：%s" % (n, ", ".join(found)))
     else:
@@ -141,18 +166,23 @@ def check_python(name, proj, n):
 
 # ---------------------------------------------------------------- C++
 
-CPP_FORBIDDEN = [
-    (r"\bbreak\b", "break"), (r"\bcontinue\b", "continue"), (r"\bvoid\b", "void（第 25 课）"),
-    (r"&\s*\w+\s*[,)]", "引用参数（第 25 课）"), (r"\+=", "+="), (r"\bclass\b", "类"),
-    (r"\(int\)", "强制转换"), (r"\bconst\b", "const"), (r"\bauto\b", "auto"), (r"\bvector\b", "vector（第 23 课）"),
-    (r"\bstruct\b", "结构体（第 19 课）"), (r"#include\s*<(?!string>)", "别的头文件"), (r"\.\w+\(", "成员函数"),
+# (pattern, the C++ lesson that teaches it or None, what), gated like PY_RULES.
+CPP_RULES = [
+    (r"\bbreak\b", 26, "break"), (r"\bcontinue\b", 26, "continue"), (r"\bvoid\b", 25, "void（第 25 课）"),
+    (r"&\s*\w+\s*[,)]", 25, "引用参数（第 25 课）"), (r"\+=", None, "+="), (r"\bclass\b", 32, "类"),
+    (r"\(int\)", None, "强制转换"), (r"\bconst\b", None, "const"), (r"\bauto\b", None, "auto"), (r"\bvector\b", 23, "vector（第 23 课）"),
+    (r"\bstruct\b", 19, "结构体（第 19 课）"), (r"#include\s*<(?!string>|vector>|fstream>)", None, "别的头文件"),
+    (r"#include\s*<vector>", 23, "vector（第 23 课）"), (r"#include\s*<fstream>", 31, "文件（第 31 课）"), (r"\.\w+\(", 16, "成员函数"),
 ]
+CPP_FORBIDDEN = [(rx, what) for rx, at, what in CPP_RULES]
 CXX = os.environ.get("CXX", "g++")
 
 
-def cpp_syntax(path, proj=None):
-    code = "\n".join(l for l in path.read_text(encoding="utf-8").splitlines() if not l.strip().startswith("//"))
-    rules = CPP_FORBIDDEN
+def cpp_syntax(path, proj=None, n=None):
+    text = without_given(path.read_text(encoding="utf-8"))
+    code = "\n".join(l for l in text.splitlines() if not l.strip().startswith("//"))
+    lesson = stage_lesson(proj, n) if proj and n else 0
+    rules = [(rx, what) for rx, at, what in CPP_RULES if not (at is not None and lesson >= at)]
     own = own_methods(proj, True) if proj else set()
     if own:  # a class project (after C++ lessons 32, 33): a class, void methods and calls of its own methods are taught
         rules = [(rx, what) for rx, what in rules if what not in ("类", "void（第 25 课）", "成员函数")]
@@ -170,7 +200,8 @@ def check_cpp(name, proj, n):
     print("%s 第 %d 关（C++）" % (proj.PROJECT["title"], n))
     d = temp_copy(name, proj, n)
     test = sf.names(LANGUAGE, proj, n)[1]
-    code, out, exe = compile_cpp(test, d)
+    stds = proj.PROJECT.get("cpp_stds", ["c++98", "c++11"])  # a project that needs C++11 (vector<string> v = {…}) says so
+    code, out, exe = compile_cpp(test, d, stds[0])
     if code != 0 or out.strip():
         bad("第 %d 关起始程序编译不干净：%s" % (n, out[:300]))
     else:
@@ -182,7 +213,7 @@ def check_cpp(name, proj, n):
             bad("第 %d 关起始程序：返回码 %s，[错] %d 条" % (n, code, wrong))
     use_answer(name, proj, n, d)
     for k in range(1, n + 1):
-        for std in ("c++98", "c++11"):
+        for std in stds:
             code, out, exe = compile_cpp(sf.names(LANGUAGE, proj, k)[1], d, std)
             if code != 0 or out.strip():
                 bad("第 %d 关参考答案 + 第 %d 关测试（%s）编译不干净：%s" % (n, k, std, out[:300]))
@@ -190,9 +221,9 @@ def check_cpp(name, proj, n):
             code, out = run([str(exe)], d)
             if code != 0 or "[错]" in out:
                 bad("第 %d 关参考答案没通过第 %d 关测试（%s）" % (n, k, std))
-            elif std == "c++98":
-                good("参考答案通过第 %d 关测试（C++98、C++11 都编译）" % k)
-    found = cpp_syntax(answer_path(name, proj, n), proj)
+            elif std == stds[0]:
+                good("参考答案通过第 %d 关测试（%s 都编译）" % (k, "、".join(x.replace("c++", "C++") for x in stds)))
+    found = cpp_syntax(answer_path(name, proj, n), proj, n)
     if found:
         bad("第 %d 关参考答案用到没学过的：%s" % (n, ", ".join(found)))
     else:
@@ -222,7 +253,7 @@ def play_command(name, proj, n, d):
     play = sf.names(LANGUAGE, proj, n)[2]
     if LANGUAGE == "python":
         return [sys.executable, play]
-    code, out, exe = compile_cpp(play, d)
+    code, out, exe = compile_cpp(play, d, proj.PROJECT.get("cpp_stds", ["c++98"])[0])
     if code != 0 or out.strip():
         bad("第 %d 关 %s 编译不干净：%s" % (n, play, out[:400]))
         return None
@@ -258,11 +289,11 @@ def check_play(name, proj):
 
 
 
-def build_api(n, d):
+def build_api(proj, n, d):
     """C++: play_web.py talks to api, built from api.cpp the way a student builds it (plain g++, C++98 clean)."""
     if LANGUAGE == "python":
         return
-    code, out, exe = compile_cpp("api.cpp", d)
+    code, out, exe = compile_cpp("api.cpp", d, proj.PROJECT.get("cpp_stds", ["c++98"])[0])
     if code != 0 or out.strip():
         bad("第 %d 关 api.cpp 编译不干净：%s" % (n, out[:300]))
         return
@@ -280,7 +311,7 @@ def check_web(name, proj):
     for n in stages:
         d = temp_copy(name, proj, n)
         use_answer(name, proj, n, d)
-        build_api(n, d)
+        build_api(proj, n, d)
         code, out = run([sys.executable, "play_web.py", "--selftest"], d)
         if code == 0 and "自检通过" in out and "Traceback" not in out:
             good("第 %d 关 play_web 配参考答案：%s" % (n, out.strip().splitlines()[-1]))
@@ -288,7 +319,7 @@ def check_web(name, proj):
             bad("第 %d 关 play_web 配参考答案：返回码 %s\n%s" % (n, code, out[-600:]))
         shutil.rmtree(d)
         d = temp_copy(name, proj, n)
-        build_api(n, d)
+        build_api(proj, n, d)
         code, out = run([sys.executable, "play_web.py", "--selftest"], d)
         if code != 0 and "test_stage%d.%s 全部通过" % (n, sf.short(LANGUAGE)) in out and "Traceback" not in out:
             good("第 %d 关 play_web 配起始程序：给出提示，没有崩溃" % n)
