@@ -126,7 +126,9 @@ def run_slide(proj, result):
 
 def stage_title(proj, st):
     n = st["id"]
-    needs = "".join(lesson_link(f, a) for f, a in sf.needs(st, LANGUAGE))
+    links = [lesson_link(f, a) for f, a in sf.needs(st, LANGUAGE)]
+    needs = "".join(links)
+    columns = ";grid-template-columns:repeat(3,1fr)" if len(links) > 4 else ""  # 5 or 6 lessons: three to a row, still two rows
     return '''
 <!-- stage %d (made by tools/build.py) -->
 <section class="slide dark" data-stage="%d" aria-label="第 %d 关：%s" data-chapter="第 %d 关">
@@ -134,10 +136,10 @@ def stage_title(proj, st):
   <h2 class="abs r d1" style="left:96px;top:170px;font:800 110px/1.2 var(--text)">%s</h2>
   <p class="abs r d1" style="left:96px;top:330px;width:1728px;font:700 44px/1.5 var(--text)">%s</p>
   <p class="abs r d2" style="left:96px;top:450px;font:400 32px var(--text);color:var(--ghost)">要先学完（点开是基础课件，要联网）：</p>
-  <div class="needs r d2" style="top:510px">%s</div>
+  <div class="needs r d2" style="top:510px%s">%s</div>
   <div class="foot"></div>
 </section>
-''' % (n, n, n, esc(st["title"]), n, esc(proj.PROJECT["title"]), n, len(proj.STAGES), esc(st["title"]), esc(st["goal"]), needs)
+''' % (n, n, n, esc(st["title"]), n, esc(proj.PROJECT["title"]), n, len(proj.STAGES), esc(st["title"]), esc(st["goal"]), columns, needs)
 
 
 SPEC_LINES = 5  # more than this and the hints get a page of their own
