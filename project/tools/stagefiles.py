@@ -17,6 +17,7 @@ def lesson_name(folder):
 
 
 PROVIDED_MARK = "===== 老师写好的：前几关的参考答案，不用改 ====="
+GIVEN_MARK = "===== 老师写好的，不用改 ====="  # constants or a struct the project gives every stage (PROJECT["given_py"])
 ANSWER_MARK = "===== 参考答案 ====="
 
 
@@ -77,18 +78,61 @@ def comment(lines, lang, indent=""):
 
 
 def block(fn, lang, answer):
-    """One function: its header, the explanation as comments, and the answer or the placeholder."""
+    """One function: its header, the explanation as comments, and the answer or the placeholder.
+    A stage that writes a class among functions puts the class's first lines in its first method's py_before /
+    cpp_before (class Level:, or class Level { private: … public:) and C++'s closing }; in the last method's cpp_after."""
     sig = fn[lang + "_sig"]
     inner = indent(sig) + "    "  # a method inside a class is indented one step more
-    lines = [sig] + comment(doc_lines(fn, lang), lang, inner) + (fn[lang + "_body"] if answer else fn[lang + "_stub"])
+    lines = fn.get(lang + "_before", []) + [sig] + comment(doc_lines(fn, lang), lang, inner) + (fn[lang + "_body"] if answer else fn[lang + "_stub"])
     if lang == "cpp":
         lines.append(indent(sig) + "}")
+    lines += fn.get(lang + "_after", [])
     return "\n".join(lines) + "\n"
 
 
 def blocks(stages, lang, answer, in_class=False):
     # Functions are two blank lines apart; methods inside a class, one.
-    return ("\n" if in_class else "\n\n").join(block(fn, lang, answer) for st in stages for fn in st["functions"])
+    fns = [fn for st in stages for fn in st["functions"]]
+    out = ""
+    for k, fn in enumerate(fns):
+        if k:
+            method = in_class or (indent(fn[lang + "_sig"]) and not fn.get(lang + "_before"))
+            out += "\n" if method else "\n\n"
+        out += block(fn, lang, answer)
+    return out
+
+
+def shown(fn, language="python"):
+    """How the guide, the slides and the map name a function (a method can say whose it is: show "Level.get_best")."""
+    if language == "python":
+        return fn.get("show", fn["name"])
+    return fn.get("cpp_show", fn.get("cpp_name", fn["name"]))
+
+
+def top_names(proj, n):
+    """What stage n's tests import: every function and class written in stages 1 to n (not the methods)."""
+    out = []
+    for st in proj.STAGES:
+        for fn in st["functions"] if st["id"] <= n else []:
+            head = (fn.get("py_before") or [""])[0]
+            if head.startswith("class "):
+                out.append(head[6:].split(":")[0].split("(")[0].strip())
+            elif not indent(fn["py_sig"]):
+                out.append(fn["name"])
+    return out
+
+
+def cpp_head(proj):
+    return [""] + ["#include <%s>" % h for h in proj.PROJECT.get("cpp_includes", ["string"])] + ["using namespace std;"]
+
+
+def given(proj, lang):
+    """The block every stage's file starts with when the project gives constants or a struct (PROJECT["given_py"])."""
+    lines = proj.PROJECT.get("given_" + lang)
+    if not lines:
+        return ""
+    mark = "#" if lang == "py" else "//"
+    return "\n\n%s %s\n" % (mark, GIVEN_MARK) + "\n".join(lines) + "\n"
 
 
 def fn_names(st, language="python"):
@@ -113,8 +157,8 @@ def student_file(proj, st, language):
     head += [""] + proj.BOARD_PICTURE
     lines = comment(head, lang)
     if lang == "cpp":
-        lines += ["", "#include <string>", "using namespace std;"]
-    out = "\n".join(lines) + "\n"
+        lines += cpp_head(proj)
+    out = "\n".join(lines) + "\n" + given(proj, lang)
     mark = "#" if lang == "py" else "//"
     cls = klass(proj)
     if cls:  # the marks and the methods go inside the class
@@ -137,11 +181,11 @@ def answer_file(proj, st, language):
     upto = [s for s in proj.STAGES if s["id"] <= n]
     lines = comment(["%s —— 第 1 到 %d 关的参考答案（老师用，不要发给学生）" % (proj.PROJECT["title"], n)], lang)
     if lang == "cpp":
-        lines += ["", "#include <string>", "using namespace std;"]
+        lines += cpp_head(proj)
     mark = "#" if lang == "py" else "//"
     cls = klass(proj)
     if not cls:
-        return "\n".join(lines) + "\n" + "\n\n%s %s\n\n" % (mark, ANSWER_MARK) + blocks(upto, lang, True)
+        return "\n".join(lines) + "\n" + given(proj, lang) + "\n\n%s %s\n\n" % (mark, ANSWER_MARK) + blocks(upto, lang, True)
     close = "\n".join(cls["cpp_close"]) + "\n" if lang == "cpp" else ""
     return ("\n".join(lines) + "\n\n\n" + "\n".join(cls[lang + "_open"]) + "\n    %s %s\n\n" % (mark, ANSWER_MARK)
             + blocks(upto, lang, True, True) + close)
@@ -175,6 +219,8 @@ def cpp_method_names(proj):
 
 
 def py_test(proj, st):
+    if any(isinstance(t, dict) for t in st["tests"]):
+        return py_steps_test(proj, st)
     n = st["id"]
     cls = klass(proj)
     lines = [
@@ -214,6 +260,8 @@ def cpp_check_fn(want):
 
 
 def cpp_test(proj, st):
+    if any(isinstance(t, dict) for t in st["tests"]):
+        return cpp_steps_test(proj, st)
     n = st["id"]
     lines = [
         "// 第 %d 关测试：%s" % (n, st["title"]),
@@ -235,6 +283,217 @@ def cpp_test(proj, st):
             lines.append('    }')
         else:
             lines.append('    %s(%s, %s, "%s");' % (cpp_check_fn(want), call(first, rest, "cpp"), lit(want, "cpp"), what))
+    lines += ["    return check_summary();", "}"]
+    return "\n".join(lines) + "\n"
+
+
+# ---------------------------------------------------------------- tests in steps
+#
+# A test can be a dict instead of a tuple: a few steps, then one thing to check. The same table makes the Python and
+# the C++ tests (as in project-research/sokoban/tools/make_tests.py).
+#   {"steps": [...], "check": expression, "kind": "int", "want": 7, "what": "关卡 A 有 7 行"}
+# Steps:
+#   ("let", "g", expr)          g = expr                       (C++: Type g = expr; the type from PROJECT["cpp_types"])
+#   ("do", expr)                expr                           a call whose result is not kept
+#   ("put", "g", r, c)          put the player at (r, c)       (PROJECT["pos_field"])
+# Expressions:
+#   ("fn", name, args…)         name(args)
+#   ("new", Class, args…)       Class(args)
+#   ("call", obj, method, args…)  obj.method(args)              (C++: the method's cpp_name)
+#   ("field", "g", "rows")      g["rows"]                      (C++: g.rows)
+#   ("grid", "g", "boxes", r, c)  g["boxes"][r][c]              (C++: g.boxes[r][c])
+#   ("index", expr, i), ("len", expr), ("str", obj), ("lvl", "A")   [i], len(…), str(…) / toString(), LEVEL_A
+#   a name in PROJECT["test_vars"] is a variable; any other string is a literal: one letter is a character
+# Kinds: bool, int, char, text, map (a list of strings; C++ vector<string>), pos (where the player is).
+# The levels the tests name are TEST_LEVELS in stages.py. In Python every test turns an error in the student's code
+# into a failure that says which test it was, so a half-written stage still fails cleanly.
+
+def step_vars(proj):
+    return set(proj.PROJECT.get("test_vars", []))
+
+
+def step_py(proj, e):
+    if isinstance(e, bool):
+        return "True" if e else "False"
+    if isinstance(e, int):
+        return str(e)
+    if isinstance(e, str):
+        if e in step_vars(proj):
+            return e
+        return repr(e) if len(e) == 1 else json.dumps(e, ensure_ascii=False)
+    tag, args = e[0], e[1:]
+    if tag == "lvl":
+        return "LEVEL_" + args[0]
+    if tag in ("new", "fn"):
+        return "%s(%s)" % (args[0], ", ".join(step_py(proj, a) for a in args[1:]))
+    if tag == "call":
+        return "%s.%s(%s)" % (step_py(proj, args[0]), args[1], ", ".join(step_py(proj, a) for a in args[2:]))
+    if tag == "field":
+        return '%s["%s"]' % (args[0], args[1])
+    if tag == "grid":
+        return '%s["%s"][%d][%d]' % args
+    if tag == "index":
+        return "%s[%d]" % (step_py(proj, args[0]), args[1])
+    if tag == "len":
+        return "len(%s)" % step_py(proj, args[0])
+    if tag == "str":
+        return "str(%s)" % step_py(proj, args[0])
+    raise ValueError(e)
+
+
+def step_cpp(proj, e):
+    names = cpp_method_names(proj)
+    if isinstance(e, bool):
+        return "true" if e else "false"
+    if isinstance(e, int):
+        return str(e)
+    if isinstance(e, str):
+        if e in step_vars(proj):
+            return e
+        return "'%s'" % e if len(e) == 1 else json.dumps(e, ensure_ascii=False)
+    tag, args = e[0], e[1:]
+    if tag == "lvl":
+        return "LEVEL_" + args[0]
+    if tag == "new":
+        return "%s(%s)" % (args[0], ", ".join(step_cpp(proj, a) for a in args[1:]))
+    if tag == "fn":
+        return "%s(%s)" % (names.get(args[0], args[0]), ", ".join(step_cpp(proj, a) for a in args[1:]))
+    if tag == "call":
+        return "%s.%s(%s)" % (step_cpp(proj, args[0]), names.get(args[1], args[1]), ", ".join(step_cpp(proj, a) for a in args[2:]))
+    if tag == "field":
+        return "%s.%s" % (args[0], args[1])
+    if tag == "grid":
+        return "%s.%s[%d][%d]" % args
+    if tag == "index":
+        return "%s[%d]" % (step_cpp(proj, args[0]), args[1])
+    if tag == "len":
+        return "(int)%s.size()" % step_cpp(proj, args[0])
+    if tag == "str":
+        return "%s.toString()" % step_cpp(proj, args[0])
+    raise ValueError(e)
+
+
+def step_cpp_type(proj, e):
+    if e[0] == "new":
+        return e[1]
+    name = e[1] if e[0] == "fn" else e[2] if e[0] == "call" else None
+    return proj.PROJECT.get("cpp_types", {})[name]
+
+
+def cpp_words(proj, text):
+    """A test's words as C++ students read them: true, false and the C++ names of methods."""
+    for a, b in list(cpp_method_names(proj).items()) + [("True", "true"), ("False", "false")]:
+        text = text.replace(a, b)
+    return text
+
+
+def levels_named(proj, st):
+    text = repr(st["tests"])
+    return [k for k in sorted(getattr(proj, "TEST_LEVELS", {})) if "('lvl', '%s')" % k in text]
+
+
+def pos_field(proj, lang):
+    return proj.PROJECT.get("pos_field", {"py": "player", "cpp": ["pr", "pc"]})[lang]
+
+
+def py_steps_test(proj, st):
+    n = st["id"]
+    lines = [
+        "# 第 %d 关测试：%s" % (n, st["title"]),
+        "# 老师提供，学生不用改。怎么运行见 guide.md。",
+        "# 最后一行是 OK：全部通过。最后一行是 FAILED：往上找 FAIL 的那几条，看中文说明和 AssertionError 后面的“你的 != 应该的”。",
+        "",
+        "import unittest",
+    ] + PY_CONSOLE
+    if proj.PROJECT.get("tests_chdir"):
+        lines += ["import os", "", "os.chdir(os.path.dirname(os.path.abspath(__file__)))  # 在这个文件所在的文件夹里找文件；学生不用管"]
+    lines += ["", "from %s import %s" % (proj.PROJECT["module"], ", ".join(top_names(proj, n)))]
+    for k in levels_named(proj, st):
+        lines += ["", "LEVEL_%s = [" % k] + ["    %s," % json.dumps(row) for row in proj.TEST_LEVELS[k]] + ["]"]
+    lines += ["", "", "class TestStage%d(unittest.TestCase):" % n]
+    field = pos_field(proj, "py")
+    for k, t in enumerate(st["tests"], 1):
+        what = json.dumps(t["what"], ensure_ascii=False)
+        body = []
+        for s in t["steps"]:
+            if s[0] == "let":
+                body.append("%s = %s" % (s[1], step_py(proj, s[2])))
+            elif s[0] == "do":
+                body.append(step_py(proj, s[1]))
+            elif s[0] == "put":
+                body.append('%s["%s"] = [%d, %d]' % (s[1], field, s[2], s[3]))
+        got = step_py(proj, t["check"])
+        if t["kind"] == "pos":
+            got = '%s["%s"]' % (got, field)
+            want = "[%d, %d]" % t["want"]
+        elif t["kind"] in ("map", "text"):
+            want = json.dumps(t["want"], ensure_ascii=False)
+        else:
+            want = step_py(proj, t["want"])
+        lines += ["", "    def test_%02d(self):" % k, '        """%s"""' % t["what"].replace('"', '\\"'), "        try:"]
+        lines += ["            " + b for b in body] + ["            got = " + got]
+        lines += ["        except Exception as e:  # 你的程序在这里出错了：也算这一条没通过，并说出错在哪",
+                  "            self.fail(%s + \"（运行出错：\" + type(e).__name__ + \": \" + str(e) + \"）\")" % what,
+                  "        self.assertEqual(got, %s, %s)" % (want, what)]
+    lines += ["", "", 'if __name__ == "__main__":', "    unittest.main(verbosity=2)"]
+    return "\n".join(lines) + "\n"
+
+
+LINES_TEXT = [
+    "// 把几行连成一段字，方便比较：每行后面一个 '|'",
+    "string lines_text(vector<string> v) {",
+    "    string s = \"\";",
+    "    int n = v.size();",
+    "    for (int i = 0; i < n; i++) {",
+    "        s = s + v[i] + \"|\";",
+    "    }",
+    "    return s;",
+    "}",
+]
+
+
+def cpp_steps_test(proj, st):
+    n = st["id"]
+    module = proj.PROJECT["module"]
+    lines = ["// 第 %d 关测试：%s" % (n, st["title"]), "// 老师提供，学生不用改。编译运行这个文件，怎么运行见 guide.md。",
+             "// 它会用同一个文件夹里你写的 %s.h。" % module, "", '#include "%s.h"' % module, '#include "check.h"']
+    file = proj.PROJECT.get("test_file")
+    uses_file = file and file in repr(st["tests"])
+    if uses_file:
+        lines.append("#include <iostream>")
+    for k in levels_named(proj, st):
+        lines += ["", "vector<string> LEVEL_%s = {" % k] + ["    %s," % json.dumps(row) for row in proj.TEST_LEVELS[k]] + ["};"]
+    if any(t["kind"] == "map" for t in st["tests"]):
+        lines += [""] + LINES_TEXT
+    lines += ["", "int main() {"]
+    if uses_file:
+        lines += ['    ifstream file("%s");' % file, "    if (!file) {",
+                  '        cout << "找不到 %s：要在这个文件夹里运行测试。" << endl;' % file, "    }"]
+    row, col = pos_field(proj, "cpp")
+    for t in st["tests"]:
+        what = cpp_words(proj, t["what"])
+        body, declared = [], set()
+        for s in t["steps"]:
+            if s[0] == "let":
+                head = "" if s[1] in declared else step_cpp_type(proj, s[2]) + " "
+                declared.add(s[1])
+                body.append("%s%s = %s;" % (head, s[1], step_cpp(proj, s[2])))
+            elif s[0] == "do":
+                body.append(step_cpp(proj, s[1]) + ";")
+            elif s[0] == "put":
+                body += ["%s.%s = %d;" % (s[1], row, s[2]), "%s.%s = %d;" % (s[1], col, s[3])]
+        got = step_cpp(proj, t["check"])
+        if t["kind"] == "pos":
+            body.append('check_int(%s.%s, %d, "%s（行）");' % (got, row, t["want"][0], what))
+            body.append('check_int(%s.%s, %d, "%s（列）");' % (got, col, t["want"][1], what))
+        elif t["kind"] == "map":
+            body.append('check_text(lines_text(%s), %s, "%s");' % (got, json.dumps("".join(r + "|" for r in t["want"]), ensure_ascii=False), what))
+        elif t["kind"] == "text":
+            body.append('check_text(%s, %s, "%s");' % (got, json.dumps(t["want"], ensure_ascii=False), what))
+        else:
+            check = {"bool": "check_bool", "int": "check_int", "char": "check_char"}[t["kind"]]
+            body.append('%s(%s, %s, "%s");' % (check, got, step_cpp(proj, t["want"]), what))
+        lines += ["    {"] + ["        " + b for b in body] + ["    }"]
     lines += ["    return check_summary();", "}"]
     return "\n".join(lines) + "\n"
 
@@ -310,7 +569,7 @@ def dev_doc(proj, language):
     L += [line for line in proj.PROJECT.get("class_note_py" if py else "class_note_cpp", [])]  # a class project says what the class is
     L += ["## 一关一关来", "", "| 关 | 做什么 | 要写的%s | 要先学完 |" % unit(proj), "| --- | --- | --- | --- |"]
     for st in proj.STAGES:
-        L.append("| %d | %s | %s | %s |" % (st["id"], st["title"], "、".join("`%s`" % f for f in fn_names(st, language)),
+        L.append("| %d | %s | %s | %s |" % (st["id"], st["title"], "、".join("`%s`" % shown(fn, language) for fn in st["functions"]),
                                            "、".join(f for f, _ in needs(st, language))))
     L += ["", "%s名和参数必须照这份文档写，一个字母也不能改：老师的测试按这些名字检查。" % ("类名、方法" if klass(proj) else "函数"), ""]
     L += ["## 每关的文件夹", "", "每关一个文件夹（`stage1` 到 `stage%d`），老师用 U 盘发。打开哪一关，就用编辑器打开那一个文件夹。" % last, ""]
@@ -365,7 +624,7 @@ def dev_doc(proj, language):
         L += [line for text in st.get("before_py" if py else "before_cpp", []) for line in (text, "")]
         for fn in st["functions"]:
             sig, plain, examples = spec(fn, language)
-            title = fn["name"] if py else fn.get("cpp_name", fn["name"])
+            title = shown(fn, language)
             L += ["### `%s`" % title, "", "```%s" % lang, sig, "```", ""]
             L += ["- " + line for line in plain]
             if examples:
