@@ -124,7 +124,7 @@ def run_demo(code):
         built = subprocess.run([os.environ.get("CXX", "g++"), "-std=c++11", "-x", "c++", "-", "-o", str(exe)], input=code.encode(), capture_output=True, timeout=60)
         if built.returncode:
             return built
-        return subprocess.run([str(exe)], capture_output=True, timeout=10)
+        return subprocess.run([str(exe)], cwd=scratch, capture_output=True, timeout=10)  # a demo that writes a file writes it here
 
 
 def check_demos(decks):

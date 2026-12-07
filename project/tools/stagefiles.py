@@ -471,13 +471,21 @@ def cpp_steps_test(proj, st):
                   '        cout << "找不到 %s：要在这个文件夹里运行测试。" << endl;' % file, "    }"]
     row, col = pos_field(proj, "cpp")
     for t in st["tests"]:
-        what = cpp_words(proj, t["what"])
-        body, declared = [], set()
+        what = cpp_words(proj, t["what"]).replace("\\", "\\\\").replace('"', '\\"')  # inside a C++ string literal
+        body, declared, guards = [], set(), []
+        # A vector the test reads by index (pack[2]) is checked for size first: C++ does not stop at a missing item,
+        # so a short (or still empty) vector fails this test cleanly instead of crashing the whole test program.
+        far = {}
+        for v, i in re.findall(r"\('index', '(\w+)', (\d+)\)", repr(t)):
+            far[v] = max(far.get(v, 0), int(i))
         for s in t["steps"]:
             if s[0] == "let":
                 head = "" if s[1] in declared else step_cpp_type(proj, s[2]) + " "
                 declared.add(s[1])
                 body.append("%s%s = %s;" % (head, s[1], step_cpp(proj, s[2])))
+                if s[1] in far and s[1] not in guards:
+                    guards.append(s[1])
+                    body.append("if ((int)%s.size() > %d) {" % (s[1], far[s[1]]))
             elif s[0] == "do":
                 body.append(step_cpp(proj, s[1]) + ";")
             elif s[0] == "put":
@@ -493,6 +501,15 @@ def cpp_steps_test(proj, st):
         else:
             check = {"bool": "check_bool", "int": "check_int", "char": "check_char"}[t["kind"]]
             body.append('%s(%s, %s, "%s");' % (check, got, step_cpp(proj, t["want"]), what))
+        for v in reversed(guards):
+            body.append("} else {")
+            body.append('check_int((int)%s.size(), %d, "%s（%s 里的个数不够）");' % (v, far[v] + 1, what, v))
+            body.append("}")
+        depth = 0
+        for k, b in enumerate(body):  # indent what the size checks wrap
+            depth -= b.startswith("}")
+            body[k] = "    " * depth + b
+            depth += b.endswith("{")
         lines += ["    {"] + ["        " + b for b in body] + ["    }"]
     lines += ["    return check_summary();", "}"]
     return "\n".join(lines) + "\n"
