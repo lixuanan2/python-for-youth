@@ -75,16 +75,17 @@ footer{max-width:1180px;margin:0 auto;padding:30px 32px 56px;color:var(--muted);
 <h2>我们要做什么</h2>
 <p>在仓库里推箱子，把每个箱子推到目标格上就过关。分 8 关：前 5 关用二维列表和字典做出能玩的游戏，第 6 关从文件读关卡，最后两关用类给每关记名字和最好成绩。</p>
 <p><b>开始之前</b>：先学完基础课件的第 20 课 二维列表（<code>20-2d-lists</code>），才能做第 1 关。每关还要先学完哪几课，见下面的表。</p>
-<pre>地图是一张字符画，一个字符一格：
+<pre>地图是一张字符画，一个字符一格。下面这张叫“关卡 A”，测试里也用它：
 
     #######      '#' 墙     ' ' 空地    '.' 目标
     #     #      '$' 箱子   '*' 箱子在目标上
     #  $  #      '@' 人     '+' 人站在目标上
     #  @  #
     #  $. #      方向：'U' 上  'D' 下  'L' 左  'R' 右
+    #  $# #
     #######
 
-第几行第几列都从 0 数：上面这张图里，人在第 3 行第 3 列。把每个箱子都推到目标上，就过关。</pre>
+关卡 A 有 7 行、7 列。第几行第几列都从 0 数：人在第 3 行第 3 列。把每个箱子都推到目标上，就过关。</pre>
 <h2>一关一关来</h2>
 <table><thead><tr><th>关</th><th>做什么</th><th>要写的函数</th><th>要先学完</th></tr></thead><tbody><tr><td>1</td><td>开局</td><td><code>count_cols</code>、<code>blank_game</code>、<code>read_cell</code>、<code>new_game</code></td><td>20-2d-lists、17-dict-basics、15-params-return、12-string-basics</td></tr><tr><td>2</td><td>画出来</td><td><code>cell</code>、<code>board_lines</code></td><td>20-2d-lists、12-string-basics、10-list-basics</td></tr><tr><td>3</td><td>走一步、推箱子</td><td><code>step_row</code>、<code>step_col</code>、<code>is_free</code>、<code>move</code></td><td>20-2d-lists、05-logic、15-params-return</td></tr><tr><td>4</td><td>过关了吗</td><td><code>boxes_left</code>、<code>is_won</code></td><td>20-2d-lists、08-loop-tally</td></tr><tr><td>5</td><td>撤销和重来</td><td><code>undo</code>、<code>restart</code></td><td>12-string-basics、06-for-loop、20-2d-lists</td></tr><tr><td>6</td><td>从文件读关卡</td><td><code>load_level</code>、<code>count_levels</code></td><td>30-files、22-try-except、13-string-methods</td></tr><tr><td>7</td><td>一关是一个对象</td><td><code>Level(title, lines)</code>、<code>Level.get_title</code>、<code>Level.get_map</code>、<code>Level.get_best</code>、<code>Level.set_best</code>、<code>Level.__str__</code>、<code>Level.start</code></td><td>32-classes、33-classes-2</td></tr><tr><td>8</td><td>关卡包和最好成绩</td><td><code>load_title</code>、<code>load_pack</code>、<code>save_best</code>、<code>load_best</code></td><td>33-classes-2、30-files、12-string-basics</td></tr></tbody></table>
 <p>函数名和参数必须照这份文档写，一个字母也不能改：老师的测试按这些名字检查。</p>
@@ -109,7 +110,7 @@ footer{max-width:1180px;margin:0 auto;padding:30px 32px 56px;color:var(--muted);
 <ul><li><code>count_cols([&quot;#####&quot;, &quot;#@$.#&quot;, &quot;#####&quot;]) 还 5</code></li><li><code>count_cols([&quot;###&quot;, &quot;#@ ##&quot;, &quot;####&quot;]) 还 5</code>：最长的一行在中间</li></ul>
 <h3><code>blank_game</code></h3>
 <pre>def blank_game(lines):</pre>
-<ul><li>给它：关卡 lines</li><li>还给你：一盘空的游戏（字典）：&quot;rows&quot; 是行数，&quot;cols&quot; 用 count_cols 算；&quot;ground&quot; 每格 ' '，&quot;boxes&quot; 每格 False，都是 rows 行 cols 列</li><li>&quot;player&quot; 是 [0, 0]，&quot;steps&quot; 是 0，&quot;moves&quot; 是 &quot;&quot;，&quot;level&quot; 就是 lines</li></ul>
+<ul><li>给它：关卡 lines</li><li>还给你：一盘空的游戏（字典）：&quot;rows&quot; 是行数，&quot;cols&quot; 用 count_cols 算；&quot;ground&quot; 每格 ' '，&quot;boxes&quot; 每格 False，都是 rows 行 cols 列</li><li>&quot;player&quot; 是 [0, 0]，&quot;steps&quot; 是 0，&quot;moves&quot; 是 &quot;&quot;，&quot;level&quot; 就是 lines</li><li>怎么造 rows 行 cols 列：每一行先造一个空列表，append 好 cols 格，再把这一行 append 进去</li><li>注意：不要写 [[' '] * cols] * rows。那样每一行都是同一个列表，改一格，整列都跟着变（第 20 课小测“同一排装两次”）</li></ul>
 <p>例子：</p>
 <ul><li><code>blank_game([&quot;#####&quot;, &quot;#@$.#&quot;, &quot;#####&quot;])[&quot;cols&quot;] 还 5</code></li></ul>
 <h3><code>read_cell</code></h3>
@@ -132,7 +133,7 @@ footer{max-width:1180px;margin:0 auto;padding:30px 32px 56px;color:var(--muted);
 <pre>def cell(game, r, c):</pre>
 <ul><li>给它：一盘游戏 game，第 r 行第 c 列</li><li>还给你：这一格画出来的字符：人 '@'、箱子 '$'，没有人和箱子就是地面 '#'、'.'、' '</li><li>人站在目标上画 '+'，箱子在目标上画 '*'；地图外面（r、c 不在范围里）算空地 ' '</li></ul>
 <p>例子：</p>
-<ul><li><code>关卡 &quot;#@$.#&quot; 开局，cell(game, 1, 1) 还 '@'，cell(game, 1, 2) 还 '$'</code></li><li><code>cell(game, -1, 0) 还 ' '</code>：地图外面</li></ul>
+<ul><li><code>关卡 [&quot;#####&quot;, &quot;#@$.#&quot;, &quot;#####&quot;] 开局，cell(game, 1, 1) 还 '@'，cell(game, 1, 2) 还 '$'</code></li><li><code>cell(game, -1, 0) 还 ' '</code>：地图外面</li></ul>
 <h3><code>board_lines</code></h3>
 <pre>def board_lines(game):</pre>
 <ul><li>给它：一盘游戏 game</li><li>还给你：整张地图画出来的样子：字符串列表，一行一个字符串，每行都是 game[&quot;cols&quot;] 个字符</li></ul>
@@ -161,7 +162,7 @@ footer{max-width:1180px;margin:0 auto;padding:30px 32px 56px;color:var(--muted);
 <ul><li><code>关卡 A 开局，is_free(game, 1, 1) 还 True，is_free(game, 0, 0) 还 False</code>：墙</li></ul>
 <h3><code>move</code></h3>
 <pre>def move(game, d):</pre>
-<ul><li>给它：一盘游戏 game，方向 d</li><li>还给你：走完这一步的 game。走不了（撞墙、箱子推不动、不认识的方向）就原样交回，什么都不变</li><li>前面是箱子：箱子再往前一格能站，就把箱子推过去，人跟上；不能站就推不动</li><li>走成了：game[&quot;steps&quot;] 加 1，game[&quot;moves&quot;] 后面加上 d</li><li>提示：用 step_row、step_col 算出要去的格子；用 cell 看那里是不是箱子（'$' 或 '*'），用 is_free 看能不能站</li></ul>
+<ul><li>给它：一盘游戏 game，方向 d</li><li>还给你：走完这一步的 game。按顺序查：</li><li>1. 不认识的方向：走不成</li><li>2. 前面是墙或地图外面：走不成</li><li>3. 前面是箱子：箱子再往前一格能站，就把箱子推过去，人跟上；不能站，走不成</li><li>4. 走成了：人挪过去，game[&quot;steps&quot;] 加 1，game[&quot;moves&quot;] 后面加上 d</li><li>走不成就原样交回，什么都不变</li><li>提示：用 step_row、step_col 算出要去的格子；用 cell 看那里是不是箱子（'$' 或 '*'），用 is_free 看能不能站</li></ul>
 <p>例子：</p>
 <ul><li><code>关卡 A 开局人在 (3, 3)，game = move(game, 'U') 以后，人在 (2, 3)，箱子被推到 (1, 3)</code></li></ul>
 <p><b>测试全过以后</b>：运行 <code>play.py</code>。可以走了！输入 w、a、s、d 一步一步走，推箱子。过关由前端自己数。</p>
@@ -174,12 +175,12 @@ footer{max-width:1180px;margin:0 auto;padding:30px 32px 56px;color:var(--muted);
 <pre>def boxes_left(game):</pre>
 <ul><li>给它：一盘游戏 game</li><li>还给你：还有几个目标上没有箱子</li></ul>
 <p>例子：</p>
-<ul><li><code>关卡 &quot;#@$.#&quot; 开局还 1；往右推一步以后还 0</code></li></ul>
+<ul><li><code>关卡 [&quot;#####&quot;, &quot;#@$.#&quot;, &quot;#####&quot;] 开局还 1；往右推一步以后还 0</code></li></ul>
 <h3><code>is_won</code></h3>
 <pre>def is_won(game):</pre>
 <ul><li>给它：一盘游戏 game</li><li>还给你：过关了没有：每个目标上都有箱子就是 True</li></ul>
 <p>例子：</p>
-<ul><li><code>关卡 &quot;#@*  #&quot; 开局就是 True</code>：箱子一开始就在目标上</li></ul>
+<ul><li><code>关卡 [&quot;######&quot;, &quot;#@*  #&quot;, &quot;######&quot;] 开局就是 True</code>：箱子一开始就在目标上</li></ul>
 <p><b>测试全过以后</b>：运行 <code>play.py</code>。“还差几个箱子”“过关”改由你的 <code>boxes_left</code> 和 <code>is_won</code> 说了算，过关自动进下一关。</p>
 <p><b>网页版</b>：运行 <code>play_web.py</code>，浏览器会打开一个网页。“还差几个箱子”和过关由你的 <code>boxes_left</code>、<code>is_won</code> 说了算，过关自动进下一关。</p>
 <p><b>做完了？想一想</b>：如果一个关卡的箱子比目标多，is_won 什么时候算过关？要不要管这种关卡？</p>
@@ -259,7 +260,7 @@ footer{max-width:1180px;margin:0 auto;padding:30px 32px 56px;color:var(--muted);
 <ul><li><code>先 set_best(12)，再 set_best(15)，get_best() 还是 12；再 set_best(9)，变成 9</code></li><li><code>set_best(0)、set_best(-3) 都不改</code></li></ul>
 <h3><code>Level.__str__</code></h3>
 <pre>def __str__(self):</pre>
-<ul><li>给它：（只有 self）</li><li>还给你：一句介绍：还没过是 名字 + NOT_YET；过了是 名字 + BEST_WORD + 步数 + STEPS_WORD</li><li>NOT_YET、BEST_WORD、STEPS_WORD 是文件最上面老师给的，直接用</li></ul>
+<ul><li>给它：（只有 self）</li><li>还给你：一句介绍：还没过是 名字 + NOT_YET；过了是 名字 + BEST_WORD + 步数 + STEPS_WORD</li><li>NOT_YET、BEST_WORD、STEPS_WORD 是文件最上面老师给的，直接用</li><li>步数是整数，要先用 str(...) 变成字符串才能拼：str(12) 是 &quot;12&quot;</li></ul>
 <p>例子：</p>
 <ul><li><code>还没过时 str(level) 是 &quot;小试身手：还没过&quot;；最好 12 步时是 &quot;小试身手：最好 12 步&quot;</code></li></ul>
 <h3><code>Level.start</code></h3>
@@ -275,7 +276,7 @@ footer{max-width:1180px;margin:0 auto;padding:30px 32px 56px;color:var(--muted);
 <ul><li><b>要先学完</b>：33-classes-2（类（下）（一排对象））、30-files（读写文件（写文件））、12-string-basics（字符串基础（切片））</li><li><b>大约要多久</b>：约 1 到 2 节课</li><li><b>文件夹</b>：<code>stage8</code>，测试是 <code>test_stage8.py</code></li></ul>
 <h3><code>load_title</code></h3>
 <pre>def load_title(name, k):</pre>
-<ul><li>给它：关卡文件的名字 name，第几关 k</li><li>还给你：第 k 关的名字：那一段里分号开头的一行，去掉分号；没有名字就交回 &quot;&quot;</li></ul>
+<ul><li>给它：关卡文件的名字 name，第几关 k</li><li>还给你：第 k 关的名字：那一段里分号开头的一行，去掉分号；没有名字就交回 &quot;&quot;</li><li>去掉分号用切片（第 12 课）：line[1:] 是从第 1 个字符一直到最后</li></ul>
 <p>例子：</p>
 <ul><li><code>test_levels.txt 第 1 关的名字是 &quot;第一关&quot;，第 2 关没有名字，交回 &quot;&quot;</code></li></ul>
 <h3><code>load_pack</code></h3>

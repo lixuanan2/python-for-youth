@@ -26,6 +26,8 @@ def blank_game(lines):
     # 给它：关卡 lines
     # 还给你：一盘空的游戏（字典）："rows" 是行数，"cols" 用 count_cols 算；"ground" 每格 ' '，"boxes" 每格 False，都是 rows 行 cols 列
     # "player" 是 [0, 0]，"steps" 是 0，"moves" 是 ""，"level" 就是 lines
+    # 怎么造 rows 行 cols 列：每一行先造一个空列表，append 好 cols 格，再把这一行 append 进去
+    # 注意：不要写 [[' '] * cols] * rows。那样每一行都是同一个列表，改一格，整列都跟着变（第 20 课小测“同一排装两次”）
     # 例子：blank_game(["#####", "#@$.#", "#####"])["cols"] 还 5
     cols = count_cols(lines)
     game = {"rows": len(lines), "cols": cols, "ground": [], "boxes": [],
@@ -74,7 +76,7 @@ def cell(game, r, c):
     # 给它：一盘游戏 game，第 r 行第 c 列
     # 还给你：这一格画出来的字符：人 '@'、箱子 '$'，没有人和箱子就是地面 '#'、'.'、' '
     # 人站在目标上画 '+'，箱子在目标上画 '*'；地图外面（r、c 不在范围里）算空地 ' '
-    # 例子：关卡 "#@$.#" 开局，cell(game, 1, 1) 还 '@'，cell(game, 1, 2) 还 '$'
+    # 例子：关卡 ["#####", "#@$.#", "#####"] 开局，cell(game, 1, 1) 还 '@'，cell(game, 1, 2) 还 '$'
     #       cell(game, -1, 0) 还 ' '（地图外面）
     if r < 0 or r >= game["rows"] or c < 0 or c >= game["cols"]:
         return ' '
@@ -137,9 +139,12 @@ def is_free(game, r, c):
 
 def move(game, d):
     # 给它：一盘游戏 game，方向 d
-    # 还给你：走完这一步的 game。走不了（撞墙、箱子推不动、不认识的方向）就原样交回，什么都不变
-    # 前面是箱子：箱子再往前一格能站，就把箱子推过去，人跟上；不能站就推不动
-    # 走成了：game["steps"] 加 1，game["moves"] 后面加上 d
+    # 还给你：走完这一步的 game。按顺序查：
+    #   1. 不认识的方向：走不成
+    #   2. 前面是墙或地图外面：走不成
+    #   3. 前面是箱子：箱子再往前一格能站，就把箱子推过去，人跟上；不能站，走不成
+    #   4. 走成了：人挪过去，game["steps"] 加 1，game["moves"] 后面加上 d
+    # 走不成就原样交回，什么都不变
     # 提示：用 step_row、step_col 算出要去的格子；用 cell 看那里是不是箱子（'$' 或 '*'），用 is_free 看能不能站
     # 例子：关卡 A 开局人在 (3, 3)，game = move(game, 'U') 以后，人在 (2, 3)，箱子被推到 (1, 3)
     dr = step_row(d)
@@ -164,7 +169,7 @@ def move(game, d):
 def boxes_left(game):
     # 给它：一盘游戏 game
     # 还给你：还有几个目标上没有箱子
-    # 例子：关卡 "#@$.#" 开局还 1；往右推一步以后还 0
+    # 例子：关卡 ["#####", "#@$.#", "#####"] 开局还 1；往右推一步以后还 0
     n = 0
     for r in range(game["rows"]):
         for c in range(game["cols"]):
@@ -176,5 +181,5 @@ def boxes_left(game):
 def is_won(game):
     # 给它：一盘游戏 game
     # 还给你：过关了没有：每个目标上都有箱子就是 True
-    # 例子：关卡 "#@*  #" 开局就是 True（箱子一开始就在目标上）
+    # 例子：关卡 ["######", "#@*  #", "######"] 开局就是 True（箱子一开始就在目标上）
     return boxes_left(game) == 0
