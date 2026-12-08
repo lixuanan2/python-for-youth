@@ -82,11 +82,13 @@ def lesson_link(folder, about):
 
 
 def map_slide(proj):
-    many = len(proj.STAGES) > 5  # more stages than fit at full size: smaller rows (project.css, .route.many)
+    said = [st.get("summary") or "、".join(sf.shown(fn, LANGUAGE) for fn in st["functions"]) for st in proj.STAGES]
+    # More stages than fit at full size, or a stage whose names would take two lines: smaller rows (project.css, .route.many)
+    many = len(proj.STAGES) > 5 or max(len(text) for text in said) > 28
     rows = "".join('<div class="r d%d" style="grid-template-columns:%s"><code>第 %d 关</code><span>%s</span><span class="fn">%s</span></div>'
-                   % (min(3, 1 + k // 2), "250px 1fr 800px" if many else "330px 1fr 560px", st["id"], esc(st["title"]),
-                      esc(st.get("summary") or "、".join(sf.shown(fn, LANGUAGE) for fn in st["functions"])))
+                   % (min(3, 1 + k // 2), "250px 1fr 800px" if many else "330px 1fr 560px", st["id"], esc(st["title"]), esc(said[k]))
                    for k, st in enumerate(proj.STAGES))
+    most = max(len(st["functions"]) for st in proj.STAGES)
     return '''
 <!-- map (made by tools/build.py) -->
 <section class="slide" aria-label="%s：项目地图" data-chapter="地图">
@@ -97,7 +99,7 @@ def map_slide(proj):
   <div class="foot"></div>
 </section>
 ''' % (esc(proj.PROJECT["title"]), esc(proj.PROJECT["title"]), esc(proj.PROJECT["title"]), len(proj.STAGES), " many" if many else "", 300 if many else 330, rows,
-       "一两个函数" if not sf.klass(proj) else "%s 的几个方法" % sf.klass(proj)["name"])
+       ("一两个函数" if most <= 2 else "两三个函数" if most == 3 else "几个函数") if not sf.klass(proj) else "%s 的几个方法" % sf.klass(proj)["name"])
 
 
 EDITORS = {"python": "PyCharm、VS Code", "cpp": "Dev-C++、VS Code"}

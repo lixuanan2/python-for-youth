@@ -1,0 +1,206 @@
+<!-- @map -->
+
+<!-- the finished project first: what five stages add up to -->
+<section class="slide lay-pair" aria-label="先看成品">
+  <h2 class="t r">先看成品：做完 5 关，就能破解老师的密信</h2>
+  <div class="col">
+  <div class="slip r d1" style="width:820px;background:var(--night);color:#f4f2ec"><small style="color:var(--ghost)">play.py：终端版，每关都有</small><pre style="font-size:21px;line-height:1.35">破解第几封：1
+  钥匙  2  119 分  ivbo zjoh kjb sv nj nb yjbp evj
+  钥匙  3  177 分  huan ying jia ru mi ma xiao dui
+  钥匙  4  137 分  gtzm xhmf ihz qt lh lz whzn cth
+最像真话的：钥匙 3</pre></div>
+    <p class="say r d3" style="width:820px">右边是网页版“密码转盘” <code>play_web.py</code>，每关都有，做完一关网页就多一样东西。两个画面背后，都是你写的同一组函数。</p>
+  </div>
+  <div class="col"><img class="r d2" src="web.png" alt="网页版：左边是密码转盘和老师的密信，右边列着每个函数最近交回了什么" style="width:640px;box-shadow:0 16px 36px #0003"></div>
+  <div class="foot"></div>
+</section>
+
+<!-- @run -->
+
+<!-- @stage 1 -->
+
+<!-- think: a letter is a number, and % turns it round -->
+<section class="slide dark lay-think" aria-label="一起想：字母和数字">
+  <h2 class="t r">一起想：字母和数字怎么换？</h2>
+  <div class="editor r d1" style="--fs:32px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>ALPHA = "abcdefghijklmnopqrstuvwxyz"
+print(ALPHA[3], ALPHA[25])
+print(27 % 26, -1 % 26)
+print(ALPHA[-1 % 26])</pre></div>
+  <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>d z
+1 25
+z</pre></div>
+  <p class="say r d3"><code>ALPHA[p]</code> 是第 p 个字母。<code>% 26</code> 让数字转圈：27 转回 1，-1 转到 25。Python 里负数 <code>% 26</code> 的结果也在 0 到 25 之间，往回移也能直接用。</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: three functions together, and a capital letter -->
+<section class="slide lay-quiz" aria-label="小测：三个函数连起来">
+  <h2 class="t r">小测：会输出什么？</h2>
+  <div class="editor r d1" style="--fs:34px"><div class="tab">写好第 1 关以后</div>
+<pre class="code">a = letter_pos('y')
+b = letter_at(a + 5)
+c = shift_letter('Y', 5)
+print(a, b, c)</pre></div>
+  <div class="quiz r d2" data-right="0">
+    <button type="button" data-fb="答对了！y 是第 24 个；24 + 5 = 29，转一圈是 3，就是 d；大写的 Y 不是小写字母，原样交回。"><i>1</i>24 d Y</button>
+    <button type="button" data-fb="字母从 0 数：a 是 0，y 是 24，不是 25。"><i>2</i>25 e Y</button>
+    <button type="button" data-fb="只移小写字母：大写的 Y 原样交回。"><i>3</i>24 d D</button>
+    <button type="button" data-fb="29 比 25 大，但 letter_at 会用 % 26 转圈，不会出错。"><i>4</i>报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 1 -->
+
+<!-- @stage 2 -->
+
+<!-- think: build a new string one character at a time -->
+<section class="slide dark lay-think" aria-label="一起想：拼出一句新的">
+  <h2 class="t r">一起想：一个字一个字拼出新的一句</h2>
+  <div class="editor r d1" style="--fs:44px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>s = "ab c"
+out = ""
+for c in s:
+    out = c + out
+print(out)</pre></div>
+  <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>c ba</pre></div>
+  <p class="say r d3">字符串不能只改一个字，就从空字符串开始拼一句新的。<code>c + out</code> 接在前面，整句倒过来了；接在后面，顺序不变。<code>encrypt</code> 拼的时候要接在哪边？</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: decrypt with a key one round bigger -->
+<section class="slide lay-quiz" aria-label="小测：钥匙多转一圈">
+  <h2 class="t r">小测：会输出什么？</h2>
+  <div class="editor r d1" style="--fs:34px"><div class="tab">写好第 2 关以后</div>
+<pre class="code">s = encrypt("zoo", 3)
+t = decrypt(s, 29)
+print(s, t)</pre></div>
+  <div class="quiz r d2" data-right="1">
+    <button type="button" data-fb="z 往后移 3 个，过了 z 从 a 接着数，是 c，不是 ]。"><i>1</i>]rr zoo</button>
+    <button type="button" data-fb="答对了！zoo 移 3 个是 crr；往回移 29 个等于往回移 3 个（多转了一圈），又变回 zoo。"><i>2</i>crr zoo</button>
+    <button type="button" data-fb="29 比 26 大也没关系：letter_at 用 % 26 转圈，不会出错。"><i>3</i>crr 报错</button>
+    <button type="button" data-fb="往回移 29 个和往回移 3 个一样，所以能解回原来那句。"><i>4</i>crr wll</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 2 -->
+
+<!-- @stage 3 -->
+
+<!-- think: try every one, keep the best index -->
+<section class="slide dark lay-think" aria-label="一起想：都试一遍，挑最高的">
+  <h2 class="t r">一起想：都试一遍，记住最好的是第几个</h2>
+  <div class="editor r d1" style="--fs:36px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>scores = [3, 8, 5, 8]
+best = 0
+for i in range(1, 4):
+    if scores[i] > scores[best]:
+        best = i
+print(best)</pre></div>
+  <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>1</pre></div>
+  <p class="say r d3"><code>best</code> 记的是第几个，不是分数。第 3 个也是 8 分，但 <code>&gt;</code> 要更高才换，一样高留前面的。<code>best_key</code> 也这样挑钥匙，只是分数要现算：解出来再打分。</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: a loop that stops one key short -->
+<section class="slide lay-quiz" aria-label="小测：少试一把钥匙">
+  <h2 class="t r">小测：best_key 这样写，哪封会破错？</h2>
+  <div class="editor r d1" style="--fs:34px"><div class="tab">best_key 里的循环</div>
+<pre class="code">best = 0
+for k in range(1, 25):
+    ...</pre></div>
+  <div class="quiz r d2" data-right="2">
+    <button type="button" data-fb="钥匙 1 试了：range(1, 25) 从 1 开始。"><i>1</i>用钥匙 1 加密的</button>
+    <button type="button" data-fb="没加密就是钥匙 0：best 一开始就是 0，不用在循环里试。"><i>2</i>没加密的</button>
+    <button type="button" data-fb="答对了！range(1, 25) 只到 24，钥匙 25 从来没试过。测试里有一条专门查钥匙 25。"><i>3</i>用钥匙 25 加密的</button>
+    <button type="button" data-fb="少了一把钥匙：range 不包括后面那个数。"><i>4</i>都破得对</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 3 -->
+
+<!-- @stage 4 -->
+
+<!-- think: a function hands back a dict -->
+<section class="slide dark lay-think" aria-label="一起想：函数交回一个字典">
+  <h2 class="t r">一起想：函数交回一个字典</h2>
+  <div class="editor r d1" style="--fs:30px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>def make_card(name, score):
+    return {"name": name, "score": score}
+
+a = make_card("小明", 80)
+b = make_card("小红", 95)
+best = a
+if b["score"] > best["score"]:
+    best = b
+print(best["name"])</pre></div>
+  <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>小红</pre></div>
+  <p class="say r d3">函数可以把几样东西装进一个字典交回来。比的是 <code>"score"</code>，留下的是整个字典，所以最后还拿得到名字。破解报告也这样：钥匙、解出来的话、分数放在一起。</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: better twice, with a tie -->
+<section class="slide lay-quiz" aria-label="小测：挑两次">
+  <h2 class="t r">小测：会输出什么？</h2>
+  <div class="editor r d1" style="--fs:28px"><div class="tab">写好第 4 关以后</div>
+<pre class="code">a = make_report("bj", 0)
+b = make_report("bj", 1)
+c = make_report("ai", 0)
+r = better(better(a, b), c)
+print(r["key"], r["plain"])</pre></div>
+  <div class="quiz r d2" data-right="1">
+    <button type="button" data-fb="b 和 c 都解出 ai，一样 18 分。一样高留前一份，所以留 b，不换成 c。"><i>1</i>0 ai</button>
+    <button type="button" data-fb="答对了！a 解出 bj 只有 9 分，b 解出 ai 有 18 分，先留 b；c 也是 18 分，一样高留前一份，还是 b：钥匙 1。"><i>2</i>1 ai</button>
+    <button type="button" data-fb="b 比 a 分高（18 比 9），第一次 better 就换成 b 了。"><i>3</i>0 bj</button>
+    <button type="button" data-fb="报告里的 plain 是解出来的话，不是交进去的密文。"><i>4</i>1 bj</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 4 -->
+
+<!-- @stage 5 -->
+
+<!-- think: % makes a word go round -->
+<section class="slide dark lay-think" aria-label="一起想：口令用完了从头再来">
+  <h2 class="t r">一起想：口令用完了从头再来</h2>
+  <div class="editor r d1" style="--fs:40px"><div class="tab">demo.py</div>
+<pre class="code" data-demo>word = "abc"
+out = ""
+for n in range(7):
+    out = out + word[n % 3]
+print(out)</pre></div>
+  <div class="slip tilt r d2"><small>屏幕上</small><pre data-out>abcabca</pre></div>
+  <p class="say r d3">第 n 个用口令的第 <code>n % 3</code> 个字母：0、1、2，再从 0 开始。口令换了长度，3 也要跟着换，所以写成口令的长度。</p>
+  <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: spaces do not use up the word -->
+<section class="slide lay-quiz" aria-label="小测：空格用不用口令">
+  <h2 class="t r">小测：会输出什么？</h2>
+  <div class="editor r d1" style="--fs:34px"><div class="tab">写好第 5 关以后</div>
+<pre class="code">t = encrypt_word("a a a", "ab")
+print(t)</pre></div>
+  <div class="quiz r d2" data-right="2">
+    <button type="button" data-fb="空格也用掉了口令的字母，三个 a 就都按 a 移了 0 个。空格不移，也不用掉口令的字母。"><i>1</i>a a a</button>
+    <button type="button" data-fb="口令只有 a、b 两个字母，用完了从头再来，第 3 个字母又按 a 移。"><i>2</i>a b c</button>
+    <button type="button" data-fb="答对了！三个字母分别按 a、b、a 移 0、1、0 个；空格不用掉口令的字母。"><i>3</i>a b a</button>
+    <button type="button" data-fb="口令的字母 a 移 0 个，第一个 a 不变。"><i>4</i>b c b</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- @answers 5 -->
