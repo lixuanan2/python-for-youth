@@ -55,8 +55,10 @@ def check_no_answers(projects):
                 assert len(at) == 1 and stage_at[st["id"]] < at[0] < after, \
                     "%s: %s needs one answer page (<!-- @answers %d -->) at the end of stage %d" % (name, fn["name"], st["id"], st["id"])
         shipped = [(p, p.read_text(encoding="utf-8")) for p in (DIST / name).rglob("*") if p.suffix in (".py", ".h", ".cpp", ".md", ".html")]
-        shipped = [(p, re.sub(r'<section id="page-\d+"[^>]*data-answer=.*?</section>', "", text, flags=re.S) if p.parent.name == "slides" else text)
-                   for p, text in shipped]
+        # In a deck, skip the answer pages and the <script>: the only script is the slide shell's (pen, deck), whose code
+        # can match a short answer line (C++ "return text;"). If a deck ever carries its own script, skip only the shell's.
+        shipped = [(p, re.sub(r'<section id="page-\d+"[^>]*data-answer=.*?</section>|<script\b.*?</script>', "", text, flags=re.S)
+                    if p.parent.name == "slides" else text) for p, text in shipped]
         zipped = [(p, z) for p in (DIST / name).rglob("*.zip") for z in [zipfile.ZipFile(p)]]
         for path, z in zipped:  # a zip holds exactly the stage folders next to it
             for item in z.namelist():
