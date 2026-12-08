@@ -35,7 +35,7 @@ Free, open Python courseware in Chinese for upper-primary and middle-school stud
 | 模块 | 内容 | 进度 |
 | --- | --- | --- |
 | [基础课件](basics/README.md) | 从输入输出、变量讲起，经过判断、循环、列表、字符串、函数、字典，到递归、排序、二分查找这些算法入门，最后是读写文件、自己的模块和类。 | 33 节已完成，另有 3 节附加课程，[在线看](https://lixuanan2.github.io/python-for-youth/basics/) |
-| [项目课](https://lixuanan2.github.io/python-for-youth/project/) | 学完一部分基础课，在自己的电脑上分关卡做一个小项目：老师给好画面和测试，学生只写程序的逻辑，测试全过就进下一关。 | 井字棋 5 关；仓库小帮手（推箱子）8 关：前 5 关学完第 20 课就能做，不用类，最后两关学完类再做，[在线看](https://lixuanan2.github.io/python-for-youth/project/) |
+| [项目课](https://lixuanan2.github.io/python-for-youth/project/) | 学完一部分基础课，在自己的电脑上分关卡做一个小项目：老师给好画面和测试，学生只写程序的逻辑，测试全过就进下一关。 | 井字棋 5 关；密码小队（凯撒密码）5 关：学完第 17 课就能做，破解老师的拼音密信；仓库小帮手（推箱子）8 关：前 5 关学完第 20 课就能做，不用类，最后两关学完类再做，[在线看](https://lixuanan2.github.io/python-for-youth/project/) |
 
 [![井字棋项目课演示：老师给画面和素材，学生写函数，5 关做完，在网页上和电脑下一盘](.github/assets/tictactoe-demo.gif)](https://lixuanan2.github.io/python-for-youth/media/tictactoe-demo.mp4)
 

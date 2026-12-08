@@ -303,7 +303,10 @@ def cpp_test(proj, st):
 #   ("field", "g", "rows")      g["rows"]                      (C++: g.rows)
 #   ("grid", "g", "boxes", r, c)  g["boxes"][r][c]              (C++: g.boxes[r][c])
 #   ("index", expr, i), ("len", expr), ("str", obj), ("lvl", "A")   [i], len(…), str(…) / toString(), LEVEL_A
+#   ("text", "a")               "a": a string even when it is one letter (C++: a string, not a char)
 #   a name in PROJECT["test_vars"] is a variable; any other string is a literal: one letter is a character
+# A test may carry "note_cpp": a line the C++ test prints just before it. Put such a test last: when the student's code
+# stops the whole program there (n % 0), the note is the last thing printed and says in Chinese what went wrong.
 # Kinds: bool, int, char, text, map (a list of strings; C++ vector<string>), pos (where the player is).
 # The levels the tests name are TEST_LEVELS in stages.py. In Python every test turns an error in the student's code
 # into a failure that says which test it was, so a half-written stage still fails cleanly.
@@ -324,6 +327,8 @@ def step_py(proj, e):
     tag, args = e[0], e[1:]
     if tag == "lvl":
         return "LEVEL_" + args[0]
+    if tag == "text":
+        return json.dumps(args[0], ensure_ascii=False)
     if tag in ("new", "fn"):
         return "%s(%s)" % (args[0], ", ".join(step_py(proj, a) for a in args[1:]))
     if tag == "call":
@@ -354,6 +359,8 @@ def step_cpp(proj, e):
     tag, args = e[0], e[1:]
     if tag == "lvl":
         return "LEVEL_" + args[0]
+    if tag == "text":
+        return json.dumps(args[0], ensure_ascii=False)
     if tag == "new":
         return "%s(%s)" % (args[0], ", ".join(step_cpp(proj, a) for a in args[1:]))
     if tag == "fn":
@@ -510,6 +517,8 @@ def cpp_steps_test(proj, st):
             depth -= b.startswith("}")
             body[k] = "    " * depth + b
             depth += b.endswith("{")
+        if t.get("note_cpp"):
+            lines.append("    cout << %s << endl;" % json.dumps(t["note_cpp"], ensure_ascii=False))
         lines += ["    {"] + ["        " + b for b in body] + ["    }"]
     lines += ["    return check_summary();", "}"]
     return "\n".join(lines) + "\n"

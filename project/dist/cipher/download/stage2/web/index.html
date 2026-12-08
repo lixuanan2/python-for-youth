@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>密码小队 · 第 2 关</title>
+<!-- 老师的网页版前端“密码转盘”（第 2 关）。由 play_web.py 打开；每个字母变成什么、加密解密、破解，都由学生写的函数决定，
+     这里只负责画出来和收按键。每做完一关多一样东西，后面几关的东西是灰的。不用图片。 -->
+<style>
+:root{--paper:#faf9f5;--sand:#f0eee6;--ink:#141413;--muted:#6b6a64;--ghost:#b9b6ac;--clay:#c6613f;--olive:#5b6f45;--red:#b3261e;--amber:#e8b04b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;background:var(--sand);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+main{margin:32px 16px;padding:24px 32px;background:var(--paper);box-shadow:0 12px 30px #0002;border-radius:14px;
+  display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px 36px;max-width:1080px;width:100%}
+header{grid-column:1/-1}
+h1{margin:0;font-size:30px}
+h1 small{font-size:18px;color:var(--clay);margin-left:10px}
+#new{margin:8px 0 0;font-size:17px;color:var(--muted)}
+#new b{color:var(--ink)}
+.play{min-width:0;display:grid;gap:18px}
+.box{border:2px solid var(--sand);border-radius:12px;padding:12px 16px;background:#fff}
+.box h2{font-size:18px;margin:0 0 8px}
+.wheelbox{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:center}
+svg{width:300px;height:300px;display:block}
+svg text{font:600 15px ui-monospace,Menlo,Consolas,monospace;text-anchor:middle;dominant-baseline:central;user-select:none}
+svg .outer text{cursor:pointer}
+svg .outer text.on{fill:var(--clay)}
+svg .inner{transition:transform .5s ease;transform-origin:150px 150px}
+svg .inner.still{transition:none}
+svg .inner text{fill:var(--olive)}
+svg .inner text.on{fill:var(--clay)}
+.keys{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.keys b{font-size:22px;min-width:5.5em;text-align:center}
+.pair{font:15px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:10px 0 0;white-space:pre;overflow:auto}
+#posSay{min-height:1.5em;margin:8px 0 0;color:var(--muted)}
+button{font:inherit;font-size:16px;padding:7px 14px;border:2px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer}
+button:disabled{border-color:var(--ghost);color:var(--ghost);background:transparent;cursor:not-allowed}
+button small{display:block;font-size:12px}
+textarea,input{font:16px ui-monospace,Menlo,Consolas,monospace;border:2px solid var(--sand);border-radius:8px;padding:6px 8px;width:100%}
+textarea{height:3.2em;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.row input{width:12em}
+#result{font:17px ui-monospace,Menlo,Consolas,monospace;margin:8px 0 0;min-height:1.5em;word-break:break-all}
+#letters{display:grid;gap:4px}
+#letters button{text-align:left;font:15px ui-monospace,Menlo,Consolas,monospace;padding:4px 10px;border-width:1px}
+#letters button.on{border-color:var(--clay);border-width:2px}
+#crackSay{margin:8px 0 0;min-height:1.4em}
+#report{display:none;margin:8px 0 0;padding:8px 12px;border-left:6px solid var(--clay);background:var(--sand)}
+#report code{font-size:17px}
+table{border-collapse:collapse;width:100%;margin-top:8px;font:14px ui-monospace,Menlo,Consolas,monospace}
+td{padding:1px 6px;white-space:nowrap}
+td.bar{width:110px;min-width:110px}
+td.bar i{display:block;height:10px;background:var(--ghost);border-radius:5px}
+tr.best td{background:#f6e3da;font-weight:700}
+tr.best td.bar i{background:var(--clay)}
+td.plain{overflow:hidden;text-overflow:ellipsis;max-width:0;width:100%}
+#trouble{display:none;padding:12px 16px;border-left:6px solid var(--red);background:#fdecea;color:var(--red)}
+#trouble code{display:block;margin-top:6px;white-space:pre-wrap;word-break:break-all;color:var(--ink)}
+aside h2{font-size:18px;margin:4px 0 10px}
+aside ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+aside li{border:2px solid var(--sand);border-radius:10px;padding:4px 10px;background:#fff}
+aside li b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+aside li .tag{float:right;font-size:12px;padding:1px 7px;border-radius:999px;background:var(--sand);color:var(--muted)}
+aside li.now{border-color:var(--clay)}
+aside li.now .tag{background:var(--clay);color:#fff}
+aside li.locked{background:transparent;color:var(--ghost);border-style:dashed}
+aside li.locked .tag{background:transparent;color:var(--ghost)}
+aside li code{display:block;margin-top:1px;font-size:12px;color:var(--muted);word-break:break-all;min-height:1.2em}
+aside li.fresh code{color:var(--ink)}
+@media (max-width:900px){main{grid-template-columns:1fr}.wheelbox{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>密码小队<small>第 2 关</small></h1>
+    <p id="new"></p>
+  </header>
+  <section class="play">
+    <div id="trouble"><b id="hint"></b><code id="detail"></code></div>
+    <div class="box wheelbox">
+      <svg viewBox="0 0 300 300" aria-label="密码转盘：外圈是原来的字母，里圈是移过以后的字母">
+        <circle cx="150" cy="150" r="144" fill="#fff" stroke="#f0eee6" stroke-width="4"/>
+        <circle cx="150" cy="150" r="104" fill="#f0eee6"/>
+        <circle cx="150" cy="150" r="66" fill="#fff"/>
+        <g class="outer" id="outer"></g>
+        <g class="inner" id="inner"></g>
+        <text x="150" y="140" id="keyBig" style="font-size:34px;fill:var(--clay)">3</text>
+        <text x="150" y="172" style="font-size:13px;fill:var(--muted)">钥匙</text>
+      </svg>
+      <div>
+        <h2>密码转盘</h2>
+        <div class="keys"><button type="button" id="less" aria-label="钥匙减 1">◀</button><b id="keyText">钥匙 3</b><button type="button" id="more" aria-label="钥匙加 1">▶</button></div>
+        <div class="pair" id="pair"></div>
+        <p id="posSay">点外圈的字母，看它是第几个。</p>
+      </div>
+    </div>
+    <div class="box">
+      <h2>一句话</h2>
+      <textarea id="text" aria-label="一句话">ni hao</textarea>
+      <div class="row" id="lockRow"></div>
+      <div class="row" id="wordRow"><input id="word" aria-label="口令" placeholder="口令，比如 mima"></div>
+      <p id="result"></p>
+    </div>
+    <div class="box">
+      <h2>老师的密信</h2>
+      <div id="letters"></div>
+      <p id="crackSay"></p>
+      <div id="report"></div>
+      <table id="rows"></table>
+    </div>
+  </section>
+  <aside>
+    <h2>你的函数</h2>
+    <ol id="funcs"></ol>
+  </aside>
+</main>
+<script>
+// 只负责显示和按键：按键发给 play_web.py，它调用学生的函数，回来什么就画什么。
+const STAGE = 2;
+const NEW = {
+  1: '这一关多了：转盘里圈的每个字母，都是你的 <b>shift_letter</b> 移出来的；点外圈的字母，你的 <b>letter_pos</b> 说它是第几个。',
+  2: '这一关多了：在“一句话”里加密、解密，用的是转盘上的钥匙（<b>encrypt</b>、<b>decrypt</b>）。',
+  3: '这一关多了：点一封老师的密信破解。26 把钥匙的分数排出来（<b>score</b>），标出你的 <b>best_key</b> 挑的那把。',
+  4: '这一关多了：破解报告，钥匙、分数、解出来的话都是你的 <b>crack</b> 交回的。',
+  5: '这一关多了：口令加密、解密（<b>encrypt_word</b>、<b>decrypt_word</b>）。第 4 封信里藏着口令，打开最后一封。'
+};
+const FUNCS = [['letter_pos', 1], ['letter_at', 1], ['shift_letter', 1], ['encrypt', 2], ['decrypt', 2], ['count_letters', 3], ['score', 3],
+  ['best_key', 3], ['make_report', 4], ['better', 4], ['crack', 4], ['word_shift', 5], ['encrypt_word', 5], ['decrypt_word', 5]];
+const STEP = 360 / 26;
+
+document.getElementById('new').innerHTML = NEW[STAGE];
+const rows = {};
+for (const [name, stage] of FUNCS) {
+  const li = document.createElement('li');
+  li.className = stage > STAGE ? 'locked' : stage === STAGE ? 'now' : '';
+  li.innerHTML = '<span class="tag">' + (stage > STAGE ? '第 ' + stage + ' 关解锁' : stage === STAGE ? '这一关' : '第 ' + stage + ' 关') + '</span><b></b><code></code>';
+  li.querySelector('b').textContent = name;
+  const inside = {make_report: '由你的 crack 调用', better: '由你的 crack 调用', word_shift: '由你的 encrypt_word、decrypt_word 调用'};
+  li.querySelector('code').textContent = stage > STAGE ? '' : inside[name] || '还没调用';
+  document.getElementById('funcs').appendChild(li);
+  rows[name] = li;
+}
+function makeButton(text, stage, onclick) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = text;
+  b.onclick = onclick;
+  if (stage > STAGE) {
+    b.disabled = true;
+    b.innerHTML += '<small>第 ' + stage + ' 关解锁</small>';
+  }
+  return b;
+}
+const lockRow = document.getElementById('lockRow');
+lockRow.appendChild(makeButton('用钥匙加密', 2, () => lock('encrypt')));
+lockRow.appendChild(makeButton('用钥匙解密', 2, () => lock('decrypt')));
+const wordRow = document.getElementById('wordRow');
+wordRow.appendChild(makeButton('用口令加密', 5, () => word('encrypt')));
+wordRow.appendChild(makeButton('用口令解密', 5, () => word('decrypt')));
+document.getElementById('word').disabled = STAGE < 5;
+
+const state = {k: 3, busy: false};
+
+async function api(path, body) {
+  state.busy = true;
+  try {
+    const r = await fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body || {})});
+    return await r.json();
+  } catch (e) {
+    return {ok: false, error: '连不上 play_web.py。', detail: '先运行 play_web.py，再用它打开的网页（它开着的时候不要关终端）。'};
+  } finally {
+    state.busy = false;
+  }
+}
+function told(calls) {
+  // 把这一步调用的函数写到右边：每个函数只留最近的一次
+  document.querySelectorAll('aside li.fresh').forEach(li => li.classList.remove('fresh'));
+  for (const c of calls || []) {
+    const li = rows[c.slice(0, c.indexOf('('))];
+    if (li) { li.querySelector('code').textContent = c; li.classList.add('fresh'); }
+  }
+}
+function trouble(got) {
+  document.getElementById('hint').textContent = got.error;
+  document.getElementById('detail').textContent = got.detail || '';
+  document.getElementById('trouble').style.display = 'block';
+}
+async function ask(path, body) {
+  const got = await api(path, body);
+  told(got.calls);
+  if (!got.ok && got.error) { trouble(got); return null; }
+  document.getElementById('trouble').style.display = 'none';
+  return got;
+}
+function ring(id, letters, r) {
+  const g = document.getElementById(id);
+  g.innerHTML = '';
+  letters.forEach((ch, p) => {
+    const a = (p * STEP - 90) * Math.PI / 180;
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', (150 + r * Math.cos(a)).toFixed(1));
+    t.setAttribute('y', (150 + r * Math.sin(a)).toFixed(1));
+    t.textContent = ch;
+    t.dataset.p = p;
+    g.appendChild(t);
+  });
+}
+async function turn(k) {
+  if (state.busy) return;
+  const before = state.k;
+  const got = await ask('/api/wheel', {k});
+  if (!got) return;
+  state.k = k;
+  ring('outer', got.top, 125);
+  ring('inner', got.bottom, 85);
+  document.querySelectorAll('#outer text').forEach(t => t.onclick = () => pos(+t.dataset.p));
+  // 里圈从原来的位置转过来：钥匙加 1，里圈往回转一格
+  const inner = document.getElementById('inner');
+  inner.classList.add('still');
+  inner.style.transform = 'rotate(' + ((k - before) * STEP) + 'deg)';
+  inner.getBoundingClientRect();
+  inner.classList.remove('still');
+  inner.style.transform = 'rotate(0deg)';
+  document.getElementById('keyBig').textContent = k;
+  document.getElementById('keyText').textContent = '钥匙 ' + k;
+  // 转盘下面再写一遍：分两段，每段上面一行原来、下面一行变成
+  document.getElementById('pair').textContent = ['原来：' + got.top.slice(0, 13).join(' '), '变成：' + got.bottom.slice(0, 13).join(' '), '',
+    '原来：' + got.top.slice(13).join(' '), '变成：' + got.bottom.slice(13).join(' ')].join('\n');
+}
+async function pos(p) {
+  const ch = document.querySelector('#outer text[data-p="' + p + '"]').textContent;
+  const got = await ask('/api/pos', {ch});
+  if (!got) return;
+  document.querySelectorAll('svg text.on').forEach(t => t.classList.remove('on'));
+  document.querySelector('#outer text[data-p="' + p + '"]').classList.add('on');
+  document.querySelector('#inner text[data-p="' + p + '"]').classList.add('on');
+  const under = document.querySelector('#inner text[data-p="' + p + '"]').textContent;
+  document.getElementById('posSay').textContent = ch + ' 是第 ' + got.pos + ' 个字母；钥匙 ' + state.k + ' 时变成 ' + under + '。';
+}
+function say(text) { document.getElementById('result').textContent = text; }
+async function lock(how) {
+  const got = await ask('/api/lock', {how, text: document.getElementById('text').value, k: state.k});
+  if (got) say((how === 'encrypt' ? '加密以后：' : '解密以后：') + got.result);
+}
+async function word(how) {
+  const got = await ask('/api/word', {how, text: document.getElementById('text').value, word: document.getElementById('word').value});
+  if (!got) return;
+  say((got.cleaned ? '口令只算字母，用的是：' + got.word + '。' : '') + (how === 'encrypt' ? '加密以后：' : '解密以后：') + got.result);
+}
+async function crack(i) {
+  document.querySelectorAll('#letters button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+  document.getElementById('text').value = state.letters[i - 1];
+  const report = document.getElementById('report');
+  const table = document.getElementById('rows');
+  report.style.display = 'none';
+  table.innerHTML = '';
+  if (STAGE < 3) {
+    document.getElementById('crackSay').textContent = '这封信放进上面的框了。' + (STAGE >= 2 ? '猜一把钥匙，在转盘上换好，用钥匙解密试试。' : '') + '破解要等第 3 关解锁。';
+    return;
+  }
+  const got = await ask('/api/crack', {i});
+  if (!got) return;
+  if (got.message) { document.getElementById('crackSay').textContent = got.message; return; }
+  const top = Math.max(1, ...got.rows.map(r => r.score));
+  document.getElementById('crackSay').textContent = '这封信有 ' + got.count + ' 个字母。26 把钥匙都试了：分最高的是钥匙 ' + got.best + '。';
+  for (const r of got.rows) {
+    const tr = document.createElement('tr');
+    if (r.key === got.best) tr.className = 'best';
+    tr.innerHTML = '<td></td><td></td><td class="bar"><i></i></td><td class="plain"></td>';
+    tr.children[0].textContent = '钥匙 ' + r.key;
+    tr.children[1].textContent = r.score + ' 分';
+    tr.children[2].firstChild.style.width = Math.max(0, r.score) / top * 100 + '%';
+    tr.children[3].textContent = r.plain;
+    table.appendChild(tr);
+  }
+  if (got.report) {
+    report.innerHTML = '<b>破解报告</b>：钥匙 <code></code>，<code></code> 分<br><code></code>';
+    const codes = report.querySelectorAll('code');
+    codes[0].textContent = got.report.key;
+    codes[1].textContent = got.report.score;
+    codes[2].textContent = got.report.plain;
+    report.style.display = 'block';
+    await turn(got.report.key);
+  }
+}
+document.getElementById('less').onclick = () => turn(state.k - 1);
+document.getElementById('more').onclick = () => turn(state.k + 1);
+
+(async () => {
+  await turn(3);
+  const got = await ask('/api/letters');
+  if (!got) return;
+  state.letters = got.letters;
+  got.letters.forEach((text, k) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.i = k + 1;
+    b.textContent = '第 ' + (k + 1) + ' 封：' + text;
+    b.onclick = () => crack(k + 1);
+    document.getElementById('letters').appendChild(b);
+  });
+  if (STAGE >= 3) crack(1);
+})();
+</script>
+</body>
+</html>

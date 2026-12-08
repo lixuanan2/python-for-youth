@@ -3,6 +3,7 @@
   "language": "python",
   "projects": [
     "tictactoe",
+    "cipher",
     "sokoban"
   ],
   "basics": "https://lixuanan2.github.io/python-for-youth/basics/",
